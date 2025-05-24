@@ -1,0 +1,19 @@
+import React from "react";
+import type { Likes } from "@/app/type";
+
+interface LikesProps {
+    likes: number;
+}
+
+const Likes: React.FC<LikesProps> = ({ likes }) => {
+    return (
+        <div className="mt-6">
+            <h2 className="text-xl font-semibold">Likes</h2>
+            <p>
+                {likes} {likes === 1 ? "like" : "likes"}
+            </p>
+        </div>
+    );
+};
+
+export default Likes;

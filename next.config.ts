@@ -9,7 +9,7 @@ const nextConfig = {
             },
         ],
     },
-    reactStrictMode: true,
+    reactStrictMode: false,
     // Proxy API requests in development to your AWS-hosted Laravel backend
     async rewrites() {
         return [

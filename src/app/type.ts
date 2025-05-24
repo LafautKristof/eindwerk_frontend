@@ -1,0 +1,67 @@
+export type Location = {
+    id: number;
+    name: string;
+    description: string;
+    street: string;
+    number: string;
+    postal_code: string;
+    city: string;
+    province: string;
+    photo: string;
+    latitude: number;
+    longitude: number;
+    category: Category;
+    checkins?: Checkins[];
+    likes?: Likes[];
+    reviews?: Reviews[];
+    reviews_count?: number;
+    likes_count?: number;
+    checkins_count?: number;
+};
+
+export type Category = {
+    id: number;
+    name: string;
+    description: string;
+    points: number;
+    color: string;
+    image: string;
+};
+
+export type Checkins = {
+    id: number;
+    location_id: number;
+    user_id: number;
+    created_at: string;
+    updated_at: string;
+};
+
+export type Likes = {
+    id: number;
+    location_id: number;
+    user_id: number;
+    created_at: string;
+    updated_at: string;
+};
+
+export type Reviews = {
+    id: number;
+    location_id: number;
+    user_id: number;
+    rating: number;
+    comment: string;
+    created_at: string;
+    updated_at: string;
+    user_name: string;
+};
+
+export type User = {
+    id: number;
+    name: string;
+    email: string;
+    path_image_profile: string;
+    points: number;
+    reviews_count: number;
+    likes_count: number;
+    checkins_count: number;
+};
