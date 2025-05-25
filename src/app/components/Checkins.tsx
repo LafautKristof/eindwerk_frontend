@@ -1,5 +1,5 @@
 import React from "react";
-import type { Checkins } from "@/app/type";
+import type { Checkins } from "../type";
 
 interface CheckinsProps {
     checkins: number;

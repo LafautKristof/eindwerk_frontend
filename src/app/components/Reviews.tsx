@@ -1,4 +1,4 @@
-import type { Reviews as ReviewsType } from "@/app/type";
+import type { Reviews as ReviewsType } from "../type";
 
 type ReviewsProps = { reviews: ReviewsType[] };
 const Reviews: React.FC<ReviewsProps> = ({ reviews }) => {

@@ -8,7 +8,7 @@ import React, {
     ReactNode,
 } from "react";
 
-import { User } from "@/app/type";
+import { User } from "../type";
 
 interface UserContextValue {
     user: User | null;

@@ -1,5 +1,5 @@
 import React from "react";
-import type { Likes } from "@/app/type";
+import type { Likes } from "../type";
 
 interface LikesProps {
     likes: number;

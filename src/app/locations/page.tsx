@@ -1,25 +1,54 @@
+// app/locations/page.tsx
 import LocationClient from "@/app/components/LocationClient";
-import { Category, Location } from "@/app/type";
-const Locations = async () => {
-    const resLocations = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/allLocations`
+import type { Category, Location } from "@/app/type";
+import { Metadata } from "next";
+
+export const dynamic = "force-dynamic";
+// of: export const revalidate = 60;
+
+export const metadata: Metadata = {
+    title: "Alle locaties",
+    description: "Bekijk alle locaties met filters en kaartweergave",
+};
+
+function ErrorMessage({ status }: { status: number }) {
+    return (
+        <main className="p-8 text-red-600">
+            <h1 className="text-xl font-semibold mb-2">Oeps…</h1>
+            <p>
+                Er ging iets mis bij het ophalen van de data (status {status}).
+            </p>
+        </main>
     );
-    const resCategories = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/allCategories`
-    );
+}
+
+export default async function LocationsPage() {
+    const [resLocations, resCategories] = await Promise.all([
+        fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/allLocations`, {
+            cache: "no-store",
+        }),
+        fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/allCategories`, {
+            cache: "force-cache",
+        }),
+    ]);
 
     if (!resLocations.ok || !resCategories.ok) {
         const status = !resLocations.ok
-            ? resCategories.status
+            ? resLocations.status
             : resCategories.status;
-        return <p> kon data niet ophalen (status: {status}) </p>;
+        return <ErrorMessage status={status} />;
     }
 
     const locations: Location[] = await resLocations.json();
     const categories: Category[] = await resCategories.json();
-    console.log(Locations, categories);
+
     return (
-        <LocationClient initialLocations={locations} categories={categories} />
+        <main className="p-8">
+            <h1 className="text-3xl font-bold mb-6">Locaties</h1>
+            <LocationClient
+                initialLocations={locations}
+                categories={categories}
+            />
+        </main>
     );
-};
-export default Locations;
+}

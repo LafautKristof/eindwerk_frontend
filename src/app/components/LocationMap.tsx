@@ -14,7 +14,7 @@ import {
     FaCheck,
 } from "react-icons/fa";
 import { useRouter } from "next/navigation";
-import type { Location } from "@/app/type";
+import type { Location } from "../type";
 import { useUser } from "../context/UserContext";
 import { useLocation } from "../context/LocationContext";
 
@@ -29,7 +29,7 @@ const LocationMap: React.FC<LocationMapProps> = ({ locations }) => {
     const { user, loading } = useUser();
     const { location: userLocation } = useLocation();
     const router = useRouter();
-    console.log(userLocation);
+
     const getCustomIcon = (color: string) => {
         const svg = renderToStaticMarkup(
             <FaMapMarkerAlt size={30} color={color} />

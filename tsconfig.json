@@ -18,8 +18,12 @@
                 "name": "next"
             }
         ],
+        "baseUrl": ".",
         "paths": {
-            "@/*": ["./src/*"]
+            "@/components/*": ["app/components/*"],
+            "@/hooks/*": ["app/hooks/*"],
+            "@/ranking/*": ["app/ranking/*"],
+            "@/type": ["app/type.ts"]
         }
     },
     "include": [

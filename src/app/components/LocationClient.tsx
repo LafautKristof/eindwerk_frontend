@@ -2,13 +2,13 @@
 
 import dynamic from "next/dynamic";
 import { useState, useEffect, useMemo } from "react";
-import LocationFilter from "@/app/components/LocationFilter";
-import { getDistanceFromLatLongInKm } from "@/lib/geo";
-import { useUser } from "@/app/context/UserContext";
-import { useLocation } from "@/app/context/LocationContext";
-import type { Location, Category, Checkins } from "@/app/type";
+import LocationFilter from "../components/LocationFilter";
+import { getDistanceFromLatLongInKm } from "../lib/geo";
+import { useUser } from "../context/UserContext";
+import { useLocation } from "../context/LocationContext";
+import type { Location, Category, Checkins } from "../type";
 
-const LocationMap = dynamic(() => import("@/app/components/LocationMap"), {
+const LocationMap = dynamic(() => import("../components/LocationMap"), {
     ssr: false,
 });
 
