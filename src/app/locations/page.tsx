@@ -1,6 +1,6 @@
 // app/locations/page.tsx
-import LocationClient from "@/app/components/LocationClient";
-import type { Category, Location } from "@/app/type";
+import LocationClient from "../components/LocationClient";
+import type { Category, Location } from "../type";
 import { Metadata } from "next";
 
 export const dynamic = "force-dynamic";
@@ -23,6 +23,7 @@ function ErrorMessage({ status }: { status: number }) {
 }
 
 export default async function LocationsPage() {
+    console.log(process.env.NEXT_PUBLIC_BACKEND_URL + "/api/allLocations");
     const [resLocations, resCategories] = await Promise.all([
         fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/allLocations`, {
             cache: "no-store",
@@ -51,4 +52,26 @@ export default async function LocationsPage() {
             />
         </main>
     );
+}
+// app/api/login/route.ts
+import { NextResponse } from "next/server";
+
+export async function POST(request: Request) {
+    // Forward login request to backend
+    const backendRes = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/login`,
+        {
+            method: "POST",
+            credentials: "include", // forward cookies
+            headers: request.headers, // content-type, etc.
+            body: await request.text(),
+        }
+    );
+
+    // Clone headers so we can pass Set-Cookie through
+    const response = new NextResponse(backendRes.body, {
+        status: backendRes.status,
+        headers: backendRes.headers, // includes Set-Cookie
+    });
+    return response;
 }

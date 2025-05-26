@@ -7,7 +7,7 @@ import RankingItem from "../components/RankingItem";
 import type { User } from "../type";
 import { useUserRanking } from "../hooks/useUserRanking";
 
-export default function UserRankingPage() {
+export default function UserRanking() {
     const router = useRouter();
     const { data, loading, error } = useUserRanking();
 

@@ -1,88 +1,95 @@
 // app/profile/[id]/page.tsx
-import type { Metadata } from "next";
-import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
-import type { User } from "@/app/type";
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useUser } from "../../context/UserContext";
+import type { User } from "../../type";
 import Link from "next/link";
 
-interface PageParams {
-    id: string;
-}
+export default function ProfilePage({ params }: { params: { id: string } }) {
+    const { id } = params;
+    const router = useRouter();
+    const { user: me, loading } = useUser();
+    const [profile, setProfile] = useState<User | null>(null);
+    const [error, setError] = useState<string | null>(null);
 
-// Optioneel: dynamisch metadata genereren voor SEO / social sharing
-export async function generateMetadata({
-    params,
-}: {
-    params: PageParams;
-}): Promise<Metadata> {
-    const title = `Profiel van gebruiker ${params.id}`;
-    return { title, description: title };
-}
-
-export const dynamic = "force-dynamic"; // of revalidate: 300 voor korte ISR
-
-export default async function ProfilePage({ params }: { params: PageParams }) {
-    // 1) Haal je JWT uit de HttpOnly-cookie
-    const cookieStore = cookies();
-    const token = cookieStore.get("jwt_token")?.value;
-    if (!token) {
-        // Niet ingelogd? Server-side redirect
-        redirect("/login");
-    }
-
-    // 2) Fetch gebruiker op de server
-    const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/user/${params.id}`,
-        {
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
-            cache: "no-store",
+    // 1) Als we klaar zijn met inladen en er is geen ingelogde gebruiker, push naar login
+    useEffect(() => {
+        if (!loading && !me) {
+            router.push("/login");
         }
-    );
+    }, [loading, me, router]);
 
-    if (!res.ok) {
-        // Foutmelding server-side
+    // 2) Zodra we weten dat we ingelogd zijn, fetch het profiel
+    useEffect(() => {
+        if (me) {
+            (async () => {
+                const token = localStorage.getItem("jwt_token");
+                try {
+                    const res = await fetch(
+                        `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/user/${id}`,
+                        {
+                            headers: { Authorization: `Bearer ${token}` },
+                            cache: "no-store",
+                        }
+                    );
+                    if (!res.ok) {
+                        setError(
+                            `Gebruiker niet gevonden (status ${res.status})`
+                        );
+                    } else {
+                        setProfile(await res.json());
+                    }
+                } catch {
+                    setError("Kon profiel niet laden");
+                }
+            })();
+        }
+    }, [me, id]);
+
+    if (loading || (!me && !profile && !error)) {
+        return <p>Loading...</p>;
+    }
+    if (error) {
         return (
             <main className="p-8 text-red-600">
-                <h1 className="text-xl font-semibold mb-2">
-                    Gebruiker niet gevonden (status {res.status})
-                </h1>
+                <h1 className="text-xl font-semibold mb-2">{error}</h1>
                 <Link href="/ranking" className="text-blue-600 hover:underline">
                     ← Terug naar ranking
                 </Link>
             </main>
         );
     }
+    if (!profile) {
+        return <p>Loading profiel…</p>;
+    }
 
-    const user: User = await res.json();
-
-    // 3) Volledig server-side gerenderd profiel
     return (
         <main className="max-w-3xl mx-auto p-8 space-y-6">
             <Link href="/ranking" className="text-blue-600 hover:underline">
                 ← Terug naar ranking
             </Link>
-            <h1 className="text-2xl font-bold">{user.name}</h1>
-            {user.path_image_profile && (
+            <h1 className="text-2xl font-bold">{profile.name}</h1>
+            {profile.path_image_profile && (
                 <img
-                    src={user.path_image_profile}
-                    alt={user.name}
+                    src={profile.path_image_profile}
+                    alt={profile.name}
                     className="w-24 h-24 rounded-full mx-auto border"
                 />
             )}
             <ul className="space-y-2 text-gray-700">
                 <li>
-                    <strong>Punten:</strong> {user.points}
+                    <strong>Punten:</strong> {profile.points}
                 </li>
                 <li>
-                    <strong>Reviews:</strong> {user.reviews_count}
+                    <strong>Reviews:</strong> {profile.reviews_count}
                 </li>
                 <li>
-                    <strong>Likes:</strong> {user.likes_count}
+                    <strong>Likes:</strong> {profile.likes_count}
                 </li>
                 <li>
-                    <strong>Check-ins:</strong> {user.checkins_count}
+                    <strong>Check-ins:</strong> {profile.checkins_count}
                 </li>
             </ul>
         </main>

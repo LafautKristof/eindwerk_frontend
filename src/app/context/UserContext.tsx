@@ -7,29 +7,27 @@ import React, {
     useEffect,
     ReactNode,
 } from "react";
-
-import { User } from "../type";
+import type { User } from "../type";
 
 interface UserContextValue {
     user: User | null;
     loading: boolean;
     login: (email: string, password: string) => Promise<void>;
-    logout: () => void;
+    logout: () => Promise<void>;
 }
 
 const UserContext = createContext<UserContextValue | undefined>(undefined);
 
 export function UserProvider({ children }: { children: ReactNode }) {
     const [user, setUser] = useState<User | null>(null);
-    const [loading, setLoading] = useState(true);
+    const [loading, setLoading] = useState<boolean>(true);
 
-    // Haal user op op basis van JWT in localStorage
+    // Haal opgeslagen token op en probeer de user te laden via backend-URL
     const fetchUser = async () => {
-        const token =
-            typeof window !== "undefined"
-                ? localStorage.getItem("jwt_token")
-                : null;
+        setLoading(true);
+        const token = localStorage.getItem("jwt_token");
         if (!token) {
+            setUser(null);
             setLoading(false);
             return;
         }
@@ -37,53 +35,67 @@ export function UserProvider({ children }: { children: ReactNode }) {
             const res = await fetch(
                 `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/user`,
                 {
-                    headers: { Authorization: `Bearer ${token}` },
+                    headers: {
+                        Authorization: `Bearer ${token}`,
+                        Accept: "application/json",
+                    },
+                    cache: "no-store",
                 }
             );
-            if (!res.ok) throw new Error("Niet ingelogd");
-            const data = await res.json();
-            setUser(data);
+            if (!res.ok) {
+                localStorage.removeItem("jwt_token");
+                setUser(null);
+            } else {
+                const data: User = await res.json();
+                setUser(data);
+            }
         } catch {
             setUser(null);
-            localStorage.removeItem("jwt_token");
         } finally {
             setLoading(false);
         }
     };
 
-    // Login via Laravel endpoint, sla token + user op
+    // Login: ontvang token en user, bewaar token en update state
     const login = async (email: string, password: string) => {
         setLoading(true);
-        console.log(email, password);
-        console.log(process.env.NEXT_PUBLIC_BACKEND_URL);
         const res = await fetch(
             `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/login`,
             {
                 method: "POST",
-                headers: { "Content-Type": "application/json" },
+                headers: {
+                    "Content-Type": "application/json",
+                    Accept: "application/json",
+                },
                 body: JSON.stringify({ email, password }),
             }
         );
-        console.log(res);
         if (!res.ok) {
-            console.log(res);
-            setLoading(false);
             const err = await res.json();
-            throw new Error(err.message || "Login mislukt");
+            setLoading(false);
+            throw new Error(err.error || "Login mislukt");
         }
-        const { token, user: fetchedUser } = await res.json();
-        console.log(fetchedUser);
+        const { token, user: loggedUser } = await res.json();
         localStorage.setItem("jwt_token", token);
-        setUser(fetchedUser);
+        setUser(loggedUser as User);
         setLoading(false);
     };
 
-    const logout = () => {
+    // Logout: roep backend-logout aan, verwijder token en update state
+    const logout = async () => {
+        setLoading(true);
+        const token = localStorage.getItem("jwt_token");
+        if (token) {
+            await fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/logout`, {
+                method: "POST",
+                headers: { Authorization: `Bearer ${token}` },
+            });
+            localStorage.removeItem("jwt_token");
+        }
         setUser(null);
-        localStorage.removeItem("jwt_token");
+        setLoading(false);
     };
 
-    // Bij mount: probeer bestaande sessie
     useEffect(() => {
         fetchUser();
     }, []);
@@ -95,10 +107,8 @@ export function UserProvider({ children }: { children: ReactNode }) {
     );
 }
 
-// Hook om context te gebruiken
 export function useUser() {
-    const ctx = useContext(UserContext);
-    if (!ctx)
-        throw new Error("useUser moet binnen UserProvider gebruikt worden");
-    return ctx;
+    const context = useContext(UserContext);
+    if (!context) throw new Error("useUser must be used within a UserProvider");
+    return context;
 }

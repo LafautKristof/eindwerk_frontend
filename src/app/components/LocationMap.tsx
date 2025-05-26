@@ -1,7 +1,8 @@
-"use client";
+// app/components/LocationMap.tsx
 
-import React from "react";
-import { MapContainer, Marker, TileLayer, Popup } from "react-leaflet";
+import React, { useState, useEffect } from "react";
+import dynamic from "next/dynamic";
+import { MapContainer, Marker, TileLayer, Popup, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet-defaulticon-compatibility";
 import "leaflet-defaulticon-compatibility/dist/leaflet-defaulticon-compatibility.css";
@@ -22,13 +23,27 @@ export interface LocationMapProps {
     locations: Location[];
 }
 
-const DEFAULT_CENTER: [number, number] = [51.037861, 4.240528]; // Vaste center
-const DEFAULT_ZOOM = 8;
-
-const LocationMap: React.FC<LocationMapProps> = ({ locations }) => {
+// Force client-only render to avoid SSR and double init issues
+const LocationMapComponent: React.FC<LocationMapProps> = ({ locations }) => {
     const { user, loading } = useUser();
     const { location: userLocation } = useLocation();
     const router = useRouter();
+    // unique key to remount the map on each render in strict mode
+    const [mapKey] = useState(
+        () => `map-${Math.random().toString(36).substr(2, 9)}`
+    );
+
+    // invalidate size once map ready
+    function ResizeHandler() {
+        const map = useMap();
+        useEffect(() => {
+            setTimeout(() => map.invalidateSize(), 0);
+        }, [map]);
+        return null;
+    }
+
+    const DEFAULT_CENTER: [number, number] = [51.037861, 4.240528];
+    const DEFAULT_ZOOM = 8;
 
     const getCustomIcon = (color: string) => {
         const svg = renderToStaticMarkup(
@@ -38,22 +53,17 @@ const LocationMap: React.FC<LocationMapProps> = ({ locations }) => {
     };
 
     const profileUrl = loading
-        ? "/undefined_picture.png" // tijdens loading fallback
+        ? "/undefined_picture.png"
         : user
         ? user.path_image_profile || "/undefined_picture.png"
-        : "/guest_picture.png"; // gast
+        : "/guest_picture.png";
 
-    // Icon voor ingelogde user of gast
     const userIcon = L.divIcon({
         html: `
-            <div class="custom-user-marker">
-                <img 
-                  src="${profileUrl}" 
-                  class="w-8 h-8 rounded-full border-2 border-white shadow-lg"
-                  alt="User marker"
-                />
-            </div>
-        `,
+      <div class="custom-user-marker">
+        <img src="${profileUrl}" class="w-8 h-8 rounded-full border-2 border-white shadow-lg" alt="User marker"/>
+      </div>
+    `,
         className: "",
         iconSize: [40, 40],
         iconAnchor: [20, 20],
@@ -61,15 +71,18 @@ const LocationMap: React.FC<LocationMapProps> = ({ locations }) => {
 
     return (
         <MapContainer
+            key={mapKey}
             center={DEFAULT_CENTER}
             zoom={DEFAULT_ZOOM}
             scrollWheelZoom={false}
             className="h-[500px] w-full"
         >
+            <ResizeHandler />
             <TileLayer
                 attribution='&copy; <a href="https://www.openstreetmap.org/">OSM</a>'
                 url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
             />
+
             {!loading && (
                 <Marker
                     position={
@@ -79,16 +92,11 @@ const LocationMap: React.FC<LocationMapProps> = ({ locations }) => {
                     }
                     icon={userIcon}
                     eventHandlers={{
-                        click: () => {
-                            if (user) {
-                                router.push("/profile"); // ingelogde user naar profiel
-                            } else {
-                                router.push("/login"); // gast naar login
-                            }
-                        },
+                        click: () => router.push(user ? "/profile" : "/login"),
                     }}
                 />
             )}
+
             {locations.map((loc) => {
                 if (loc.latitude == null || loc.longitude == null) return null;
                 return (
@@ -104,11 +112,9 @@ const LocationMap: React.FC<LocationMapProps> = ({ locations }) => {
                                 }
                                 className="cursor-pointer p-2 w-[200px]"
                             >
-                                {/* Titel bovenaan */}
                                 <h3 className="text-lg font-bold leading-tight mb-2 break-words">
                                     {loc.name}
                                 </h3>
-                                {/* Flex row: foto links, description rechts */}
                                 <div className="flex items-start gap-2">
                                     {loc.photo && (
                                         <div className="w-20 h-20 flex-shrink-0 overflow-hidden rounded">
@@ -123,19 +129,15 @@ const LocationMap: React.FC<LocationMapProps> = ({ locations }) => {
                                         {loc.description}
                                     </p>
                                 </div>
-                                {/* Iconen onderaan */}
                                 <div className="flex justify-center items-center text-xs text-gray-500 space-x-4 mt-2">
                                     <div className="flex items-center gap-1">
-                                        <FaRegComment />
-                                        {loc.reviews_count}
+                                        <FaRegComment /> {loc.reviews_count}
                                     </div>
                                     <div className="flex items-center gap-1">
-                                        <FaThumbsUp />
-                                        {loc.likes_count}
+                                        <FaThumbsUp /> {loc.likes_count}
                                     </div>
                                     <div className="flex items-center gap-1">
-                                        <FaCheck />
-                                        {loc.checkins_count}
+                                        <FaCheck /> {loc.checkins_count}
                                     </div>
                                 </div>
                             </div>
@@ -146,5 +148,10 @@ const LocationMap: React.FC<LocationMapProps> = ({ locations }) => {
         </MapContainer>
     );
 };
+
+// Export client-only component
+const LocationMap = dynamic(() => Promise.resolve(LocationMapComponent), {
+    ssr: false,
+});
 
 export default LocationMap;
