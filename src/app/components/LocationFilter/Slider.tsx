@@ -43,7 +43,7 @@ const SliderRange: React.FC<SliderRangeProps> = ({
             <Slider.Track className="bg-gray-200 relative grow rounded-full h-2">
                 <Slider.Range className="absolute bg-blue-500 rounded-full h-full" />
             </Slider.Track>
-            <Slider.Thumb className="block w-4 h-4 bg-blue-600 rounded-full shadow-md" />
+            <Slider.Thumb className="block w-4 h-4 bg-yellow-600 rounded-full shadow-md" />
             <Slider.Thumb className="block w-4 h-4 bg-blue-600 rounded-full shadow-md" />
         </Slider.Root>
     );
