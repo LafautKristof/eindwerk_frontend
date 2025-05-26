@@ -20,32 +20,35 @@ export default function RankingItem({ user, rank }: RankingItemProps) {
             : "";
 
     return (
-        <Link
-            href={`/profile/${user.id}`}
-            className={`block cursor-pointer grid grid-cols-6 items-center gap-4 border-b py-3 px-4 rounded ${bgClass}`}
-        >
-            <div className="col-span-2 font-medium">{user.name}</div>
-            <div className="col-span-1">
-                <Image
-                    src={user.path_image_profile ?? "/guest_picture.png"}
-                    alt={user.name}
-                    width={32}
-                    height={32}
-                    className="rounded-full border-2 border-gray-300"
-                />
-            </div>
-            <div className="col-span-1 text-right">{user.points} pts</div>
-            <div className="col-span-1 flex items-center justify-end space-x-4 text-sm text-gray-600">
-                <div className="flex items-center space-x-1">
-                    <FaRegComment /> <span>{user.reviews_count}</span>
+        <>
+            <div></div>
+            <Link
+                href={`/profile/${user.id}`}
+                className={`block cursor-pointer grid grid-cols-6 items-center gap-4 border-b py-3 px-4 rounded ${bgClass}`}
+            >
+                <div className="col-span-2 font-medium">{user.name}</div>
+                <div className="col-span-1">
+                    <Image
+                        src={user.path_image_profile ?? "/guest_picture.png"}
+                        alt={user.name}
+                        width={32}
+                        height={32}
+                        className="rounded-full border-2 border-gray-300"
+                    />
                 </div>
-                <div className="flex items-center space-x-1">
-                    <FaThumbsUp /> <span>{user.likes_count}</span>
+                <div className="col-span-1 text-right">{user.points} pts</div>
+                <div className="col-span-1 flex items-center justify-end space-x-4 text-sm text-gray-600">
+                    <div className="flex items-center space-x-1">
+                        <FaRegComment /> <span>{user.reviews_count}</span>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                        <FaThumbsUp /> <span>{user.likes_count}</span>
+                    </div>
+                    <div className="flex items-center space-x-1">
+                        <FaCheck /> <span>{user.checkins_count}</span>
+                    </div>
                 </div>
-                <div className="flex items-center space-x-1">
-                    <FaCheck /> <span>{user.checkins_count}</span>
-                </div>
-            </div>
-        </Link>
+            </Link>
+        </>
     );
 }
