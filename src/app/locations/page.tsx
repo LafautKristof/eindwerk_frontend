@@ -22,11 +22,17 @@ function ErrorMessage({ status }: { status: number }) {
 }
 
 export default async function LocationsPage() {
+    console.log("Fetching locations and categories...");
+    console.log(
+        `Fetching locations from: ${process.env.NEXT_PUBLIC_FRONTEND_URL}/api/allLocations`
+    );
     const respLocations = await fetch(
         `${process.env.NEXT_PUBLIC_FRONTEND_URL}/api/allLocations`,
         { next: { tags: ["locations"] } }
     );
+
     const locations: Location[] = await respLocations.json();
+    console.log(locations);
 
     const respCategories = await fetch(
         `${process.env.NEXT_PUBLIC_FRONTEND_URL}/api/allCategories`,
