@@ -2,7 +2,6 @@
 import LocationClient from "../components/LocationClient";
 import type { Category, Location } from "../type";
 import { Metadata } from "next";
-
 export const dynamic = "force-dynamic";
 // of: export const revalidate = 60;
 
@@ -23,16 +22,14 @@ function ErrorMessage({ status }: { status: number }) {
 }
 
 export default async function LocationsPage() {
-    console.log(process.env.NEXT_PUBLIC_BACKEND_URL + "/api/allLocations");
-
     const respLocations = await fetch(
-        "http://localhost:3000/api/allLocations",
+        `${process.env.NEXT_PUBLIC_FRONTEND_URL}/api/allLocations`,
         { next: { tags: ["locations"] } }
     );
     const locations: Location[] = await respLocations.json();
 
     const respCategories = await fetch(
-        "http://localhost:3000/api/allCategories",
+        `${process.env.NEXT_PUBLIC_FRONTEND_URL}/api/allCategories`,
         { next: { tags: ["categories"] } }
     );
     const categories: Category[] = await respCategories.json();
