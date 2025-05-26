@@ -1,70 +1,64 @@
-// app/profile/[id]/page.tsx
-"use client";
-
-import React, { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
-import { useUser } from "../../context/UserContext";
-import type { User } from "../../type";
+// src/app/profile/[id]/page.tsx
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
 import Link from "next/link";
+import type { User } from "../../type";
 
-export default function ProfilePage({ params }: { params: { id: string } }) {
-    const { id } = params;
-    const router = useRouter();
-    const { user: me, loading } = useUser();
-    const [profile, setProfile] = useState<User | null>(null);
-    const [error, setError] = useState<string | null>(null);
+// Optioneel: Next-metadata
+export const dynamic = "force-dynamic";
 
-    // 1) Als we klaar zijn met inladen en er is geen ingelogde gebruiker, push naar login
-    useEffect(() => {
-        if (!loading && !me) {
-            router.push("/login");
+export const metadata = {
+    title: "Profiel",
+    description: "Bekijk het profiel van een gebruiker",
+};
+
+// Fallback UI voor fetch-errors
+function ErrorMessage({ status }: { status: number }) {
+    return (
+        <main className="p-8 text-red-600">
+            <h1 className="text-xl font-semibold mb-2">Oeps…</h1>
+            <p>
+                Er ging iets mis bij het ophalen van het profiel (status{" "}
+                {status}).
+            </p>
+            <Link href="/ranking" className="text-blue-600 hover:underline">
+                ← Terug naar ranking
+            </Link>
+        </main>
+    );
+}
+
+// Definieer hier wél de Props die jouw server-component echt ontvangt
+type Props = {
+    params: Promise<{ id: string }>;
+};
+
+export default async function ProfilePage(props: Props) {
+    // 1) Haal JWT-token uit de cookies (server-side)
+    const cookiesList = await cookies();
+    const token = cookiesList.get("jwt_token")?.value;
+    if (!token) {
+        // Niet ingelogd? Redirect naar login vóór render
+        redirect("/login");
+    }
+
+    // 2) Fetch profiel (altijd vers)
+    const res = await fetch(
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/user/${props.params}`,
+        {
+            headers: { Authorization: `Bearer ${token}` },
+            cache: "no-store",
         }
-    }, [loading, me, router]);
+    );
 
-    // 2) Zodra we weten dat we ingelogd zijn, fetch het profiel
-    useEffect(() => {
-        if (me) {
-            (async () => {
-                const token = localStorage.getItem("jwt_token");
-                try {
-                    const res = await fetch(
-                        `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/user/${id}`,
-                        {
-                            headers: { Authorization: `Bearer ${token}` },
-                            cache: "no-store",
-                        }
-                    );
-                    if (!res.ok) {
-                        setError(
-                            `Gebruiker niet gevonden (status ${res.status})`
-                        );
-                    } else {
-                        setProfile(await res.json());
-                    }
-                } catch {
-                    setError("Kon profiel niet laden");
-                }
-            })();
-        }
-    }, [me, id]);
-
-    if (loading || (!me && !profile && !error)) {
-        return <p>Loading...</p>;
-    }
-    if (error) {
-        return (
-            <main className="p-8 text-red-600">
-                <h1 className="text-xl font-semibold mb-2">{error}</h1>
-                <Link href="/ranking" className="text-blue-600 hover:underline">
-                    ← Terug naar ranking
-                </Link>
-            </main>
-        );
-    }
-    if (!profile) {
-        return <p>Loading profiel…</p>;
+    if (!res.ok) {
+        // Fout? Toon overzichtelijke message
+        return <ErrorMessage status={res.status} />;
     }
 
+    const profile: User = await res.json();
+
+    // 3) Render volledig server-side
     return (
         <main className="max-w-3xl mx-auto p-8 space-y-6">
             <Link href="/ranking" className="text-blue-600 hover:underline">

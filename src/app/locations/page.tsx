@@ -24,24 +24,36 @@ function ErrorMessage({ status }: { status: number }) {
 
 export default async function LocationsPage() {
     console.log(process.env.NEXT_PUBLIC_BACKEND_URL + "/api/allLocations");
-    const [resLocations, resCategories] = await Promise.all([
-        fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/allLocations`, {
-            cache: "no-store",
-        }),
-        fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/allCategories`, {
-            cache: "force-cache",
-        }),
-    ]);
 
-    if (!resLocations.ok || !resCategories.ok) {
-        const status = !resLocations.ok
-            ? resLocations.status
-            : resCategories.status;
-        return <ErrorMessage status={status} />;
-    }
+    const respLocations = await fetch(
+        "http://localhost:3000/api/allLocations",
+        { next: { tags: ["locations"] } }
+    );
+    const locations: Location[] = await respLocations.json();
 
-    const locations: Location[] = await resLocations.json();
-    const categories: Category[] = await resCategories.json();
+    const respCategories = await fetch(
+        "http://localhost:3000/api/allCategories",
+        { next: { tags: ["categories"] } }
+    );
+    const categories: Category[] = await respCategories.json();
+    // const [resLocations, resCategories] = await Promise.all([
+    //     fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/allLocations`, {
+    //         cache: "no-store",
+    //     }),
+    //     fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/allCategories`, {
+    //         cache: "force-cache",
+    //     }),
+    // ]);
+
+    // if (!resLocations.ok || !resCategories.ok) {
+    //     const status = !resLocations.ok
+    //         ? resLocations.status
+    //         : resCategories.status;
+    //     return <ErrorMessage status={status} />;
+    // }
+
+    // const locations: Location[] = await resLocations.json();
+    // const categories: Category[] = await resCategories.json();
 
     return (
         <main className="p-8">
@@ -52,26 +64,4 @@ export default async function LocationsPage() {
             />
         </main>
     );
-}
-// app/api/login/route.ts
-import { NextResponse } from "next/server";
-
-export async function POST(request: Request) {
-    // Forward login request to backend
-    const backendRes = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/login`,
-        {
-            method: "POST",
-            credentials: "include", // forward cookies
-            headers: request.headers, // content-type, etc.
-            body: await request.text(),
-        }
-    );
-
-    // Clone headers so we can pass Set-Cookie through
-    const response = new NextResponse(backendRes.body, {
-        status: backendRes.status,
-        headers: backendRes.headers, // includes Set-Cookie
-    });
-    return response;
 }
