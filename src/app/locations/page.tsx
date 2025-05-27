@@ -2,6 +2,7 @@
 import LocationClient from "../components/LocationClient";
 import type { Category, Location } from "../type";
 import { Metadata } from "next";
+import { headers } from "next/headers";
 export const dynamic = "force-dynamic";
 // of: export const revalidate = 60;
 
@@ -23,19 +24,21 @@ function ErrorMessage({ status }: { status: number }) {
 
 export default async function LocationsPage() {
     console.log("Fetching locations and categories...");
-    console.log(
-        `Fetching locations from: ${process.env.NEXT_PUBLIC_FRONTEND_URL}/api/allLocations`
-    );
+    const host = (await headers()).get("host")!; // "localhost:3000" of "your-app.vercel.app"
+    const protocol = process.env.NODE_ENV === "production" ? "https" : "http";
+    const baseUrl = `${protocol}://${host}`;
     const respLocations = await fetch(
-        `${process.env.NEXT_PUBLIC_FRONTEND_URL}/api/allLocations`,
-        { next: { tags: ["locations"] } }
+        new URL(`/api/allLocations`, baseUrl).toString(),
+        {
+            next: { tags: ["locations"] },
+        }
     );
 
     const locations: Location[] = await respLocations.json();
     console.log(locations);
 
     const respCategories = await fetch(
-        `${process.env.NEXT_PUBLIC_FRONTEND_URL}/api/allCategories`,
+        new URL("/api/allCategories", baseUrl).toString(),
         { next: { tags: ["categories"] } }
     );
     const categories: Category[] = await respCategories.json();
