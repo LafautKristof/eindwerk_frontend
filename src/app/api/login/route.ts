@@ -1,12 +1,6 @@
 import { NextResponse } from "next/server";
 
-/**
- * Next.js API route: POST /api/login
- * Forwardt de login-request naar je Laravel-backend en proxy’t
- * status, body en eventuele Set-Cookie headers terug naar de client.
- */
 export async function POST(request: Request) {
-    // 1. Zorg dat je backend-URL is ingesteld
     const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
     if (!backendUrl) {
         console.error("[login] Missing NEXT_PUBLIC_BACKEND_URL");
@@ -16,14 +10,13 @@ export async function POST(request: Request) {
         );
     }
 
-    // 2. Forward de volledige request (headers + body) naar Laravel
     let backendRes: Response;
     try {
         backendRes = await fetch(`${backendUrl}/api/login`, {
             method: "POST",
-            headers: request.headers, // content-type, accept, etc.
-            credentials: "include", // forward cookies indien nodig
-            body: await request.text(), // raw body (JSON string)
+            headers: request.headers,
+            credentials: "include",
+            body: await request.text(),
         });
     } catch (err) {
         console.error("[login] Backend fetch failed:", err);
@@ -33,12 +26,31 @@ export async function POST(request: Request) {
         );
     }
 
-    // 3. Proxy de response terug naar de client
-    //    inclusief statusCode, body én headers (Set-Cookie)
-    const response = new NextResponse(backendRes.body, {
-        status: backendRes.status,
-        headers: backendRes.headers,
-    });
+    // 1. Fully parse the JSON from Laravel
+    let data: any;
+    try {
+        data = await backendRes.json();
+    } catch (err) {
+        console.error("[login] Failed to parse JSON from backend:", err);
+        return NextResponse.json(
+            { error: "Invalid JSON from backend" },
+            { status: 502 }
+        );
+    }
 
-    return response;
+    // 2. Clean up any CORS headers (optional)
+    const headers = new Headers();
+    headers.set("Content-Type", "application/json");
+
+    // If your backend sets cookies (e.g. a JWT cookie), forward them:
+    backendRes.headers
+        .get("set-cookie")
+        ?.split(",") // edge runtime might concatenate multiple cookies
+        .forEach((cookie) => headers.append("Set-Cookie", cookie));
+
+    // 3. Respond with NextResponse.json using the object
+    return new NextResponse(JSON.stringify(data), {
+        status: backendRes.status,
+        headers,
+    });
 }

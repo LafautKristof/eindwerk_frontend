@@ -8,7 +8,6 @@ import React, {
     ReactNode,
 } from "react";
 import type { User } from "../type";
-import { headers } from "next/headers";
 
 interface UserContextValue {
     user: User | null;
@@ -57,40 +56,30 @@ export function UserProvider({ children }: { children: ReactNode }) {
     // Login: ontvang token en user, bewaar token en update state
     const login = async (email: string, password: string): Promise<void> => {
         setLoading(true);
+        try {
+            const res = await fetch("/api/login", {
+                method: "POST",
+                headers: {
+                    "Content-Type": "application/json",
+                    Accept: "application/json",
+                },
+                body: JSON.stringify({ email, password }),
+                cache: "no-store",
+                credentials: "include",
+            });
 
-        // Bepaal host & protocol voor relative API call
-        const host = (await headers()).get("host");
-        if (!host) {
+            console.log("Login successful:", res.status);
+            const data = await res.json();
+            console.log("Login response:", data);
+            // Sla token op en update user state
+            localStorage.setItem("jwt_token", data.token);
+            setUser(data.user);
+        } catch (err) {
+            // rethrow for UI handling
+            throw err;
+        } finally {
             setLoading(false);
-            throw new Error("Unable to determine host");
         }
-        const protocol =
-            process.env.NODE_ENV === "production" ? "https" : "http";
-        const baseUrl = `${protocol}://${host}`;
-        const url = new URL("/api/login", baseUrl).toString();
-
-        const res = await fetch(url, {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json",
-                Accept: "application/json",
-            },
-            body: JSON.stringify({ email, password }),
-            cache: "no-store",
-            credentials: "include",
-        });
-
-        if (!res.ok) {
-            const errJson = await res.json().catch(() => ({}));
-            setLoading(false);
-            throw new Error(errJson.error || `Login failed (${res.status})`);
-        }
-
-        const data = await res.json();
-        // Sla token op en update user state
-        localStorage.setItem("jwt_token", data.token);
-        setUser(data.user);
-        setLoading(false);
     };
 
     // Logout: roep backend-logout aan, verwijder token en update state
@@ -110,7 +99,8 @@ export function UserProvider({ children }: { children: ReactNode }) {
     };
 
     useEffect(() => {
-        fetchUser();
+        // Only run in browser
+        if (typeof window !== "undefined") fetchUser();
     }, []);
 
     return (
