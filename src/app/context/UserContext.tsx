@@ -54,6 +54,7 @@ export function UserProvider({ children }: { children: ReactNode }) {
     };
 
     // Login: ontvang token en user, bewaar token en update state
+    // context/UserContext.tsx (or wherever your login lives)
     const login = async (email: string, password: string): Promise<void> => {
         setLoading(true);
         try {
@@ -68,15 +69,25 @@ export function UserProvider({ children }: { children: ReactNode }) {
                 credentials: "include",
             });
 
-            console.log("Login successful:", res.status);
+            // If the status is not 2xx, throw an error
+            if (!res.ok) {
+                const errJson = await res.json().catch(() => ({}));
+                throw new Error(
+                    errJson.error || `Login failed (${res.status})`
+                );
+            }
+
+            // Parse JSON (parsing will also throw if invalid JSON)
             const data = await res.json();
-            console.log("Login response:", data);
-            // Sla token op en update user state
+
+            // If data doesn’t have a token or user, treat as error
+            if (!data.token || !data.user) {
+                throw new Error("Malformed login response");
+            }
+
+            // Persist and update state
             localStorage.setItem("jwt_token", data.token);
             setUser(data.user);
-        } catch (err) {
-            // rethrow for UI handling
-            throw err;
         } finally {
             setLoading(false);
         }
