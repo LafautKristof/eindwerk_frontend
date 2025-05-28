@@ -1,6 +1,7 @@
 import { Location } from "src/app/type";
 import { NextResponse } from "next/server";
 export async function GET() {
+    console.log("get all locations");
     const backendBase = process.env.NEXT_PUBLIC_BACKEND_URL;
     if (!backendBase) {
         console.error("🎯 Missing NEXT_PUBLIC_BACKEND_URL");

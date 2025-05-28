@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 
 export async function POST(request: Request) {
     const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
+    console.log("[login] Backend URL:", backendUrl);
     if (!backendUrl) {
         console.error("[login] Missing NEXT_PUBLIC_BACKEND_URL");
         return NextResponse.json(
