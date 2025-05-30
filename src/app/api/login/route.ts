@@ -10,11 +10,11 @@ export async function POST(request: Request) {
             { status: 400 }
         );
     }
-
+    const formData = await request.formData();
     // forward naar Laravel
     const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/login`,
-        { method: "POST", body: form, cache: "no-store" }
+        { method: "POST", body: formData, cache: "no-store" }
     );
 
     if (!res.ok) {
@@ -29,7 +29,7 @@ export async function POST(request: Request) {
     console.log("token in route-login", token);
     // Maak een redirect-response
     const redirectResponse = NextResponse.redirect(
-        new URL("/dashboard", req.url),
+        new URL("/dashboard", request.url),
         302
     );
 
