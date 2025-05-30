@@ -34,9 +34,12 @@ type Props = {
 };
 
 export default async function ProfilePage(props: Props) {
+    console.log("props in profile", (await props.params).id);
+    const id = (await props.params).id;
     // 1) Haal JWT-token uit de cookies (server-side)
     const cookiesList = await cookies();
-    const token = cookiesList.get("jwt_token")?.value;
+    const token = cookiesList.get("auth_token")?.value;
+    console.log("token in profile", token);
     if (!token) {
         // Niet ingelogd? Redirect naar login vóór render
         redirect("/login");
@@ -44,13 +47,13 @@ export default async function ProfilePage(props: Props) {
 
     // 2) Fetch profiel (altijd vers)
     const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/user/${props.params}`,
+        `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/user/${id}`,
         {
             headers: { Authorization: `Bearer ${token}` },
             cache: "no-store",
         }
     );
-
+    console.log("res in profile", res);
     if (!res.ok) {
         // Fout? Toon overzichtelijke message
         return <ErrorMessage status={res.status} />;

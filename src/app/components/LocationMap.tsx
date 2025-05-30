@@ -17,7 +17,9 @@ import {
 import { useRouter } from "next/navigation";
 import type { Location } from "../type";
 import { useUser } from "../context/UserContext";
-import { useLocation } from "../context/LocationContext";
+import { useLocation } from "../context/UserLocationContext";
+import { useLocationProximityChecker } from "../hooks/useLocationProximityChecker";
+import { CheckinButton } from "../components/CheckinButton";
 
 export interface LocationMapProps {
     locations: Location[];
@@ -25,8 +27,14 @@ export interface LocationMapProps {
 
 // Force client-only render to avoid SSR and double init issues
 const LocationMapComponent: React.FC<LocationMapProps> = ({ locations }) => {
-    const { user, loading } = useUser();
-    const { location: userLocation } = useLocation();
+    const { user, loading: userLoading } = useUser();
+    const { location: userPos } = useLocation(); //userLocation
+
+    const { magInchecken, locatie } = useLocationProximityChecker(
+        userPos,
+        locations
+    );
+
     const router = useRouter();
     // unique key to remount the map on each render in strict mode
     const [mapKey] = useState(
@@ -52,7 +60,7 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({ locations }) => {
         return L.divIcon({ html: svg, className: "" });
     };
 
-    const profileUrl = loading
+    const profileUrl = userLoading
         ? "/undefined_picture.png"
         : user
         ? user.path_image_profile || "/undefined_picture.png"
@@ -70,82 +78,92 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({ locations }) => {
     });
 
     return (
-        <MapContainer
-            key={mapKey}
-            center={DEFAULT_CENTER}
-            zoom={DEFAULT_ZOOM}
-            scrollWheelZoom={false}
-            className="h-[500px] w-full"
-        >
-            <ResizeHandler />
-            <TileLayer
-                attribution='&copy; <a href="https://www.openstreetmap.org/">OSM</a>'
-                url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
-            />
+        <>
+            <CheckinButton locations={locations} />
 
-            {!loading && (
-                <Marker
-                    position={
-                        userLocation
-                            ? [userLocation.latitude, userLocation.longitude]
-                            : DEFAULT_CENTER
-                    }
-                    icon={userIcon}
-                    eventHandlers={{
-                        click: () => router.push(user ? "/profile" : "/login"),
-                    }}
+            <MapContainer
+                key={mapKey}
+                center={DEFAULT_CENTER}
+                zoom={DEFAULT_ZOOM}
+                scrollWheelZoom={false}
+                className=" relative z-0 h-[500px] w-full"
+            >
+                <ResizeHandler />
+                <TileLayer
+                    attribution='&copy; <a href="https://www.openstreetmap.org/">OSM</a>'
+                    url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                 />
-            )}
 
-            {locations.map((loc) => {
-                if (loc.latitude == null || loc.longitude == null) return null;
-                return (
+                {!userLoading && (
                     <Marker
-                        key={loc.id}
-                        position={[loc.latitude, loc.longitude]}
-                        icon={getCustomIcon(loc.category.color ?? "#3388ff")}
-                    >
-                        <Popup maxWidth={200} minWidth={200}>
-                            <div
-                                onClick={() =>
-                                    router.push(`/locations/${loc.id}`)
-                                }
-                                className="cursor-pointer p-2 w-[200px]"
-                            >
-                                <h3 className="text-lg font-bold leading-tight mb-2 break-words">
-                                    {loc.name}
-                                </h3>
-                                <div className="flex items-start gap-2">
-                                    {loc.photo && (
-                                        <div className="w-20 h-20 flex-shrink-0 overflow-hidden rounded">
-                                            <img
-                                                src={loc.photo}
-                                                alt={loc.name}
-                                                className="w-full h-full object-cover"
-                                            />
+                        position={
+                            userPos
+                                ? [userPos.latitude, userPos.longitude]
+                                : DEFAULT_CENTER
+                        }
+                        icon={userIcon}
+                        eventHandlers={{
+                            click: () =>
+                                router.push(
+                                    user ? `/profile/${user.id}` : "/login"
+                                ),
+                        }}
+                    />
+                )}
+
+                {locations.map((loc) => {
+                    if (loc.latitude == null || loc.longitude == null)
+                        return null;
+                    return (
+                        <Marker
+                            key={loc.id}
+                            position={[loc.latitude, loc.longitude]}
+                            icon={getCustomIcon(
+                                loc.category.color ?? "#3388ff"
+                            )}
+                        >
+                            <Popup maxWidth={200} minWidth={200}>
+                                <div
+                                    onClick={() =>
+                                        router.push(`/locations/${loc.id}`)
+                                    }
+                                    className="cursor-pointer p-2 w-[200px]"
+                                >
+                                    <h3 className="text-lg font-bold leading-tight mb-2 break-words">
+                                        {loc.name}
+                                    </h3>
+                                    <div className="flex items-start gap-2">
+                                        {loc.photo && (
+                                            <div className="w-20 h-20 flex-shrink-0 overflow-hidden rounded">
+                                                <img
+                                                    src={loc.photo}
+                                                    alt={loc.name}
+                                                    className="w-full h-full object-cover"
+                                                />
+                                            </div>
+                                        )}
+                                        <p className="text-xs text-gray-600 flex-1 break-words">
+                                            {loc.description}
+                                        </p>
+                                    </div>
+                                    <div className="flex justify-center items-center text-xs text-gray-500 space-x-4 mt-2">
+                                        <div className="flex items-center gap-1">
+                                            <FaRegComment /> {loc.reviews_count}
                                         </div>
-                                    )}
-                                    <p className="text-xs text-gray-600 flex-1 break-words">
-                                        {loc.description}
-                                    </p>
-                                </div>
-                                <div className="flex justify-center items-center text-xs text-gray-500 space-x-4 mt-2">
-                                    <div className="flex items-center gap-1">
-                                        <FaRegComment /> {loc.reviews_count}
-                                    </div>
-                                    <div className="flex items-center gap-1">
-                                        <FaThumbsUp /> {loc.likes_count}
-                                    </div>
-                                    <div className="flex items-center gap-1">
-                                        <FaCheck /> {loc.checkins_count}
+                                        <div className="flex items-center gap-1">
+                                            <FaThumbsUp /> {loc.likes_count}
+                                        </div>
+                                        <div className="flex items-center gap-1">
+                                            <FaCheck /> {loc.checkins_count}
+                                        </div>
                                     </div>
                                 </div>
-                            </div>
-                        </Popup>
-                    </Marker>
-                );
-            })}
-        </MapContainer>
+                            </Popup>
+                        </Marker>
+                    );
+                })}
+            </MapContainer>
+        </>
     );
 };
 

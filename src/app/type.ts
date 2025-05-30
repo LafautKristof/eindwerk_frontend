@@ -65,3 +65,8 @@ export type User = {
     likes_count: number;
     checkins_count: number;
 };
+
+export type GeoLocation = {
+    latitude: number;
+    longitude: number;
+};
