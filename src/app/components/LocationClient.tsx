@@ -5,7 +5,7 @@ import { useState, useEffect, useMemo } from "react";
 import LocationFilter from "../components/LocationFilter";
 import { getDistanceFromLatLongInKm } from "../lib/geo";
 import { useUser } from "../context/UserContext";
-import { useLocation } from "../context/LocationContext";
+import { useLocation } from "../context/UserLocationContext";
 import type { Location, Category, Checkins } from "../type";
 
 const LocationMap = dynamic(() => import("../components/LocationMap"), {
@@ -52,7 +52,7 @@ export default function LocationsClient({
             );
             if (res.ok) {
                 const data: Checkins[] = await res.json();
-                console.log("data", data);
+
                 const ids = data
                     .map((c: any) => c.location_id ?? c.location?.id)
                     .filter((id): id is number => typeof id === "number");

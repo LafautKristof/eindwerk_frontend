@@ -1,11 +1,11 @@
 "use client";
-
+import { registerUser } from "../actions/registerUser";
 export default function RegisterPage() {
     return (
         <div className="max-w-md mx-auto mt-20 p-6 border rounded">
             <h1 className="text-2xl mb-4">Inloggen</h1>
             {/* {error && <p className="text-red-500 mb-2">{error.data as}</p>} */}
-            <form className="space-y-4">
+            <form className="space-y-4" action={registerUser}>
                 <div>
                     <label htmlFor="email" className="block font-medium">
                         E-mail

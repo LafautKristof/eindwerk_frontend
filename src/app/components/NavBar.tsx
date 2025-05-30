@@ -2,27 +2,31 @@
 "use client";
 
 import { useUser } from "../context/UserContext";
+import { useRouter } from "next/navigation";
 
 export function Navbar() {
-    const { user, logout, loading } = useUser();
+    const router = useRouter();
+    const { user, loading } = useUser();
 
     if (loading) return <nav className="p-4 bg-gray-100">Loading…</nav>;
 
     return (
-        <nav className="p-4 bg-gray-100 flex justify-between items-center">
-            <span>🌍 Mijn App</span>
+        <header className="p-4 bg-gray-100 flex justify-between items-center">
+            <h1 className="text-xl font-bold">Mijn App</h1>
             {user ? (
-                <div className="flex items-center space-x-4">
-                    <span>Welkom, {user.name}!</span>
-                    <button onClick={logout} className="underline">
-                        Logout
+                <form action="/api/logout" method="post" className="m-0">
+                    <button
+                        type="submit"
+                        className="text-red-600 hover:underline"
+                    >
+                        Uitloggen
                     </button>
-                </div>
+                </form>
             ) : (
-                <a href="/login" className="underline">
-                    Login
+                <a href="/login" className="text-blue-600 hover:underline">
+                    Inloggen
                 </a>
             )}
-        </nav>
+        </header>
     );
 }

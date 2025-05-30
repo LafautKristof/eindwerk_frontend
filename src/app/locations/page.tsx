@@ -23,7 +23,6 @@ function ErrorMessage({ status }: { status: number }) {
 }
 
 export default async function LocationsPage() {
-    console.log("Fetching locations and categories...");
     const host = (await headers()).get("host")!; // "localhost:3000" of "your-app.vercel.app"
     const protocol = process.env.NODE_ENV === "production" ? "https" : "http";
     const baseUrl = `${protocol}://${host}`;
@@ -35,7 +34,6 @@ export default async function LocationsPage() {
     );
 
     const locations: Location[] = await respLocations.json();
-    console.log(locations);
 
     const respCategories = await fetch(
         new URL("/api/allCategories", baseUrl).toString(),
