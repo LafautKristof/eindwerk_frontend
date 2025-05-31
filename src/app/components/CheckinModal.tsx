@@ -16,18 +16,15 @@ export function CheckinModal({ locatie, onClose }: CheckinModalProps) {
     const [photoBlob, setPhotoBlob] = useState<Blob | null>(null);
     const [comment, setComment] = useState("");
     const [rating, setRating] = useState(0);
+
+    // Als de browser getUserMedia ondersteunt, probeer dan live camera te starten
     const [showFallback, setShowFallback] = useState(false);
 
-    // Bij mount: controleer meteen of we de camera mogen gebruiken
     useEffect(() => {
-        // 1) Safely check of getUserMedia() überhaupt bestaat
-        const supportsGetUserMedia =
-            typeof navigator !== "undefined" &&
-            !!navigator.mediaDevices &&
-            typeof navigator.mediaDevices.getUserMedia === "function";
+        const supportsCamera =
+            !!navigator.mediaDevices?.getUserMedia && window.isSecureContext;
 
-        // 2) We willen alleen live-camera opstarten als we WÉT dat de browser het ondersteunt
-        if (supportsGetUserMedia && window.isSecureContext) {
+        if (supportsCamera) {
             navigator.mediaDevices
                 .getUserMedia({ video: { facingMode: "environment" } })
                 .then((s) => {
@@ -36,28 +33,22 @@ export function CheckinModal({ locatie, onClose }: CheckinModalProps) {
                         videoRef.current.srcObject = s;
                     }
                 })
-                .catch((err) => {
-                    console.warn("getUserMedia failed:", err);
-                    toast.info(
-                        "Live-camera niet beschikbaar, u kunt een foto uploaden."
-                    );
+                .catch((_) => {
+                    // getUserMedia mislukt (bv. geen toestemming of niet beschikbaar)
                     setShowFallback(true);
                 });
         } else {
-            // óf er is geen getUserMedia-API, óf we zijn niet in HTTPS → fallback
-            toast.info(
-                "Gebruik van live-camera niet ondersteund, u kunt een foto uploaden."
-            );
+            // geen getUserMedia óf HTTP-only, dus directe fallback
             setShowFallback(true);
         }
 
-        // Cleanup: stop de tracks wanneer de modal sluit
         return () => {
+            // zorg dat we de camera tracks stoppen als we weggaan
             stream?.getTracks().forEach((t) => t.stop());
         };
     }, []);
 
-    // Functie om een foto te “capturen” vanuit <video>
+    // Foto maken vanuit de live-video (alleen als getUserMedia werkt)
     const capture = () => {
         if (!videoRef.current || !canvasRef.current) return;
         const video = videoRef.current;
@@ -69,7 +60,7 @@ export function CheckinModal({ locatie, onClose }: CheckinModalProps) {
         canvas.toBlob((b) => b && setPhotoBlob(b), "image/jpeg");
     };
 
-    // Als je de file-input verandert (fallback), zet je photoBlob direct op het File-object
+    // Fallback: gebruiker kiest of maakt een foto met file input
     const onFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (file) {
@@ -77,14 +68,13 @@ export function CheckinModal({ locatie, onClose }: CheckinModalProps) {
         }
     };
 
-    // Form validatie: alle drie de velden verplicht
     const isFormValid = !!photoBlob && comment.trim() !== "" && rating > 0;
 
-    // native form-submit mag alleen als isFormValid
     const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         if (!isFormValid) {
             e.preventDefault();
         }
+        // Als geldig, stuurt de browser door naar /api/checkin met multipart/form-data
     };
 
     return (
@@ -102,35 +92,30 @@ export function CheckinModal({ locatie, onClose }: CheckinModalProps) {
                     Check-in bij {locatie.name}
                 </h2>
 
-                {/* Als er nog geen foto is, toon óf de live‐camera óf de fallback input */}
                 {!photoBlob ? (
                     <>
                         {showFallback ? (
-                            // **FALLBACK**: laat gebruiker foto uploaden via file‐input
+                            // **FALLBACK: file-input** (zichtbaar, geen hidden)
                             <div>
                                 <label
                                     htmlFor="photoInput"
-                                    className="block w-full border-2 border-dashed border-gray-300 rounded p-8 text-center cursor-pointer hover:border-gray-400"
+                                    className="block w-full border-2 border-dashed rounded p-8 text-center text-gray-500 hover:border-gray-400 cursor-pointer"
                                 >
-                                    📁 Upload een foto
+                                    📁 Upload of maak een foto
                                     <input
                                         type="file"
                                         id="photoInput"
                                         name="photo"
                                         accept="image/*"
+                                        capture="environment"
                                         required
                                         className="hidden"
-                                        capture="environment"
                                         onChange={onFileChange}
                                     />
                                 </label>
-                                <p className="text-xs text-gray-500 mt-2">
-                                    (Gebruik de camera of kies een foto uit de
-                                    galerij.)
-                                </p>
                             </div>
                         ) : (
-                            // **LIVE‐CAMERA**: Desktop of mobiele browser met getUserMedia
+                            // **LIVE CAMERA** (alleen als getUserMedia werkt)
                             <>
                                 <video
                                     ref={videoRef}
@@ -149,7 +134,7 @@ export function CheckinModal({ locatie, onClose }: CheckinModalProps) {
                         )}
                     </>
                 ) : (
-                    // Zodra photoBlob bestaat, tonen we de preview + verborgen file‐input én “Opnieuw” knop
+                    // Zodra we photoBlob hebben (van live of file), tonen we preview en hidden input
                     <>
                         <img
                             src={URL.createObjectURL(photoBlob)}
@@ -157,7 +142,6 @@ export function CheckinModal({ locatie, onClose }: CheckinModalProps) {
                             className="w-full rounded shadow"
                         />
 
-                        {/* verborgen file-input die we vullen met de Blob of File */}
                         <input
                             type="file"
                             name="photo"
@@ -166,7 +150,6 @@ export function CheckinModal({ locatie, onClose }: CheckinModalProps) {
                             hidden
                             ref={(el) => {
                                 if (el && photoBlob) {
-                                    // photoBlob kan al een File zijn (fallback) óf een Blob (live capture)
                                     const file =
                                         photoBlob instanceof File
                                             ? photoBlob
@@ -182,7 +165,6 @@ export function CheckinModal({ locatie, onClose }: CheckinModalProps) {
                             }}
                         />
 
-                        {/* Op desktop kun je opnieuw een live‐camera‐foto nemen */}
                         {!showFallback && (
                             <button
                                 type="button"
