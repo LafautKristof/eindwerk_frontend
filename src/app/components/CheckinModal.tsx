@@ -11,13 +11,12 @@ interface CheckinModalProps {
 export function CheckinModal({ locatie, onClose }: CheckinModalProps) {
     const videoRef = useRef<HTMLVideoElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
+    const fileInputRef = useRef<HTMLInputElement>(null);
 
     const [stream, setStream] = useState<MediaStream | null>(null);
     const [photoBlob, setPhotoBlob] = useState<Blob | null>(null);
     const [comment, setComment] = useState("");
     const [rating, setRating] = useState(0);
-
-    // Als de browser getUserMedia ondersteunt, probeer dan live camera te starten
     const [showFallback, setShowFallback] = useState(false);
 
     useEffect(() => {
@@ -33,22 +32,22 @@ export function CheckinModal({ locatie, onClose }: CheckinModalProps) {
                         videoRef.current.srcObject = s;
                     }
                 })
-                .catch((_) => {
-                    // getUserMedia mislukt (bv. geen toestemming of niet beschikbaar)
+                .catch(() => {
+                    toast.info(
+                        "Live-camera niet beschikbaar, je kunt een foto uploaden."
+                    );
                     setShowFallback(true);
                 });
         } else {
-            // geen getUserMedia óf HTTP-only, dus directe fallback
+            toast.info("Live-camera niet ondersteund; upload een foto.");
             setShowFallback(true);
         }
 
         return () => {
-            // zorg dat we de camera tracks stoppen als we weggaan
-            stream?.getTracks().forEach((t) => t.stop());
+            stream?.getTracks().forEach((track) => track.stop());
         };
     }, []);
 
-    // Foto maken vanuit de live-video (alleen als getUserMedia werkt)
     const capture = () => {
         if (!videoRef.current || !canvasRef.current) return;
         const video = videoRef.current;
@@ -60,7 +59,6 @@ export function CheckinModal({ locatie, onClose }: CheckinModalProps) {
         canvas.toBlob((b) => b && setPhotoBlob(b), "image/jpeg");
     };
 
-    // Fallback: gebruiker kiest of maakt een foto met file input
     const onFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0];
         if (file) {
@@ -74,7 +72,7 @@ export function CheckinModal({ locatie, onClose }: CheckinModalProps) {
         if (!isFormValid) {
             e.preventDefault();
         }
-        // Als geldig, stuurt de browser door naar /api/checkin met multipart/form-data
+        // anders laat je browser de multipart/form-data naar /api/checkin sturen
     };
 
     return (
@@ -95,27 +93,31 @@ export function CheckinModal({ locatie, onClose }: CheckinModalProps) {
                 {!photoBlob ? (
                     <>
                         {showFallback ? (
-                            // **FALLBACK: file-input** (zichtbaar, geen hidden)
-                            <div>
+                            // → **FALLBACK UITSLUITEND MET LABEL/INPUT**, NIET MET .click()
+                            <div className="text-center">
                                 <label
                                     htmlFor="photoInput"
-                                    className="block w-full border-2 border-dashed rounded p-8 text-center text-gray-500 hover:border-gray-400 cursor-pointer"
+                                    className="block w-full border-2 border-dashed rounded p-6 text-gray-700 hover:border-gray-500 cursor-pointer"
                                 >
                                     📁 Upload of maak een foto
-                                    <input
-                                        type="file"
-                                        id="photoInput"
-                                        name="photo"
-                                        accept="image/*"
-                                        capture="environment"
-                                        required
-                                        className="hidden"
-                                        onChange={onFileChange}
-                                    />
                                 </label>
+                                <input
+                                    ref={fileInputRef}
+                                    type="file"
+                                    id="photoInput"
+                                    name="photo"
+                                    accept="image/*"
+                                    capture="environment"
+                                    required
+                                    className="hidden"
+                                    onChange={onFileChange}
+                                />
+                                <p className="text-xs text-gray-500 mt-2">
+                                    (Tik om camera of galerij te openen)
+                                </p>
                             </div>
                         ) : (
-                            // **LIVE CAMERA** (alleen als getUserMedia werkt)
+                            // LIVE‐CAMERA (desktop/ondersteunde mobiele browsers)
                             <>
                                 <video
                                     ref={videoRef}
@@ -134,7 +136,7 @@ export function CheckinModal({ locatie, onClose }: CheckinModalProps) {
                         )}
                     </>
                 ) : (
-                    // Zodra we photoBlob hebben (van live of file), tonen we preview en hidden input
+                    // Zodra we photoBlob hebben, tonen we preview + verborgen input
                     <>
                         <img
                             src={URL.createObjectURL(photoBlob)}
@@ -143,6 +145,7 @@ export function CheckinModal({ locatie, onClose }: CheckinModalProps) {
                         />
 
                         <input
+                            ref={fileInputRef}
                             type="file"
                             name="photo"
                             accept="image/*"
@@ -156,7 +159,9 @@ export function CheckinModal({ locatie, onClose }: CheckinModalProps) {
                                             : new File(
                                                   [photoBlob],
                                                   "photo.jpg",
-                                                  { type: "image/jpeg" }
+                                                  {
+                                                      type: "image/jpeg",
+                                                  }
                                               );
                                     const dt = new DataTransfer();
                                     dt.items.add(file);
