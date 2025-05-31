@@ -12,7 +12,7 @@ export function useUserRanking() {
 
         const fetchRanking = async () => {
             try {
-                const res = await fetch(`/api/ranking/user`, {
+                const res = await fetch(`/api/ranking`, {
                     credentials: "include",
                     headers: { Accept: "application/json" },
                 });
