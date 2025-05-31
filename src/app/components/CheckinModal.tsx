@@ -11,24 +11,48 @@ interface CheckinModalProps {
 export function CheckinModal({ locatie, onClose }: CheckinModalProps) {
     const videoRef = useRef<HTMLVideoElement>(null);
     const canvasRef = useRef<HTMLCanvasElement>(null);
+
     const [stream, setStream] = useState<MediaStream | null>(null);
     const [photoBlob, setPhotoBlob] = useState<Blob | null>(null);
     const [comment, setComment] = useState("");
     const [rating, setRating] = useState(0);
+    const [useFallback, setUseFallback] = useState(false);
 
-    // Start camera zodra de modal opent
+    // Bij mount: controleer of getUserMedia wél werkt
     useEffect(() => {
-        navigator.mediaDevices
-            .getUserMedia({ video: { facingMode: "environment" } })
-            .then((s) => {
-                setStream(s);
-                if (videoRef.current) videoRef.current.srcObject = s;
-            })
-            .catch(() => toast.error("Camera niet beschikbaar"));
-        return () => stream?.getTracks().forEach((t) => t.stop());
+        // 1) Alleen proberen als Secure Context (HTTPS)
+        if (
+            typeof navigator !== "undefined" &&
+            navigator.mediaDevices?.getUserMedia &&
+            window.isSecureContext
+        ) {
+            navigator.mediaDevices
+                .getUserMedia({ video: { facingMode: "environment" } })
+                .then((s) => {
+                    setStream(s);
+                    if (videoRef.current) {
+                        videoRef.current.srcObject = s;
+                    }
+                })
+                .catch((err) => {
+                    console.warn("getUserMedia failed:", err);
+                    toast.error("Camera niet beschikbaar (fallback gebruikt)");
+                    setUseFallback(true);
+                });
+        } else {
+            // Weet zeker dat fallback actief is als geen HTTPS of geen getUserMedia
+            toast.info(
+                "Gebruik van camera is niet beschikbaar in deze browser. Je kunt een foto uploaden."
+            );
+            setUseFallback(true);
+        }
+
+        return () => {
+            stream?.getTracks().forEach((t) => t.stop());
+        };
     }, []);
 
-    // Foto maken
+    // Foto maken vanuit video-tag
     const capture = () => {
         if (!videoRef.current || !canvasRef.current) return;
         const video = videoRef.current;
@@ -40,10 +64,15 @@ export function CheckinModal({ locatie, onClose }: CheckinModalProps) {
         canvas.toBlob((b) => b && setPhotoBlob(b), "image/jpeg");
     };
 
-    // Validatie: alle velden moeten ingevuld zijn
+    // Fallback: file input change handler
+    const onFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        setPhotoBlob(file);
+    };
+
     const isFormValid = !!photoBlob && comment.trim() !== "" && rating > 0;
 
-    // Je hoeft hier geen fetch te doen; native form‐submit pakt alles op
     const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
         if (!isFormValid) {
             e.preventDefault();
@@ -67,24 +96,39 @@ export function CheckinModal({ locatie, onClose }: CheckinModalProps) {
 
                 {!photoBlob ? (
                     <>
-                        {/* Live-camera preview */}
-                        <video
-                            ref={videoRef}
-                            autoPlay
-                            playsInline
-                            className="w-full rounded shadow"
-                        />
-                        <button
-                            type="button"
-                            onClick={capture}
-                            className="btn w-full"
-                        >
-                            📸 Neem foto
-                        </button>
+                        {useFallback ? (
+                            // Fallback voor mobile: laat gebruiker camera of galerie kiezen
+                            <input
+                                type="file"
+                                name="photo"
+                                accept="image/*"
+                                capture="environment"
+                                required
+                                className="block w-full"
+                                onChange={onFileChange}
+                            />
+                        ) : (
+                            // Standaard desktop-lifecycle met live-preview
+                            <>
+                                <video
+                                    ref={videoRef}
+                                    autoPlay
+                                    playsInline
+                                    className="w-full rounded shadow"
+                                />
+                                <button
+                                    type="button"
+                                    onClick={capture}
+                                    className="btn w-full mt-2"
+                                >
+                                    📸 Neem foto
+                                </button>
+                            </>
+                        )}
                     </>
                 ) : (
                     <>
-                        {/* Preview en hidden file-input */}
+                        {/* Preview + hidden file-input voor native form-submit */}
                         <img
                             src={URL.createObjectURL(photoBlob)}
                             alt="Preview"
@@ -95,27 +139,33 @@ export function CheckinModal({ locatie, onClose }: CheckinModalProps) {
                             name="photo"
                             accept="image/*"
                             required
-                            className="hidden"
+                            hidden
                             ref={(el) => {
                                 if (el && photoBlob) {
-                                    const file = new File(
-                                        [photoBlob],
-                                        "photo.jpg",
-                                        { type: "image/jpeg" }
-                                    );
+                                    // photoBlob kan een Blob of File zijn
+                                    const file =
+                                        photoBlob instanceof File
+                                            ? photoBlob
+                                            : new File(
+                                                  [photoBlob],
+                                                  "photo.jpg",
+                                                  { type: "image/jpeg" }
+                                              );
                                     const dt = new DataTransfer();
                                     dt.items.add(file);
                                     el.files = dt.files;
                                 }
                             }}
                         />
-                        <button
-                            type="button"
-                            onClick={() => setPhotoBlob(null)}
-                            className="btn w-full"
-                        >
-                            🔄 Opnieuw
-                        </button>
+                        {!useFallback && (
+                            <button
+                                type="button"
+                                onClick={() => setPhotoBlob(null)}
+                                className="btn w-full mt-2"
+                            >
+                                🔄 Opnieuw
+                            </button>
+                        )}
                     </>
                 )}
 
@@ -161,7 +211,6 @@ export function CheckinModal({ locatie, onClose }: CheckinModalProps) {
                     </button>
                 </div>
 
-                {/* Canvas blijft verborgen */}
                 <canvas ref={canvasRef} className="hidden" />
             </form>
         </Modal>
