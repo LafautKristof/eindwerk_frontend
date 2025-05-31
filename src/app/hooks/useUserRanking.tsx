@@ -12,13 +12,10 @@ export function useUserRanking() {
 
         const fetchRanking = async () => {
             try {
-                const res = await fetch(
-                    `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/ranking/user`,
-                    {
-                        credentials: "include",
-                        headers: { Accept: "application/json" },
-                    }
-                );
+                const res = await fetch(`/api/ranking/user`, {
+                    credentials: "include",
+                    headers: { Accept: "application/json" },
+                });
 
                 if (res.status === 401) {
                     throw new Error("Niet ingelogd");
