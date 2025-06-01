@@ -25,7 +25,6 @@ export default function Dashboard() {
     const [recommended, setRecommended] = useState<Location[]>([]);
 
     useEffect(() => {
-        // Simuleer data ophalen
         setActivities([
             { location: "Kasteel van Laarne", date: "26 mei 2025", points: 50 },
             {
