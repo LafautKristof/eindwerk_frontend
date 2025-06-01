@@ -8,15 +8,9 @@ import {
     useState,
     useEffect,
 } from "react";
-
+import { User } from "../type";
 // Definieer hier het “shape” van je User‐object.
 // Dit moet overeenkomen met wat je backend terugstuurt vanuit /api/auth/me
-export interface User {
-    id: number;
-    name: string;
-    points?: number;
-    // … voeg hier andere velden toe die je later nodig hebt
-}
 
 interface ContextValue {
     user: User | null;
@@ -43,7 +37,7 @@ export default function UserProvider({ children }: { children: ReactNode }) {
 
                 if (res.ok) {
                     // 200 OK: haal de user‐data op
-                    const data: { id: number; name: string; points?: number } =
+                    const data: { id: number; name: string; points: number } =
                         await res.json();
                     setUser({
                         id: data.id,

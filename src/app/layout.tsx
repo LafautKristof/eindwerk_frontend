@@ -28,7 +28,7 @@ const RootLayout = async ({ children }: { children: React.ReactNode }) => {
     return (
         <html>
             <body>
-                <UserProvider initialUser={user}>
+                <UserProvider>
                     <LocationProvider>
                         <ToastContainer
                             position="top-center"

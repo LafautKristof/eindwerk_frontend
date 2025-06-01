@@ -1,7 +1,7 @@
 // app/categories/page.tsx
 
 import Link from "next/link";
-
+export const dynamic = "force-dynamic";
 // Definieer hier je type, passend bij wat Laravel terugstuurt
 export interface Category {
     id: number;

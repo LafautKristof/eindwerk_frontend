@@ -58,12 +58,12 @@ export type Reviews = {
 export type User = {
     id: number;
     name: string;
-    email: string;
-    path_image_profile: string;
-    points: number;
-    reviews_count: number;
-    likes_count: number;
-    checkins_count: number;
+    email?: string;
+    path_image_profile?: string;
+    points?: number;
+    reviews_count?: number;
+    likes_count?: number;
+    checkins_count?: number;
 };
 
 export type GeoLocation = {
