@@ -1,1 +1,14 @@
 @import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@100..900&display=swap");
+
+@theme {
+    --broken_white: #f5f0e6;
+    --dark_grey: #4a4a4a;
+    --medium_grey: #a09c92;
+    --teracota: #b35a3c;
+    --old_gold: #c49e52;
+    --mos_green: #627557;
+    --dark-brown: #3e3a35;
+    --rust: #d35400;
+    --white: #ffffff;
+}
