@@ -1,45 +1,49 @@
-import { NextResponse } from "next/server";
+// Bestand: app/api/user/[id]/route.ts
 
-/**
- * Next.js API route: GET /api/user
- * Forwards authenticated user fetch to Laravel backend,
- * proxies status, body, and cleans up CORS headers.
- */
-export async function GET(request: Request) {
+import { NextRequest, NextResponse } from "next/server";
+
+export async function GET(
+    request: NextRequest,
+    { params }: { params: { id: string } }
+) {
     const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
     if (!backendUrl) {
-        console.error("[user] Missing NEXT_PUBLIC_BACKEND_URL");
         return NextResponse.json(
-            { error: "Backend URL not configured" },
+            { error: "Backend URL niet geconfigureerd" },
             { status: 500 }
         );
     }
 
-    // Forward the request to Laravel /api/user
+    const token = request.cookies.get("auth_token")?.value;
+    if (!token) {
+        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    }
+
     let backendRes: Response;
     try {
-        backendRes = await fetch(`${backendUrl}/api/user`, {
+        backendRes = await fetch(`${backendUrl}/api/user/${params.id}`, {
             method: "GET",
-            headers: request.headers,
-            credentials: "include",
+            headers: {
+                Authorization: `Bearer ${token}`,
+                Accept: "application/json",
+            },
         });
     } catch (err) {
-        console.error("[user] Backend fetch failed:", err);
+        console.error("[/api/user/[id]] Backend fetch failed:", err);
         return NextResponse.json(
             { error: "Could not reach backend" },
             { status: 502 }
         );
     }
 
-    // Sanitize headers: remove backend CORS headers
-    const headers = new Headers(backendRes.headers);
-    headers.delete("access-control-allow-origin");
-    headers.delete("access-control-allow-credentials");
-    headers.delete("vary");
+    if (!backendRes.ok) {
+        const errJson = await backendRes.json().catch(() => ({}));
+        return NextResponse.json(
+            { error: errJson.error || "Unauthorized" },
+            { status: backendRes.status }
+        );
+    }
 
-    // Return proxied response preserving status & cookies
-    return new NextResponse(backendRes.body, {
-        status: backendRes.status,
-        headers,
-    });
+    const jsonBody = await backendRes.json();
+    return NextResponse.json(jsonBody, { status: 200 });
 }

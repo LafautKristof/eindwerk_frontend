@@ -1,7 +1,8 @@
 // app/categories/page.tsx
 
-import Link from "next/link";
 export const dynamic = "force-dynamic";
+import Link from "next/link";
+
 // Definieer hier je type, passend bij wat Laravel terugstuurt
 export interface Category {
     id: number;
@@ -10,27 +11,16 @@ export interface Category {
     color?: string;
 }
 
-async function getCategories(): Promise<Category[]> {
-    const res = await fetch("/api/allCategories", { cache: "no-store" });
-
-    if (!res.ok) {
-        // HTTP-code van res.status (bv. 401, 404, 500)
-        throw new Error(`Kon categorieën niet ophalen (status: ${res.status})`);
-    }
-
-    const data: Category[] = await res.json();
-    return data;
-}
-
 export default async function CategoriesPage() {
-    let categories: Category[] = [];
-
-    try {
-        categories = await getCategories();
-    } catch (err) {
-        console.error("Error in getCategories():", err);
-        categories = [];
+    const res = await fetch(
+        `${process.env.NEXT_PUBLIC_FRONTEND_URL}/api/allCategories`,
+        { cache: "no-cache" }
+    );
+    if (!res.ok) {
+        throw new Error("Failed to fetch categories");
     }
+
+    const categories: Category[] = await res.json();
 
     return (
         <div className="max-w-4xl mx-auto px-4 py-8">

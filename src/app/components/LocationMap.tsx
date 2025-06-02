@@ -28,7 +28,7 @@ export interface LocationMapProps {
 // Force client-only render to avoid SSR and double init issues
 const LocationMapComponent: React.FC<LocationMapProps> = ({ locations }) => {
     const { user, loading: userLoading } = useUser();
-    const { location: userPos } = useLocation(); //userLocation
+    const { location: userPos } = useLocation();
 
     const { magInchecken, locatie } = useLocationProximityChecker(
         userPos,
@@ -65,7 +65,7 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({ locations }) => {
         : user
         ? user.path_image_profile || "/undefined_picture.png"
         : "/guest_picture.png";
-
+    console.log(profileUrl);
     const userIcon = L.divIcon({
         html: `
       <div class="custom-user-marker">

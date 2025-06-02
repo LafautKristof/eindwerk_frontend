@@ -58,6 +58,8 @@ export type Reviews = {
 export type User = {
     id: number;
     name: string;
+    first_name: string;
+    last_name: string;
     email?: string;
     path_image_profile?: string;
     points?: number;

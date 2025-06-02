@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 
 export async function GET() {
     const token = (await cookies()).get("auth_token")?.value;
-    console.log("token in user/checkins/router", token);
+    // console.log("token in user/checkins/router", token);
     if (!token) return NextResponse.json([], { status: 401 });
 
     // Server‐to‐server call naar Laravel endpoint dat de checkins teruggeeft

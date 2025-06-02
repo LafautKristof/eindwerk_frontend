@@ -32,8 +32,8 @@ export async function registerUser(formData: FormData) {
 
     if (path_image_profile)
         backendData.append("path_image_profile", path_image_profile);
-    console.log(backendData);
-    console.log(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/register`);
+    // console.log(backendData);
+    // console.log(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/register`);
     const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/register`,
         {

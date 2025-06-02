@@ -1,35 +1,39 @@
 // app/api/auth/route.ts
 import { NextRequest, NextResponse } from "next/server";
-
+import { cookies } from "next/headers";
 /**
  * GET /api/auth
  *   → “Fetch current user” (me)
  */
 export async function GET(req: NextRequest) {
     // 1) Haal de JWT uit de inkomende cookie
-    const tokenCookie = req.cookies.get("auth_token")?.value;
-    if (!tokenCookie) {
-        return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+    const token = (await cookies()).get("auth_token")?.value;
+    console.log("2", token);
+    console.log("test2");
+    if (!token) {
+        return NextResponse.json({ error: "Unauthorized1" }, { status: 401 });
     }
 
     try {
         // 2) Server‐naar‐server call naar Laravel /api/auth/me
         const res = await fetch(
-            `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/auth/me`,
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/authenticate/me`,
             {
                 method: "GET",
                 headers: {
                     Accept: "application/json",
                     // Laravel verwacht de JWT vaak in de Authorization header:
-                    Authorization: `Bearer ${tokenCookie}`,
+                    Authorization: `Bearer ${token}`,
                 },
             }
         );
 
         if (res.ok) {
+            const data = await res.json();
             // 200 OK → geef de user-gegevens terug
-            const userData = await res.json();
-            return NextResponse.json(userData, { status: 200 });
+
+            console.log("2 userData", data);
+            return NextResponse.json(data, { status: 200 });
         } else {
             // 401 of andere niet‐ok status → geen geldige user
             return NextResponse.json(
@@ -97,11 +101,11 @@ export async function POST(req: NextRequest) {
         // 4) Laravel retourneert { token: "…" }
         const { token } = await res.json();
 
-        // 5) Bouw een lege JSON‐response en zet JWT in HttpOnly‐cookie
-        const response = NextResponse.json(
-            { message: "Login geslaagd" },
-            { status: 200 }
-        );
+        // 5) Bouw een redirect-response en zet JWT in HttpOnly-cookie
+        //    Let op: gebruik dezelfde cookie-opties als voorheen
+        const redirectUrl = new URL("/dashboard", req.url);
+        const response = NextResponse.redirect(redirectUrl, 302);
+
         response.cookies.set({
             name: "auth_token",
             value: token,

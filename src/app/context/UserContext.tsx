@@ -28,7 +28,7 @@ export default function UserProvider({ children }: { children: ReactNode }) {
         // Zodra de component mount, proberen we de “current user” op te halen
         async function fetchCurrentUser() {
             try {
-                const res = await fetch("/api/auth/me", {
+                const res = await fetch("/api/authenticate/", {
                     credentials: "include",
                     headers: {
                         Accept: "application/json",
@@ -37,13 +37,8 @@ export default function UserProvider({ children }: { children: ReactNode }) {
 
                 if (res.ok) {
                     // 200 OK: haal de user‐data op
-                    const data: { id: number; name: string; points: number } =
-                        await res.json();
-                    setUser({
-                        id: data.id,
-                        name: data.name,
-                        points: data.points,
-                    });
+                    const data: User = await res.json();
+                    setUser(data);
                 } else {
                     // 401 of 404 of andere niet‐ok status → geen ingelogde user
                     setUser(null);

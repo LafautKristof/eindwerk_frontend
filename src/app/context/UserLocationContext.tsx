@@ -25,7 +25,7 @@ const LocationContext = createContext<LocationContextValue | undefined>(
 export function LocationProvider({ children }: { children: ReactNode }) {
     const [location, setLocation] = useState<GeoLocation | null>(null);
     const [permission, setPermission] = useState<PermissionState>("prompt");
-    console.log("location test", location);
+    // console.log("location test", location);
     useEffect(() => {
         // 1) Check of de API's beschikbaar zijn
         if (!("permissions" in navigator) || !("geolocation" in navigator)) {
@@ -59,13 +59,13 @@ export function LocationProvider({ children }: { children: ReactNode }) {
                 intervalId = window.setInterval(() => {
                     navigator.geolocation.getCurrentPosition(
                         (pos) => {
-                            console.log(
-                                "Nieuwe fix:",
-                                pos.coords.latitude,
-                                pos.coords.longitude,
-                                "tijd:",
-                                new Date().toLocaleTimeString()
-                            );
+                            // console.log(
+                            //     "Nieuwe fix:",
+                            //     pos.coords.latitude,
+                            //     pos.coords.longitude,
+                            //     "tijd:",
+                            //     new Date().toLocaleTimeString()
+                            // );
                             setLocation({
                                 latitude: pos.coords.latitude,
                                 longitude: pos.coords.longitude,

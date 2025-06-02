@@ -2,8 +2,9 @@
 import LocationClient from "../components/LocationClient";
 import type { Category, Location } from "../type";
 import { Metadata } from "next";
-import { headers } from "next/headers";
+import { headers, cookies } from "next/headers";
 export const dynamic = "force-dynamic";
+import { redirect } from "next/navigation";
 // of: export const revalidate = 60;
 
 export const metadata: Metadata = {
@@ -23,41 +24,39 @@ function ErrorMessage({ status }: { status: number }) {
 }
 
 export default async function LocationsPage() {
-    const host = (await headers()).get("host")!; // "localhost:3000" of "your-app.vercel.app"
-    const protocol = process.env.NODE_ENV === "production" ? "https" : "http";
-    const baseUrl = `${protocol}://${host}`;
+    // console.log("locationspage1 " + `${process.env.NEXT_PUBLIC_FRONTEND_URL}`);
+    const token = (await cookies()).get("auth_token")?.value;
+
+    // 2) Indien geen token: direct terugsturen naar /login
+    if (!token) {
+        return redirect("/login");
+    }
     const respLocations = await fetch(
-        new URL(`/api/allLocations`, baseUrl).toString(),
+        `${process.env.NEXT_PUBLIC_FRONTEND_URL}/api/allLocations`,
         {
-            next: { tags: ["locations"] },
+            cache: "no-store",
         }
     );
-
+    // console.log(
+    //     "locations=>locationspage2 " +
+    //         `${process.env.NEXT_PUBLIC_FRONTEND_URL}`,
+    //     respLocations,
+    //     respLocations
+    // );
     const locations: Location[] = await respLocations.json();
+    // console.log(
+    //     "locations=>locationspage3 " +
+    //         `${process.env.NEXT_PUBLIC_FRONTEND_URL}`,
+    //     locations
+    // );
 
     const respCategories = await fetch(
-        new URL("/api/allCategories", baseUrl).toString(),
-        { next: { tags: ["categories"] } }
+        `${process.env.NEXT_PUBLIC_FRONTEND_URL}/api/allCategories`,
+        {
+            cache: "no-store",
+        }
     );
     const categories: Category[] = await respCategories.json();
-    // const [resLocations, resCategories] = await Promise.all([
-    //     fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/allLocations`, {
-    //         cache: "no-store",
-    //     }),
-    //     fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/allCategories`, {
-    //         cache: "force-cache",
-    //     }),
-    // ]);
-
-    // if (!resLocations.ok || !resCategories.ok) {
-    //     const status = !resLocations.ok
-    //         ? resLocations.status
-    //         : resCategories.status;
-    //     return <ErrorMessage status={status} />;
-    // }
-
-    // const locations: Location[] = await resLocations.json();
-    // const categories: Category[] = await resCategories.json();
 
     return (
         <main className="p-8">
