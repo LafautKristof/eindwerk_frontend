@@ -17,7 +17,6 @@ const Home = () => {
 
     return (
         <div className="max-w-4xl mx-auto px-4 py-8 space-y-8">
-            {/* --- Welkomstboodschap (ook voor gasten) --- */}
             <section className="bg-white rounded-lg shadow p-6">
                 <h1 className="text-2xl font-bold mb-2">
                     Welkom, {displayName}!

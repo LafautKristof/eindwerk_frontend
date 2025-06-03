@@ -7,6 +7,7 @@ import { getDistanceFromLatLongInKm } from "../lib/geo";
 import { useUser } from "../context/UserContext";
 import { useLocation } from "../context/UserLocationContext";
 import type { Location, Category, Checkins } from "../type";
+import { cookies } from "next/headers";
 
 const LocationMap = dynamic(() => import("../components/LocationMap"), {
     ssr: false,
@@ -40,27 +41,42 @@ export default function LocationsClient({
     // Fetch user's visited checkins once user is loaded
     const fetchVisitedLocations = async () => {
         if (user) {
-            const res = await fetch(
-                `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/checkin`,
-                {
-                    headers: {
-                        Authorization: `Bearer ${localStorage.getItem(
-                            "jwt_token"
-                        )}`,
-                    },
-                }
-            );
+            const res = await fetch(`/api/checkinsdone`);
             if (res.ok) {
-                const data: Checkins[] = await res.json();
+                const dataAny: any = await res.json();
+                console.log("↪️ API-response raw data:", dataAny);
 
-                const ids = data
-                    .map((c: any) => c.location_id ?? c.location?.id)
-                    .filter((id): id is number => typeof id === "number");
+                let visitedIds: number[] = [];
 
-                setVisitedLocationIds(new Set(ids));
+                // 2a) Als het een array van nummers is (bijv. [11,10]), herkennen we dat zo:
+                if (
+                    Array.isArray(dataAny) &&
+                    dataAny.length > 0 &&
+                    typeof dataAny[0] === "number"
+                ) {
+                    visitedIds = dataAny as number[];
+                    console.log(
+                        "↪️ Geëxtraheerde visitedIds (nummer-array):",
+                        visitedIds
+                    );
+                } else {
+                    // 2b) Anders gaan we ervan uit dat elk element een object is met een location_id
+                    const arr = dataAny as Array<{ location_id?: number }>;
+                    visitedIds = arr
+                        .map((c) => c.location_id ?? NaN) // pak c.location_id, of NaN als het ontbreekt
+                        .filter((id): id is number => Number.isInteger(id));
+                    console.log(
+                        "↪️ Geëxtraheerde visitedIds (object-array):",
+                        visitedIds
+                    );
+                }
+                setVisitedLocationIds(new Set(visitedIds));
+            } else {
+                console.log("nok");
             }
         }
     };
+
     useEffect(() => {
         if (!loading && user) {
             fetchVisitedLocations();
@@ -77,7 +93,9 @@ export default function LocationsClient({
                 visitedFilter === "all" ||
                 (visitedFilter === "visited" && isVisited) ||
                 (visitedFilter === "notVisited" && !isVisited);
-
+            console.log(
+                `Locatie ${location.id}: isVisited=${isVisited}, matchVisited=${matchVisited}`
+            );
             const points = location.category.points;
             const matchPoints =
                 points >= pointRange.min && points <= pointRange.max;
@@ -120,7 +138,9 @@ export default function LocationsClient({
         setPointRange({ min: 0, max: 15 });
         setMaxDistance(null);
     };
-
+    useEffect(() => {
+        console.log("⏺️ visitedLocationIds (geüpdatet):", visitedLocationIds);
+    }, [visitedLocationIds]);
     return (
         <div className="p-8 space-y-6">
             <h1 className="text-3xl font-bold">Locaties</h1>
