@@ -8,11 +8,12 @@ if (!BACKEND_URL) {
 
 export async function GET(req: NextRequest) {
     try {
-        // Server‐naar‐server call naar Laravel /api/allCategories
         const res = await fetch(`${BACKEND_URL}/api/allCategories`, {
             method: "GET",
             headers: { Accept: "application/json" },
         });
+
+        console.log(`${BACKEND_URL}/api/allCategories`);
 
         if (!res.ok) {
             const errorBody = await res.json().catch(() => ({}));
