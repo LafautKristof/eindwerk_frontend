@@ -1,19 +1,15 @@
 // app/api/allCategories/route.ts
 import { NextRequest, NextResponse } from "next/server";
 
-const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
-if (!BACKEND_URL) {
-    throw new Error("Je moet NEXT_PUBLIC_BACKEND_URL instellen in je .env");
-}
-
 export async function GET(req: NextRequest) {
     try {
-        const res = await fetch(`${BACKEND_URL}/api/allCategories`, {
-            method: "GET",
-            headers: { Accept: "application/json" },
-        });
-
-        console.log(`${BACKEND_URL}/api/allCategories`);
+        const res = await fetch(
+            `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/allCategories`,
+            {
+                method: "GET",
+                headers: { Accept: "application/json" },
+            }
+        );
 
         if (!res.ok) {
             const errorBody = await res.json().catch(() => ({}));
