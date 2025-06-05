@@ -1,11 +1,10 @@
 // app/categories/page.tsx
 
-export const dynamic = "force-dynamic";
-import Link from "next/link";
 import CategorieDetailButton from "../components/CategorieDetailButton";
 import type { Category } from "@/app/type";
 // Definieer hier je type, passend bij wat Laravel terugstuurt
 
+export const dynamic = "force-dynamic";
 export default async function CategoriesPage() {
     const baseUrl = process.env.NEXT_PUBLIC_FRONTEND_URL;
     const res = await fetch(`${baseUrl}/api/allCategories`, {
