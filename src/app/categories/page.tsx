@@ -10,6 +10,8 @@ export default async function CategoriesPage() {
     const res = await fetch(`${baseUrl}/api/allCategories`, {
         cache: "no-cache",
     });
+
+    console.log(`${baseUrl}/api/allCategories`);
     if (!res.ok) {
         throw new Error("Failed to fetch categories");
     }
