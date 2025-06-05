@@ -14,7 +14,7 @@ export default function DashBoardClient({ user }: Props) {
     return (
         <div className="p-6 max-w-5xl mx-auto">
             <h1 className="text-3xl font-bold mb-4">
-                Welkom terug, {user.first_name}!
+                Welkom terug, {user.name}!
             </h1>
 
             <div className="bg-white rounded-xl shadow p-4 mb-6 flex justify-between">

@@ -17,6 +17,9 @@ export type Location = {
     reviews_count?: number;
     likes_count?: number;
     checkins_count?: number;
+    user_liked?: boolean;
+    user_commented?: boolean;
+    user_checkedin?: boolean;
 };
 
 export type Category = {
@@ -71,4 +74,10 @@ export type User = {
 export type GeoLocation = {
     latitude: number;
     longitude: number;
+};
+
+export type Photo = {
+    id: number;
+    location_id: number;
+    url: string;
 };

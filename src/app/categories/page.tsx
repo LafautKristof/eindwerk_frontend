@@ -2,14 +2,9 @@
 
 export const dynamic = "force-dynamic";
 import Link from "next/link";
-
+import CategorieDetailButton from "../components/CategorieDetailButton";
+import type { Category } from "@/app/type";
 // Definieer hier je type, passend bij wat Laravel terugstuurt
-export interface Category {
-    id: number;
-    name: string;
-    description?: string;
-    color?: string;
-}
 
 export default async function CategoriesPage() {
     const res = await fetch(
@@ -21,6 +16,7 @@ export default async function CategoriesPage() {
     }
 
     const categories: Category[] = await res.json();
+    console.log(categories);
 
     return (
         <div className="max-w-4xl mx-auto px-4 py-8">
@@ -31,29 +27,7 @@ export default async function CategoriesPage() {
             ) : (
                 <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
                     {categories.map((cat) => (
-                        <Link
-                            key={cat.id}
-                            href={`/categories/${cat.id}`}
-                            className="block p-4 rounded-lg shadow hover:shadow-lg transition-shadow bg-white"
-                        >
-                            <div className="flex items-center mb-2">
-                                <span
-                                    className="inline-block w-4 h-4 mr-2 rounded-full"
-                                    style={{
-                                        backgroundColor: cat.color || "#cccccc",
-                                    }}
-                                    aria-hidden="true"
-                                />
-                                <h2 className="text-xl font-semibold">
-                                    {cat.name}
-                                </h2>
-                            </div>
-                            {cat.description && (
-                                <p className="text-gray-600 text-sm">
-                                    {cat.description}
-                                </p>
-                            )}
-                        </Link>
+                        <CategorieDetailButton key={cat.id} category={cat} />
                     ))}
                 </div>
             )}

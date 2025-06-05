@@ -5,7 +5,6 @@ import { useUser } from "../context/UserContext";
 import { useRouter } from "next/navigation";
 
 export function Navbar() {
-    const router = useRouter();
     const { user, loading } = useUser();
 
     if (loading) return <nav className="p-4 bg-gray-100">Loading…</nav>;

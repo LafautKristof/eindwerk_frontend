@@ -5,7 +5,6 @@ import { Metadata } from "next";
 import { headers, cookies } from "next/headers";
 export const dynamic = "force-dynamic";
 import { redirect } from "next/navigation";
-// of: export const revalidate = 60;
 
 export const metadata: Metadata = {
     title: "Alle locaties",
@@ -24,10 +23,8 @@ function ErrorMessage({ status }: { status: number }) {
 }
 
 export default async function LocationsPage() {
-    // console.log("locationspage1 " + `${process.env.NEXT_PUBLIC_FRONTEND_URL}`);
     const token = (await cookies()).get("auth_token")?.value;
 
-    // 2) Indien geen token: direct terugsturen naar /login
     if (!token) {
         return redirect("/login");
     }
@@ -37,18 +34,8 @@ export default async function LocationsPage() {
             cache: "no-store",
         }
     );
-    // console.log(
-    //     "locations=>locationspage2 " +
-    //         `${process.env.NEXT_PUBLIC_FRONTEND_URL}`,
-    //     respLocations,
-    //     respLocations
-    // );
+
     const locations: Location[] = await respLocations.json();
-    // console.log(
-    //     "locations=>locationspage3 " +
-    //         `${process.env.NEXT_PUBLIC_FRONTEND_URL}`,
-    //     locations
-    // );
 
     const respCategories = await fetch(
         `${process.env.NEXT_PUBLIC_FRONTEND_URL}/api/allCategories`,
@@ -60,7 +47,6 @@ export default async function LocationsPage() {
 
     return (
         <main className="p-8">
-            <h1 className="text-3xl font-bold mb-6">Locaties</h1>
             <LocationClient
                 initialLocations={locations}
                 categories={categories}

@@ -1,10 +1,10 @@
 "use client";
+import Link from "next/link";
 import { registerUser } from "../actions/registerUser";
 export default function RegisterPage() {
     return (
         <div className="max-w-md mx-auto mt-20 p-6 border rounded">
             <h1 className="text-2xl mb-4">Inloggen</h1>
-            {/* {error && <p className="text-red-500 mb-2">{error.data as}</p>} */}
             <form className="space-y-4" action={registerUser}>
                 <div>
                     <label htmlFor="email" className="block font-medium">
@@ -105,12 +105,12 @@ export default function RegisterPage() {
                 </button>
             </form>
             <div className="mt-6 flex justify-between text-sm">
-                <a href="/" className="text-blue-600 hover:underline">
+                <Link href="/" className="text-blue-600 hover:underline">
                     Wachtwoord vergeten?
-                </a>
-                <a href="/login" className="text-blue-600 hover:underline">
+                </Link>
+                <Link href="/login" className="text-blue-600 hover:underline">
                     Heb je al een account? Inloggen
-                </a>
+                </Link>
             </div>
         </div>
     );

@@ -86,7 +86,7 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({ locations }) => {
                 center={DEFAULT_CENTER}
                 zoom={DEFAULT_ZOOM}
                 scrollWheelZoom={false}
-                className=" relative z-0 h-[500px] w-full"
+                className=" relative z-0 h-[500px] w-full p-0"
             >
                 <ResizeHandler />
                 <TileLayer

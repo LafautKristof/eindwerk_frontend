@@ -7,8 +7,16 @@ import { getDistanceFromLatLongInKm } from "../lib/geo";
 import { useUser } from "../context/UserContext";
 import { useLocation } from "../context/UserLocationContext";
 import type { Location, Category, Checkins } from "../type";
-import { cookies } from "next/headers";
-
+import {
+    Sheet,
+    SheetTrigger,
+    SheetContent,
+    SheetHeader,
+    SheetTitle,
+    SheetClose,
+} from "@/app/components/ui/sheet";
+import { Button } from "./ui/button";
+import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
 const LocationMap = dynamic(() => import("../components/LocationMap"), {
     ssr: false,
 });
@@ -24,6 +32,7 @@ export default function LocationsClient({
 }: Props) {
     const { user, loading } = useUser();
     const { location: userLocation } = useLocation();
+    const [sheetOpen, setSheetOpen] = useState(false);
 
     const [selectedCategory, setSelectedCategory] = useState<number | null>(
         null
@@ -142,22 +151,46 @@ export default function LocationsClient({
         console.log("⏺️ visitedLocationIds (geüpdatet):", visitedLocationIds);
     }, [visitedLocationIds]);
     return (
-        <div className="p-8 space-y-6">
-            <h1 className="text-3xl font-bold">Locaties</h1>
+        <div className=" space-y-6">
+            {/* === Sheet met de filters === */}
+            <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
+                {/* Trigger: de knop die de sheet opent */}
+                <SheetTrigger asChild className="absolute right-10 top-36 z-50">
+                    <Button variant="outline">Filters</Button>
+                </SheetTrigger>
 
-            <LocationFilter
-                selectedCategories={selectedCategory}
-                onCategorieChange={setSelectedCategory}
-                allCategories={categories}
-                visitedFilter={visitedFilter}
-                onVisitedChange={setVisitedFilter}
-                pointRange={pointRange}
-                onPointRangeChange={setPointRange}
-                maxDistance={maxDistance}
-                onDistanceChange={setMaxDistance}
-                onResetFilters={resetFilters}
-            />
+                <SheetContent
+                    side="top"
+                    className="w-full  bg-white p-4 pt-0 overflow-auto"
+                >
+                    <SheetHeader>
+                        <div className="flex items-center justify-between">
+                            <VisuallyHidden>
+                                <SheetTitle>Filters</SheetTitle>
+                            </VisuallyHidden>
+                        </div>
+                    </SheetHeader>
 
+                    {/* De eigenlijke filter‐UI */}
+                    <div className="mt-4">
+                        <LocationFilter
+                            selectedCategories={selectedCategory}
+                            onCategorieChange={setSelectedCategory}
+                            allCategories={categories}
+                            visitedFilter={visitedFilter}
+                            onVisitedChange={setVisitedFilter}
+                            pointRange={pointRange}
+                            onPointRangeChange={setPointRange}
+                            maxDistance={maxDistance}
+                            onDistanceChange={setMaxDistance}
+                            onResetFilters={resetFilters}
+                        />
+                    </div>
+                    <Button onClick={() => setSheetOpen(false)}>Sluiten</Button>
+                </SheetContent>
+            </Sheet>
+
+            {/* 4) De kaart met de gefilterde locaties */}
             <LocationMap locations={filteredLocations} />
 
             <a href="/dashboard" className="text-blue-600 hover:underline">

@@ -1,4 +1,5 @@
 import type { Reviews as ReviewsType } from "../type";
+import StarRating from "./StarRating";
 
 type ReviewsProps = { reviews: ReviewsType[] };
 const Reviews: React.FC<ReviewsProps> = ({ reviews }) => {
@@ -8,7 +9,17 @@ const Reviews: React.FC<ReviewsProps> = ({ reviews }) => {
 
     return (
         <div className="space-y-4 mt-6">
-            <h2 className="text-xl font-semibold">Reviews</h2>
+            <div className="flex justify-between items-center">
+                <h2 className="text-xl font-semibold">Reviews</h2>
+                <div>
+                    <StarRating
+                        rating={
+                            reviews.reduce((acc, r) => acc + r.rating, 0) /
+                            reviews.length
+                        }
+                    />
+                </div>
+            </div>
             {reviews.map((r) => (
                 <div key={r.id} className="border p-4 rounded">
                     {/* Header met rating links en gebruiker rechts */}

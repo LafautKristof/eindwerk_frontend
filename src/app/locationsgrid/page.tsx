@@ -1,7 +1,7 @@
 export const dynamic = "force-dynamic";
 import Link from "next/link";
 import type { Location } from "../type";
-
+import LocationDetailButton from "../components/LocationDetailButton";
 type PagedResponse = {
     data: Location[];
     total: number;
@@ -37,19 +37,11 @@ export default async function LocationsGridPage(props: PageProps) {
                     Locaties (Pagina {pagedResult.page} van{" "}
                     {Math.ceil(pagedResult.total / pagedResult.per_page)})
                 </h1>
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3  gap-6 p-6">
                     {pagedResult.data.map((loc) => (
-                        <Link
-                            key={loc.id}
-                            href={`/locations/${loc.id}`}
-                            className="border p-4"
-                        >
-                            <div key={loc.id} className="border p-4">
-                                {loc.name}
-                            </div>
-                        </Link>
+                        <LocationDetailButton key={loc.id} location={loc} />
                     ))}
-                </div>{" "}
+                </div>
                 {/* <Pagination
                     currentPage={pagedResult.page}
                     totalItems={pagedResult.total}

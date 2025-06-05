@@ -10,7 +10,7 @@ import { ToastContainer } from "react-toastify";
 const RootLayout = async ({ children }: { children: React.ReactNode }) => {
     return (
         <html>
-            <body className="bg-orange-200/50">
+            <body className="bg-orange-200/50 ">
                 <UserProvider>
                     <LocationProvider>
                         <ToastContainer

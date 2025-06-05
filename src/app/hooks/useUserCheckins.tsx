@@ -19,9 +19,10 @@ export function useUserCheckins(): UseUserCheckinsResult {
                     credentials: "include",
                 });
                 // console.log("res", res);
-                if (!res.ok) throw new Error(`HTTP ${res.status}`);
-                const data: number[] = await res.json();
-                setCheckedLocations(data);
+                if (res.ok) {
+                    const data: number[] = await res.json();
+                    setCheckedLocations(data);
+                }
             } catch (e) {
                 console.error("Failed to load user checkins", e);
                 setIsError(true);
