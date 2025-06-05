@@ -10,8 +10,6 @@ import {
 } from "react";
 import { User } from "../type";
 import { useRouter } from "next/navigation";
-// Definieer hier het “shape” van je User‐object.
-// Dit moet overeenkomen met wat je backend terugstuurt vanuit /api/auth/me
 
 interface ContextValue {
     user: User | null;
@@ -28,7 +26,6 @@ export default function UserProvider({ children }: { children: ReactNode }) {
     const router = useRouter();
 
     useEffect(() => {
-        // Zodra de component mount, proberen we de “current user” op te halen
         async function fetchCurrentUser() {
             try {
                 const res = await fetch("/api/authenticate/", {
@@ -39,18 +36,15 @@ export default function UserProvider({ children }: { children: ReactNode }) {
                 });
 
                 if (res.ok) {
-                    // 200 OK: haal de user‐data op
                     const data: User = await res.json();
                     setUser(data);
                 } else {
-                    // 401 of 404 of andere niet‐ok status → geen ingelogde user
                     setUser(null);
                 }
             } catch (err) {
                 console.error("Error fetching current user:", err);
                 setUser(null);
             } finally {
-                // In alle gevallen: we zijn klaar met laden
                 setLoading(false);
             }
         }
@@ -59,7 +53,6 @@ export default function UserProvider({ children }: { children: ReactNode }) {
     }, []);
     const logout = async () => {
         try {
-            // 1) POST naar je api/logout-route
             const res = await fetch("/api/logout", {
                 method: "POST",
                 credentials: "include",
@@ -71,9 +64,7 @@ export default function UserProvider({ children }: { children: ReactNode }) {
         } catch (err) {
             console.error("Fout bij aanroepen van /api/logout:", err);
         } finally {
-            // 2) Zet de user in context op null
             setUser(null);
-            // 3) Optioneel: navigeer naar /login
             router.push("/login");
         }
     };
@@ -85,7 +76,6 @@ export default function UserProvider({ children }: { children: ReactNode }) {
     );
 }
 
-// Custom hook om overal te gebruiken
 export function useUser() {
     const ctx = useContext(UserContext);
     if (!ctx) {

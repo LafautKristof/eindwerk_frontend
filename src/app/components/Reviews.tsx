@@ -22,7 +22,6 @@ const Reviews: React.FC<ReviewsProps> = ({ reviews }) => {
             </div>
             {reviews.map((r) => (
                 <div key={r.id} className="border p-4 rounded">
-                    {/* Header met rating links en gebruiker rechts */}
                     <div className="flex justify-between items-center mb-2">
                         <p className="font-medium">Rating: {r.rating}/5</p>
                         <p className="text-gray-700">{r.user_name}</p>

@@ -9,13 +9,12 @@ import {
 } from "@/app/components/ui/sheet";
 import Link from "next/link";
 import { useUser } from "../context/UserContext";
-import { Button } from "./ui/button";
+
 import Image from "next/image";
 import { GiHamburgerMenu } from "react-icons/gi";
 
 const Header = () => {
     const { user, logout } = useUser();
-    console.log("user", user);
 
     return (
         <>
@@ -25,7 +24,7 @@ const Header = () => {
                     alt="Ghent banner"
                     fill
                     className="object-cover"
-                    priority={false}
+                    priority
                 />
             </div>
             <Sheet>
@@ -34,7 +33,6 @@ const Header = () => {
                 </SheetTrigger>
                 <SheetContent>
                     <SheetHeader>
-                        {/* fontcolor in title in tailwindcss */}
                         <SheetTitle className=" text-[var(--rust)] font-bold text-2xl"></SheetTitle>
                         <div className="flex flex-col gap-4 pt-4">
                             <SheetClose asChild>
@@ -52,7 +50,7 @@ const Header = () => {
                                     <SheetClose asChild>
                                         <Link href="/locations">Map</Link>
                                     </SheetClose>
-                                    {/* In plaats van Link naar “/logout”: sleep logout() direct in een button */}
+
                                     <button
                                         onClick={logout}
                                         className="text-left text-[var(--rust)] hover:underline"

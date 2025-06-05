@@ -1,7 +1,6 @@
 // app/register/error.tsx
 "use client";
 
-import { useEffect } from "react";
 import { useRouter } from "next/navigation";
 
 export default function RegisterError({
@@ -21,7 +20,7 @@ export default function RegisterError({
             <p className="mb-6">{error.message}</p>
             <button
                 onClick={() => {
-                    reset(); // reset de boundary en show form opnieuw
+                    reset();
                 }}
                 className="px-4 py-2 bg-blue-600 text-white rounded"
             >

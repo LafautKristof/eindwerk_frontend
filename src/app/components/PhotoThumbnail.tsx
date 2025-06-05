@@ -19,7 +19,6 @@ export default function PhotoThumbnail({
     width = 800,
     height = 500,
 }: PhotoThumbnailProps) {
-    // Deze state bepaalt of de overlay getoond wordt
     const [showDesc, setShowDesc] = useState(false);
 
     return (
@@ -31,7 +30,6 @@ export default function PhotoThumbnail({
         >
             <Image src={src} alt={alt} fill className="object-cover" />
 
-            {/* Overlay, alleen zichtbaar wanneer showDesc === true */}
             {showDesc && (
                 <div
                     className={`

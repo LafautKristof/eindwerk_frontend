@@ -4,7 +4,6 @@ import { redirect } from "next/navigation";
 import Link from "next/link";
 import type { User } from "../../type";
 
-// Optioneel: Next-metadata
 export const dynamic = "force-dynamic";
 
 export const metadata = {
@@ -12,7 +11,6 @@ export const metadata = {
     description: "Bekijk het profiel van een gebruiker",
 };
 
-// Fallback UI voor fetch-errors
 function ErrorMessage({ status }: { status: number }) {
     return (
         <main className="p-8 text-red-600">
@@ -28,24 +26,18 @@ function ErrorMessage({ status }: { status: number }) {
     );
 }
 
-// Definieer hier wél de Props die jouw server-component echt ontvangt
 type Props = {
     params: Promise<{ id: string }>;
 };
 
 export default async function ProfilePage(props: Props) {
-    // console.log("props in profile", (await props.params).id);
     const id = (await props.params).id;
-    // 1) Haal JWT-token uit de cookies (server-side)
     const cookiesList = await cookies();
     const token = cookiesList.get("auth_token")?.value;
-    // console.log("token in profile", token);
     if (!token) {
-        // Niet ingelogd? Redirect naar login vóór render
         redirect("/login");
     }
 
-    // 2) Fetch profiel (altijd vers)
     const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/user/${id}`,
         {
@@ -53,15 +45,12 @@ export default async function ProfilePage(props: Props) {
             cache: "no-store",
         }
     );
-    // console.log("res in profile", res);
     if (!res.ok) {
-        // Fout? Toon overzichtelijke message
         return <ErrorMessage status={res.status} />;
     }
 
     const profile: User = await res.json();
 
-    // 3) Render volledig server-side
     return (
         <main className="max-w-3xl mx-auto p-8 space-y-6">
             <Link href="/ranking" className="text-blue-600 hover:underline">

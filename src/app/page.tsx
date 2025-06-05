@@ -10,9 +10,7 @@ const Home = () => {
         return <div className="p-8 text-center">Laden…</div>;
     }
 
-    // Bepaal welke naam we tonen: ingelogde gebruiker of “Gast”
     const displayName = user ? user.name : "Gast";
-    // Alleen tonen als het echt een gebruiker is met punten
     const displayPoints = user && user.points !== undefined;
 
     return (
@@ -35,7 +33,6 @@ const Home = () => {
                 )}
             </section>
 
-            {/* --- Doel van het spel --- */}
             <section className="bg-gray-50 rounded-lg shadow p-6">
                 <h2 className="text-xl font-semibold mb-2">
                     Doel van het spel
@@ -50,7 +47,6 @@ const Home = () => {
                 </p>
             </section>
 
-            {/* --- Spelregels --- */}
             <section className="bg-white rounded-lg shadow p-6">
                 <h2 className="text-xl font-semibold mb-2">Spelregels</h2>
                 <ol className="list-decimal list-inside text-gray-700 space-y-2">
@@ -76,7 +72,6 @@ const Home = () => {
                 </ol>
             </section>
 
-            {/* --- Categorieën (voorbeeld statisch) --- */}
             <section className="bg-gray-50 rounded-lg shadow p-6">
                 <h2 className="text-xl font-semibold mb-2">Categorieën</h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-gray-700">
@@ -110,7 +105,6 @@ const Home = () => {
                 </div>
             </section>
 
-            {/* --- Overzicht van locaties (korte omschrijving) --- */}
             <section className="bg-white rounded-lg shadow p-6">
                 <h2 className="text-xl font-semibold mb-2">
                     Hoe vind je locaties?

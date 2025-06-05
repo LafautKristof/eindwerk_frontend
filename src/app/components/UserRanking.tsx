@@ -11,7 +11,6 @@ export default function UserRanking() {
     const router = useRouter();
     const { data, loading, error } = useUserRanking();
 
-    // Redirect naar login als niet ingelogd
     useEffect(() => {
         if (error === "Niet ingelogd") {
             router.replace("/login");

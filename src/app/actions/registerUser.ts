@@ -11,7 +11,6 @@ export async function registerUser(formData: FormData) {
     const last_name = formData.get("last_name")?.toString();
     const path_image_profile = formData.get("profile_picture") as File | null;
 
-    // Simpele validatie
     if (
         !email ||
         !name ||

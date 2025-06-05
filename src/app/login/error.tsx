@@ -9,7 +9,6 @@ export default function LoginError({
     error: Error;
     reset: () => void;
 }) {
-    // Optioneel: focus op foutmelding bij mount
     useEffect(() => {
         const el = document.getElementById("login-error");
         el?.focus();

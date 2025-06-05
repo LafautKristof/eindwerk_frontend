@@ -1,7 +1,7 @@
 "use client";
 import React from "react";
 import type { User } from "../type";
-//import router next
+
 import { useRouter } from "next/navigation";
 interface Props {
     user: User;
@@ -43,7 +43,6 @@ export default function DashBoardClient({ user }: Props) {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                {/* Recente activiteit (bijvoorbeeld uit user.latest_reviews) */}
                 <div className="bg-white rounded-xl shadow p-4">
                     <h2 className="text-xl font-bold mb-2">
                         📌 Recente activiteit
@@ -65,7 +64,6 @@ export default function DashBoardClient({ user }: Props) {
                     </ul>
                 </div>
 
-                {/* Aanbevolen locaties (bijvoorbeeld uit user.recommended) */}
                 <div className="bg-white rounded-xl shadow p-4">
                     <h2 className="text-xl font-bold mb-2">
                         🎯 Aanbevolen locaties

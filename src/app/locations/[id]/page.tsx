@@ -14,6 +14,7 @@ import {
 } from "react-icons/fa";
 import PhotoThumbnail from "@/app/components/PhotoThumbnail";
 import PhotoCarousel from "@/app/components/PhotoCarousel";
+import LikeForm from "@/app/components/LikeForm";
 import { cookies } from "next/headers";
 interface PageParams {
     id: string;
@@ -59,11 +60,9 @@ export default async function LocationDetailPage({
 }: {
     params: Promise<PageParams>;
 }) {
-    // 1) Wacht op params
     const { id } = await paramsPromise;
     const count = 6;
     const token = (await cookies()).get("auth_token")?.value;
-    // 2) Haal locatie­data op
     const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/locations/${id}/full`,
         {
@@ -136,7 +135,7 @@ export default async function LocationDetailPage({
                     description={location.description}
                 />
             )}
-            <PhotoCarousel photos={photos ?? []} />
+            <PhotoCarousel photos={location.random_photos_user ?? []} />
 
             <div className="bg-gray-50 p-4 rounded-lg shadow">
                 <div className="flex items-center justify-between">
@@ -153,14 +152,19 @@ export default async function LocationDetailPage({
                             <span>{location.reviews?.length ?? 0}</span>
                         </div>
 
-                        <div className="flex items-center gap-1">
+                        {/* <div className="flex items-center gap-1">
                             <FaThumbsUp
                                 className={`w-4 h-4 ${
                                     location.user_liked ? "text-red-600" : ""
                                 }`}
                             />
                             <span>{location.likes_count}</span>
-                        </div>
+                        </div> */}
+                        <LikeForm
+                            locationId={location.id}
+                            likedUser={location.user_liked ?? false}
+                            likesCount={location.likes_count ?? 0}
+                        />
                         <div className="flex items-center gap-1">
                             <FaCheck
                                 className={`w-4 h-4 ${

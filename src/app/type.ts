@@ -20,6 +20,7 @@ export type Location = {
     user_liked?: boolean;
     user_commented?: boolean;
     user_checkedin?: boolean;
+    random_photos_user?: Photo[];
 };
 
 export type Category = {
@@ -78,6 +79,6 @@ export type GeoLocation = {
 
 export type Photo = {
     id: number;
-    location_id: number;
+    location_id?: number;
     url: string;
 };

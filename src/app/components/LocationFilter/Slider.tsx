@@ -6,7 +6,7 @@ type SliderRangeProps = {
     min?: number;
     max?: number;
     step?: number;
-    minDistance?: number; // optioneel: forceer minimaal verschil
+    minDistance?: number;
 };
 
 const SliderRange: React.FC<SliderRangeProps> = ({
@@ -15,11 +15,10 @@ const SliderRange: React.FC<SliderRangeProps> = ({
     min = 0,
     max = 100,
     step = 1,
-    minDistance = 0, // bijv. 2
+    minDistance = 0,
 }) => {
     const handleChange = ([newMin, newMax]: [number, number]) => {
         if (minDistance > 0 && newMax - newMin < minDistance) {
-            // corrigeer naar minimaal bereik
             if (newMin === value[0]) {
                 newMax = newMin + minDistance;
                 if (newMax > max) return;

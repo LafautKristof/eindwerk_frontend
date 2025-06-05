@@ -14,11 +14,10 @@ export function useUserCheckins(): UseUserCheckinsResult {
     useEffect(() => {
         async function load() {
             try {
-                // console.log("loading user checkins");
                 const res = await fetch("/api/checkinsdone", {
                     credentials: "include",
                 });
-                // console.log("res", res);
+
                 if (res.ok) {
                     const data: number[] = await res.json();
                     setCheckedLocations(data);

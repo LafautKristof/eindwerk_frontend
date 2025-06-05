@@ -1,8 +1,8 @@
 import React from "react";
-import type { Likes } from "../type";
+import type { Likes } from "@/app/type";
 
 interface LikesProps {
-    likes: number;
+    likes: Likes[];
 }
 
 const Likes: React.FC<LikesProps> = ({ likes }) => {
@@ -10,7 +10,7 @@ const Likes: React.FC<LikesProps> = ({ likes }) => {
         <div className="mt-6">
             <h2 className="text-xl font-semibold">Likes</h2>
             <p>
-                {likes} {likes === 1 ? "like" : "likes"}
+                {likes.length} {likes.length === 1 ? "like" : "likes"}
             </p>
         </div>
     );

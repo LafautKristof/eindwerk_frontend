@@ -2,7 +2,6 @@
 
 import CategorieDetailButton from "../components/CategorieDetailButton";
 import type { Category } from "@/app/type";
-// Definieer hier je type, passend bij wat Laravel terugstuurt
 
 export const dynamic = "force-dynamic";
 export default async function CategoriesPage() {
@@ -11,13 +10,11 @@ export default async function CategoriesPage() {
         cache: "no-cache",
     });
 
-    console.log(`${baseUrl}/api/allCategories`);
     if (!res.ok) {
         throw new Error("Failed to fetch categories");
     }
 
     const categories: Category[] = await res.json();
-    console.log(categories);
 
     return (
         <div className="max-w-4xl mx-auto px-4 py-8">

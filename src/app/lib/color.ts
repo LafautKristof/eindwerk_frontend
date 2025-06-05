@@ -1,8 +1,6 @@
 // utils/color.ts
 export function hexToRGBA(hex: string, alpha: number) {
-    // Zorg dat het hex zonder ‘#’ is
     const sanitized = hex.replace(/^#/, "");
-    // Ondersteun zowel 3-digit (#abc) als 6-digit (#aabbcc)
     const bigint = parseInt(
         sanitized.length === 3
             ? sanitized

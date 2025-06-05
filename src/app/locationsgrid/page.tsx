@@ -16,8 +16,6 @@ export default async function LocationsGridPage(props: PageProps) {
     const { page, limit } = await props.searchParams;
     const pageNum = Number(page) || 1;
     const perPage = Number(limit) || 10;
-    console.log(pageNum, perPage);
-    // Roep je Next.js API-route aan met ?limit=10&page=3
 
     const res = await fetch(
         `${process.env.NEXT_PUBLIC_FRONTEND_URL}/api/allLocations?limit=${perPage}&page=${pageNum}`,
