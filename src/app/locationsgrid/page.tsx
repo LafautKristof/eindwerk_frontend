@@ -20,7 +20,7 @@ export default async function LocationsGridPage(props: PageProps) {
     // Roep je Next.js API-route aan met ?limit=10&page=3
 
     const res = await fetch(
-        `${process.env.NEXT_PUBLIC_FRONTEND_URL}/api/allLocations?limit=${perPage}&page=${pageNum}`,
+        `/api/allLocations?limit=${perPage}&page=${pageNum}`,
         {
             cache: "no-store",
         }

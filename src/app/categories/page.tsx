@@ -7,10 +7,7 @@ import type { Category } from "@/app/type";
 // Definieer hier je type, passend bij wat Laravel terugstuurt
 
 export default async function CategoriesPage() {
-    const res = await fetch(
-        `${process.env.NEXT_PUBLIC_FRONTEND_URL}/api/allCategories`,
-        { cache: "no-cache" }
-    );
+    const res = await fetch(`/api/allCategories`, { cache: "no-cache" });
     if (!res.ok) {
         throw new Error("Failed to fetch categories");
     }
