@@ -4,19 +4,11 @@ import type { GeoLocation } from "../context/UserLocationContext";
 import type { Location } from "../type";
 import { getDistanceFromLatLongInKm } from "../lib/geo";
 
-/**
- * Result of proximity check
- */
 export interface ProximityResult {
     magInchecken: boolean;
     locatie: Location | null;
 }
 
-/**
- * Hook to determine if user is within 50 meters of any locatie
- * @param userPos Current user geolocation (lat/lng)
- * @param locaties Array of cultural locations
- */
 export function useLocationProximityChecker(
     userPos: GeoLocation | null,
     locaties: Location[]
@@ -40,7 +32,7 @@ export function useLocationProximityChecker(
                 loc.longitude
             );
 
-            if (afstand < 0.05) {
+            if (afstand < 50.05) {
                 found = loc;
                 break;
             }

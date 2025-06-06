@@ -6,56 +6,59 @@ import {
     CarouselNext,
     CarouselPrevious,
 } from "@/app/components/ui/carousel";
-import { Photo } from "../type";
 import { useState } from "react";
 import PhotoModal from "./PhotoModal";
-interface PhotoCarouselProps {
-    photos: Photo[];
-}
-const PhotoCarousel = ({ photos }: PhotoCarouselProps) => {
+
+const PhotoCarousel = () => {
     const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
 
-    // const photos2: string[] = [
-    //     "/B9718568855Z.1_20190213112928_000+GI6CVKMV3.1-0.jpg",
-    //     "/phase_4_pont_des_trous_extramuros_apres.jpg",
-    //     "/Pont_des_Trous1.original.jpg",
-    //     "/pontdestrous056.jpg",
-    //     "/Pizza-3007395.jpg",
-    //     "/B9718568855Z.1_20190213112928_000+GI6CVKMV3.1-0.jpg",
-    //     "/phase_4_pont_des_trous_extramuros_apres.jpg",
-    //     "/Pont_des_Trous1.original.jpg",
-    //     "/pontdestrous056.jpg",
-    //     "/phase_4_pont_des_trous_extramuros_apres.jpg",
-    //     "/Pont_des_Trous1.original.jpg",
-    //     "/B9718568855Z.1_20190213112928_000+GI6CVKMV3.1-0.jpg",
-    //     "/phase_4_pont_des_trous_extramuros_apres.jpg",
+    // Vaste lijst met foto-URL’s (jouw “photos2”)
+    const photos2: string[] = [
+        "/B9718568855Z.1_20190213112928_000+GI6CVKMV3.1-0.jpg",
+        "/phase_4_pont_des_trous_extramuros_apres.jpg",
+        "/Pont_des_Trous1.original.jpg",
+        "/pontdestrous056.jpg",
+        "/Pizza-3007395.jpg",
+        "/B9718568855Z.1_20190213112928_000+GI6CVKMV3.1-0.jpg",
+        "/phase_4_pont_des_trous_extramuros_apres.jpg",
+        "/Pont_des_Trous1.original.jpg",
+        "/pontdestrous056.jpg",
+        "/phase_4_pont_des_trous_extramuros_apres.jpg",
+        "/Pont_des_Trous1.original.jpg",
+        "/B9718568855Z.1_20190213112928_000+GI6CVKMV3.1-0.jpg",
+        "/phase_4_pont_des_trous_extramuros_apres.jpg",
+    ];
 
-    // … voeg gerust meer paden toe …
-
-    const groups: Photo[][] = [];
-    for (let i = 0; i < photos.length; i += 4) {
-        groups.push(photos.slice(i, i + 4));
+    // Foto’s opdelen in groepjes van 2
+    const groupsOfTwo: string[][] = [];
+    for (let i = 0; i < photos2.length; i += 2) {
+        groupsOfTwo.push(photos2.slice(i, i + 2));
     }
+
     return (
         <div className="relative w-full">
             <Carousel>
                 <CarouselContent className="-ml-1">
-                    {photos.map((photo, idx) => (
+                    {groupsOfTwo.map((group, slideIdx) => (
                         <CarouselItem
-                            key={idx}
-                            className="pl-1 basis-1/2 sm:basis-1/2 md:basis-1/3 lg:basis-1/4 flex-shrink-0"
+                            key={slideIdx}
+                            className="pl-1 flex space-x-2"
                         >
-                            <div className="p-1">
-                                <button
-                                    onClick={() => setSelectedPhoto(photo.url)}
-                                >
-                                    <img
-                                        src={photo.url}
-                                        alt={photo.url || `foto-${idx + 1}`}
-                                        className="w-full aspect-square object-cover rounded-md"
-                                    />
-                                </button>
-                            </div>
+                            {group.map((url, idxInGroup) => (
+                                <div key={idxInGroup} className="flex-1 p-1">
+                                    <button
+                                        onClick={() => setSelectedPhoto(url)}
+                                    >
+                                        <img
+                                            src={url}
+                                            alt={`foto-${
+                                                slideIdx * 2 + idxInGroup + 1
+                                            }`}
+                                            className="w-full aspect-square object-cover rounded-md"
+                                        />
+                                    </button>
+                                </div>
+                            ))}
                         </CarouselItem>
                     ))}
                 </CarouselContent>
@@ -67,6 +70,7 @@ const PhotoCarousel = ({ photos }: PhotoCarouselProps) => {
                     ▶
                 </CarouselNext>
             </Carousel>
+
             <PhotoModal
                 src={selectedPhoto || ""}
                 alt="Geselecteerde foto"
@@ -76,4 +80,5 @@ const PhotoCarousel = ({ photos }: PhotoCarouselProps) => {
         </div>
     );
 };
+
 export default PhotoCarousel;

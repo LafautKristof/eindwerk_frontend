@@ -3,14 +3,17 @@
 
 import React, { useEffect } from "react";
 import { useRouter } from "next/navigation";
-import RankingItem from "../components/RankingItem";
-import type { User } from "../type";
-import { useUserRanking } from "../hooks/useUserRanking";
+import RankingItem from "./RankingItem";
+import {
+    useUserRankingWithFriends,
+    RankedUser,
+} from "../hooks/useUserRankingWithFriends";
 
-export default function UserRanking() {
+export default function UserRankingPage() {
     const router = useRouter();
-    const { data, loading, error } = useUserRanking();
+    const { data, loading, error } = useUserRankingWithFriends();
 
+    // Als de hook “Niet ingelogd” geeft, redirect naar /login
     useEffect(() => {
         if (error === "Niet ingelogd") {
             router.replace("/login");
@@ -35,8 +38,14 @@ export default function UserRanking() {
         <main className="p-8">
             <h1 className="text-2xl font-bold mb-6">Jouw Ranking</h1>
             <div className="space-y-2">
-                {data.map((user: User, index: number) => (
-                    <RankingItem key={user.id} user={user} rank={index} />
+                {data.map((item: RankedUser, index: number) => (
+                    <RankingItem
+                        key={item.user.id}
+                        user={item.user}
+                        rank={index}
+                        isFriend={item.isFriend}
+                        requestSent={item.requestSent}
+                    />
                 ))}
             </div>
         </main>
