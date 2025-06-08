@@ -16,16 +16,13 @@ import type { User } from "../type";
 interface RankingItemProps {
     user: User;
     rank: number;
-    isFriend: boolean;
-    requestSent: boolean;
+    // isFriend: boolean;
+    // requestSent: boolean;
 }
-
-export default function RankingItem({
-    user,
-    rank,
-    isFriend,
-    requestSent,
-}: RankingItemProps) {
+import { useUser } from "../context/UserContext";
+export default function RankingItem({ user, rank }: RankingItemProps) {
+    //useUser();
+    const { user: currentUser } = useUser();
     const bgClass =
         rank === 0
             ? "bg-yellow-100"
@@ -63,21 +60,25 @@ export default function RankingItem({
                 </div>
             </div>
 
-            <div className="col-span-1 flex items-center justify-end px-2">
-                {isFriend ? (
-                    <FaUserFriends
-                        className="text-green-600"
-                        title="Jullie zijn al vrienden"
-                    />
-                ) : requestSent ? (
-                    <FaHourglassHalf
-                        className="text-yellow-600"
-                        title="Vriendschapsverzoek verstuurd"
-                    />
-                ) : (
-                    <FaUserPlus className="text-gray-400" title="Voeg toe" />
-                )}
-            </div>
+            {/* <div className="col-span-1 flex items-center justify-end px-2">
+                {currentUser?.id !== user.id &&
+                    (isFriend ? (
+                        <FaUserFriends
+                            className="text-green-600"
+                            title="Jullie zijn al vrienden"
+                        />
+                    ) : requestSent ? (
+                        <FaHourglassHalf
+                            className="text-yellow-600"
+                            title="Vriendschapsverzoek verstuurd"
+                        />
+                    ) : (
+                        <FaUserPlus
+                            className="text-gray-400"
+                            title="Voeg toe"
+                        />
+                    ))}
+            </div> */}
         </Link>
     );
 }

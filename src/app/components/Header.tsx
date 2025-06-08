@@ -50,6 +50,9 @@ const Header = () => {
                                     <SheetClose asChild>
                                         <Link href="/locations">Map</Link>
                                     </SheetClose>
+                                    <SheetClose asChild>
+                                        <Link href="/friends">Friends</Link>
+                                    </SheetClose>
 
                                     <button
                                         onClick={logout}

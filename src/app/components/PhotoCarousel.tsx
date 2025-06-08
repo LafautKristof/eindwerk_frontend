@@ -6,13 +6,15 @@ import {
     CarouselNext,
     CarouselPrevious,
 } from "@/app/components/ui/carousel";
+import { Photo } from "../type";
 import { useState } from "react";
 import PhotoModal from "./PhotoModal";
-
-const PhotoCarousel = () => {
+interface PhotoCarouselProps {
+    photos: Photo[];
+}
+const PhotoCarousel = ({ photos }: PhotoCarouselProps) => {
     const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
-
-    // Vaste lijst met foto-URL’s (jouw “photos2”)
+    console.log("photos locaties==", photos);
     const photos2: string[] = [
         "/B9718568855Z.1_20190213112928_000+GI6CVKMV3.1-0.jpg",
         "/phase_4_pont_des_trous_extramuros_apres.jpg",
@@ -29,36 +31,30 @@ const PhotoCarousel = () => {
         "/phase_4_pont_des_trous_extramuros_apres.jpg",
     ];
 
-    // Foto’s opdelen in groepjes van 2
-    const groupsOfTwo: string[][] = [];
-    for (let i = 0; i < photos2.length; i += 2) {
-        groupsOfTwo.push(photos2.slice(i, i + 2));
+    const groups: Photo[][] = [];
+    for (let i = 0; i < photos.length; i += 4) {
+        groups.push(photos.slice(i, i + 4));
     }
-
     return (
         <div className="relative w-full">
             <Carousel>
                 <CarouselContent className="-ml-1">
-                    {groupsOfTwo.map((group, slideIdx) => (
+                    {photos.map((photo, idx) => (
                         <CarouselItem
-                            key={slideIdx}
-                            className="pl-1 flex space-x-2"
+                            key={idx}
+                            className="pl-1 basis-1/2 sm:basis-1/2 md:basis-1/3 lg:basis-1/4 flex-shrink-0"
                         >
-                            {group.map((url, idxInGroup) => (
-                                <div key={idxInGroup} className="flex-1 p-1">
-                                    <button
-                                        onClick={() => setSelectedPhoto(url)}
-                                    >
-                                        <img
-                                            src={url}
-                                            alt={`foto-${
-                                                slideIdx * 2 + idxInGroup + 1
-                                            }`}
-                                            className="w-full aspect-square object-cover rounded-md"
-                                        />
-                                    </button>
-                                </div>
-                            ))}
+                            <div className="p-1">
+                                <button
+                                    onClick={() => setSelectedPhoto(photo.url)}
+                                >
+                                    <img
+                                        src={photo.url}
+                                        alt={photo.url || `foto-${idx + 1}`}
+                                        className="w-full aspect-square object-cover rounded-md"
+                                    />
+                                </button>
+                            </div>
                         </CarouselItem>
                     ))}
                 </CarouselContent>
@@ -70,7 +66,6 @@ const PhotoCarousel = () => {
                     ▶
                 </CarouselNext>
             </Carousel>
-
             <PhotoModal
                 src={selectedPhoto || ""}
                 alt="Geselecteerde foto"
@@ -80,5 +75,4 @@ const PhotoCarousel = () => {
         </div>
     );
 };
-
 export default PhotoCarousel;

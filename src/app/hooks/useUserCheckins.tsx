@@ -1,9 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 
 interface UseUserCheckinsResult {
     checkedLocations: number[];
     isLoading: boolean;
     isError: boolean;
+    refetch: () => Promise<void>;
 }
 
 export function useUserCheckins(): UseUserCheckinsResult {
@@ -11,26 +12,31 @@ export function useUserCheckins(): UseUserCheckinsResult {
     const [isLoading, setIsLoading] = useState(true);
     const [isError, setIsError] = useState(false);
 
-    useEffect(() => {
-        async function load() {
-            try {
-                const res = await fetch("/api/checkinsdone", {
-                    credentials: "include",
-                });
-
-                if (res.ok) {
-                    const data: number[] = await res.json();
-                    setCheckedLocations(data);
-                }
-            } catch (e) {
-                console.error("Failed to load user checkins", e);
+    const load = useCallback(async () => {
+        setIsLoading(true);
+        setIsError(false);
+        try {
+            const res = await fetch("/api/checkinsdone", {
+                credentials: "include",
+            });
+            if (res.ok) {
+                const data: number[] = await res.json();
+                setCheckedLocations(data);
+            } else {
                 setIsError(true);
-            } finally {
-                setIsLoading(false);
             }
+        } catch (e) {
+            console.error("Failed to load user checkins", e);
+            setIsError(true);
+        } finally {
+            setIsLoading(false);
         }
-        load();
     }, []);
 
-    return { checkedLocations, isLoading, isError };
+    // Fetch on mount and allow refetch
+    useEffect(() => {
+        load();
+    }, [load]);
+
+    return { checkedLocations, isLoading, isError, refetch: load };
 }

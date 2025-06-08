@@ -17,6 +17,7 @@ import {
 } from "@/app/components/ui/sheet";
 import { Button } from "./ui/button";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
+import { useIsMobile } from "../hooks/useIsMobile";
 const LocationMap = dynamic(() => import("../components/LocationMap"), {
     ssr: false,
 });
@@ -33,6 +34,7 @@ export default function LocationsClient({
     const { user, loading } = useUser();
     const { location: userLocation } = useLocation();
     const [sheetOpen, setSheetOpen] = useState(false);
+    const isMobile = useIsMobile();
 
     const [selectedCategory, setSelectedCategory] = useState<number | null>(
         null
@@ -135,6 +137,7 @@ export default function LocationsClient({
     useEffect(() => {
         console.log("⏺️ visitedLocationIds (geüpdatet):", visitedLocationIds);
     }, [visitedLocationIds]);
+
     return (
         <div className=" space-y-6">
             <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
@@ -143,18 +146,16 @@ export default function LocationsClient({
                 </SheetTrigger>
 
                 <SheetContent
-                    side="top"
-                    className="w-full  bg-white p-4 pt-0 overflow-auto"
+                    side={isMobile ? "top" : "left"}
+                    className={isMobile ? "w-full p-4 pt-0" : "w-80 p-4 pt-0"}
                 >
                     <SheetHeader>
-                        <div className="flex items-center justify-between">
-                            <VisuallyHidden>
-                                <SheetTitle>Filters</SheetTitle>
-                            </VisuallyHidden>
-                        </div>
+                        <VisuallyHidden>
+                            <SheetTitle>Filters</SheetTitle>
+                        </VisuallyHidden>
                     </SheetHeader>
 
-                    <div className="mt-4">
+                    <div className="flex flex-col space-y-4 mt-4">
                         <LocationFilter
                             selectedCategories={selectedCategory}
                             onCategorieChange={setSelectedCategory}

@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import type { Location, Photo } from "../../type";
 import Link from "next/link";
 import Reviews from "../../components/Reviews";
-
+import Head from "next/head";
 import BackButton from "@/app/components/BackButton";
 export const dynamic = "force-dynamic";
 import {
@@ -121,38 +121,56 @@ export default async function LocationDetailPage({
         console.warn("Geen photos‐array gevonden of lege lijst:", rawPhotos);
     }
     return (
-        <article className="max-w-3xl mx-auto p-4 space-y-6">
-            {/* 1) Terug‐knop + titel */}
-            <div className="flex items-center justify-between">
-                <BackButton />
-                <h1 className="text-2xl font-bold">{location.name}</h1>
-            </div>
-
-            {location.photo && (
-                <PhotoThumbnail
-                    src={location.photo}
-                    alt={location.name}
-                    description={location.description}
+        <>
+            <Head>
+                <title>Check-in bij {location.name}</title>
+                <meta
+                    property="og:title"
+                    content={`Check-in bij ${location.name}`}
                 />
-            )}
-            <PhotoCarousel photos={location.random_photos_user ?? []} />
-
-            <div className="bg-gray-50 p-4 rounded-lg shadow">
+                <meta
+                    property="og:description"
+                    content={location.description}
+                />
+                <meta property="og:image" content={location.photo} />
+                <meta
+                    property="og:url"
+                    content={`https://example.com/locatie/${location.id}`}
+                />
+                <meta name="twitter:card" content="summary_large_image" />
+            </Head>
+            <article className="max-w-3xl mx-auto p-4 space-y-6">
+                {/* 1) Terug‐knop + titel */}
                 <div className="flex items-center justify-between">
-                    <h2 className="text-lg font-semibold mb-2">Info</h2>{" "}
-                    <div className="flex justify-center items-center text-xs text-gray-500 space-x-6">
-                        <div className="flex items-center gap-1">
-                            <FaRegComment
-                                className={`w-4 h-4 ${
-                                    location.user_commented
-                                        ? "text-blue-600"
-                                        : ""
-                                }`}
-                            />{" "}
-                            <span>{location.reviews?.length ?? 0}</span>
-                        </div>
+                    <BackButton />
+                    <h1 className="text-2xl font-bold">{location.name}</h1>
+                </div>
 
-                        {/* <div className="flex items-center gap-1">
+                {location.photo && (
+                    <PhotoThumbnail
+                        src={location.photo}
+                        alt={location.name}
+                        description={location.description}
+                    />
+                )}
+                <PhotoCarousel photos={location.random_photos_user ?? []} />
+
+                <div className="bg-gray-50 p-4 rounded-lg shadow">
+                    <div className="flex items-center justify-between">
+                        <h2 className="text-lg font-semibold mb-2">Info</h2>{" "}
+                        <div className="flex justify-center items-center text-xs text-gray-500 space-x-6">
+                            <div className="flex items-center gap-1">
+                                <FaRegComment
+                                    className={`w-4 h-4 ${
+                                        location.user_commented
+                                            ? "text-blue-600"
+                                            : ""
+                                    }`}
+                                />{" "}
+                                <span>{location.reviews?.length ?? 0}</span>
+                            </div>
+
+                            {/* <div className="flex items-center gap-1">
                             <FaThumbsUp
                                 className={`w-4 h-4 ${
                                     location.user_liked ? "text-red-600" : ""
@@ -160,54 +178,56 @@ export default async function LocationDetailPage({
                             />
                             <span>{location.likes_count}</span>
                         </div> */}
-                        <LikeForm
-                            locationId={location.id}
-                            likedUser={location.user_liked ?? false}
-                            likesCount={location.likes_count ?? 0}
-                        />
-                        <div className="flex items-center gap-1">
-                            <FaCheck
-                                className={`w-4 h-4 ${
-                                    location.user_checkedin
-                                        ? "text-green-600"
-                                        : ""
-                                }`}
+                            <LikeForm
+                                locationId={location.id}
+                                likedUser={location.user_liked ?? false}
+                                likesCount={location.likes_count ?? 0}
                             />
-                            <span>{location.checkins_count}</span>
+                            <div className="flex items-center gap-1">
+                                <FaCheck
+                                    className={`w-4 h-4 ${
+                                        location.user_checkedin
+                                            ? "text-green-600"
+                                            : ""
+                                    }`}
+                                />
+                                <span>{location.checkins_count}</span>
+                            </div>
                         </div>
                     </div>
+                    <ul className="text-sm text-gray-600 space-y-1">
+                        {location.street && location.number && (
+                            <li>
+                                <strong>Straat:</strong> {location.street}{" "}
+                                {location.number}
+                            </li>
+                        )}
+                        {location.postal_code && (
+                            <li>
+                                <strong>Postcode:</strong>{" "}
+                                {location.postal_code}
+                            </li>
+                        )}
+                        {location.city && (
+                            <li>
+                                <strong>Plaats:</strong> {location.city}
+                            </li>
+                        )}
+                        {location.province && (
+                            <li>
+                                <strong>Provincie:</strong> {location.province}
+                            </li>
+                        )}
+                    </ul>
                 </div>
-                <ul className="text-sm text-gray-600 space-y-1">
-                    {location.street && location.number && (
-                        <li>
-                            <strong>Straat:</strong> {location.street}{" "}
-                            {location.number}
-                        </li>
-                    )}
-                    {location.postal_code && (
-                        <li>
-                            <strong>Postcode:</strong> {location.postal_code}
-                        </li>
-                    )}
-                    {location.city && (
-                        <li>
-                            <strong>Plaats:</strong> {location.city}
-                        </li>
-                    )}
-                    {location.province && (
-                        <li>
-                            <strong>Provincie:</strong> {location.province}
-                        </li>
-                    )}
-                </ul>
-            </div>
 
-            {/* 6) Reviews, Likes en Checkins (in eigen sectie) */}
-            <div>
-                <div className="bg-white p-4 rounded-lg shadow">
-                    <Reviews reviews={location.reviews ?? []} />
+                {/* 6) Reviews, Likes en Checkins (in eigen sectie) */}
+                <div>
+                    <div className="bg-white p-4 rounded-lg shadow">
+                        <Reviews reviews={location.reviews ?? []} />
+                    </div>
                 </div>
-            </div>
-        </article>
+            </article>
+        </>
     );
 }

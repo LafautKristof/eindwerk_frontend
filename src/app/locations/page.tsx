@@ -46,7 +46,7 @@ export default async function LocationsPage() {
     const categories: Category[] = await respCategories.json();
 
     return (
-        <main className="p-8">
+        <main className="pt-8">
             <LocationClient
                 initialLocations={locations}
                 categories={categories}

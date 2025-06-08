@@ -86,11 +86,11 @@ export default function FriendList() {
     }
     console.log(accepted);
     return (
-        <ul className="space-y-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3  gap-6 p-6">
             {accepted.map((f) => (
                 <li
                     key={f.id}
-                    className="flex items-center space-x-4 border p-4 rounded-lg hover:bg-gray-100"
+                    className=" space-x-4 border p-4 rounded-lg hover:bg-gray-100"
                 >
                     <img
                         src={
@@ -106,6 +106,6 @@ export default function FriendList() {
                     </Link>
                 </li>
             ))}
-        </ul>
+        </div>
     );
 }

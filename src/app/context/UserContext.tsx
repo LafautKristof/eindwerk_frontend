@@ -37,6 +37,7 @@ export default function UserProvider({ children }: { children: ReactNode }) {
 
                 if (res.ok) {
                     const data: User = await res.json();
+                    console.log("user", data);
                     setUser(data);
                 } else {
                     setUser(null);

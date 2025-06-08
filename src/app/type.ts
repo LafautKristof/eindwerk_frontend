@@ -38,6 +38,8 @@ export type Checkins = {
     user_id: number;
     created_at: string;
     updated_at: string;
+    location_name?: string;
+    photo_url?: string;
 };
 
 export type Likes = {
@@ -57,19 +59,33 @@ export type Reviews = {
     created_at: string;
     updated_at: string;
     user_name: string;
+    location_name: string;
 };
 
 export type User = {
     id: number;
     name: string;
-    first_name: string;
-    last_name: string;
+    first_name?: string;
+    last_name?: string;
     email?: string;
     path_image_profile?: string;
     points?: number;
     reviews_count?: number;
     likes_count?: number;
     checkins_count?: number;
+    accepted_friends: Array<{
+        id: number;
+        name: string;
+        path_image_profile: string | null;
+    }>;
+    pending_friends: Array<{
+        id: number;
+        name: string;
+        path_image_profile: string | null;
+    }>;
+    latest_reviews: Reviews[];
+    latest_likes: Likes[];
+    latest_checkins: Checkins[];
 };
 
 export type GeoLocation = {
@@ -81,4 +97,28 @@ export type Photo = {
     id: number;
     location_id?: number;
     url: string;
+};
+
+export type FriendItem = {
+    id: number;
+    name: string;
+    path_image_profile: string | null;
+};
+
+export type Meta = {
+    current_page: number;
+    from: number;
+    last_page: number;
+    per_page: number;
+    to: number;
+    total: number;
+};
+
+export type FriendShip = {
+    id: number;
+    user_id: number;
+    friend_id: number;
+    status: string;
+    created_at: string;
+    updated_at: string;
 };

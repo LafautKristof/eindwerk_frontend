@@ -1,14 +1,16 @@
 "use client";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useLocation } from "../context/UserLocationContext";
 import { useLocationProximityChecker } from "../hooks/useLocationProximityChecker";
 import { useUserCheckins } from "../hooks/useUserCheckins";
 import { toast } from "react-toastify";
 import { CheckinModal } from "./CheckinModal";
 import type { Location } from "../type";
+import { useUser } from "../context/UserContext";
 
 export function CheckinButton({ locations }: { locations: Location[] }) {
-    const { checkedLocations, isLoading } = useUserCheckins();
+    const { user } = useUser();
+    const { checkedLocations, isLoading, refetch } = useUserCheckins();
     const [showModal, setShowModal] = useState(false);
     const { location: userPos, permission } = useLocation();
     const { magInchecken, locatie } = useLocationProximityChecker(
@@ -17,18 +19,20 @@ export function CheckinButton({ locations }: { locations: Location[] }) {
     );
 
     useEffect(() => {
-        if (!magInchecken || !locatie) {
+        if (!magInchecken || !locatie || isLoading) {
             return;
         }
-
         if (checkedLocations.includes(locatie.id)) {
             return;
         }
-
-        toast.info(`📍 Je bent vlakbij ${locatie.name}!`, {
-            position: "top-center",
-        });
-    }, [magInchecken, locatie, checkedLocations]);
+        const key = `toasted-location-${locatie.id}`;
+        if (!sessionStorage.getItem(key)) {
+            toast.info(`📍 Je bent vlakbij ${locatie.name}!`, {
+                position: "top-center",
+            });
+            sessionStorage.setItem(key, "true");
+        }
+    }, [magInchecken, locatie, checkedLocations, isLoading]);
 
     if (isLoading) return null;
     if (!locatie) return null;
@@ -47,6 +51,10 @@ export function CheckinButton({ locations }: { locations: Location[] }) {
                 <CheckinModal
                     locatie={locatie}
                     onClose={() => setShowModal(false)}
+                    onCheckin={() => {
+                        refetch();
+                        setShowModal(false);
+                    }}
                 />
             )}
         </>
