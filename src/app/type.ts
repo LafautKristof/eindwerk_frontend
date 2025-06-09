@@ -73,16 +73,8 @@ export type User = {
     reviews_count?: number;
     likes_count?: number;
     checkins_count?: number;
-    accepted_friends: Array<{
-        id: number;
-        name: string;
-        path_image_profile: string | null;
-    }>;
-    pending_friends: Array<{
-        id: number;
-        name: string;
-        path_image_profile: string | null;
-    }>;
+    accepted_friends: FriendItem[]; // status = "accepted"
+    pending_friends: FriendItem[];
     latest_reviews: Reviews[];
     latest_likes: Likes[];
     latest_checkins: Checkins[];
@@ -103,6 +95,7 @@ export type FriendItem = {
     id: number;
     name: string;
     path_image_profile: string | null;
+    status: "pending" | "accepted";
 };
 
 export type Meta = {

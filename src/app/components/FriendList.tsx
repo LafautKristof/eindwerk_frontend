@@ -1,9 +1,12 @@
-// app/components/FriendListComponent.tsx
+// app/components/FriendList.tsx
 "use client";
 
 import React from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useUser } from "../context/UserContext";
+import { acceptFriendAction } from "@/app/actions/acceptFriend";
+import { declineFriendAction } from "@/app/actions/declineFriend";
 
 interface Friend {
     id: number;
@@ -13,99 +16,122 @@ interface Friend {
 
 interface FriendshipResponse {
     id: number;
-    user: Friend; // de aanvrager (user_id)
-    friend: Friend; // de ontvanger (friend_id)
-    user_id: number;
-    friend_id: number;
+    user?: Friend; // aanvrager (requester)
+    friend?: Friend; // ontvanger (recipient)
     status: string;
     created_at: string;
-    updated_at: string;
 }
 
-interface ApiResponse {
-    accepted: FriendshipResponse[];
-    incoming: FriendshipResponse[];
-    outgoing: FriendshipResponse[];
+interface Props {
+    friendships: FriendshipResponse[];
+    /**
+     * Type bepaalt welke acties getoond worden:
+     * - "accepted": alleen lijst van vrienden
+     * - "outgoing": verzonden verzoeken (met annuleren)
+     * - "incoming": ontvangen verzoeken (met accepteren/weigeren)
+     */
+    type?: "accepted" | "outgoing" | "incoming";
 }
 
-type FetchState =
-    | { status: "idle" }
-    | { status: "loading" }
-    | { status: "success"; data: ApiResponse }
-    | { status: "error"; error: string };
+export default function FriendList({ friendships, type = "accepted" }: Props) {
+    const { user, loading } = useUser();
 
-export default function FriendList() {
-    const [state, setState] = useState<FetchState>({ status: "idle" });
-
-    useEffect(() => {
-        const fetchFriends = async () => {
-            setState({ status: "loading" });
-
-            try {
-                const res = await fetch("/api/friendships/friends", {
-                    credentials: "include",
-                    cache: "no-cache",
-                });
-                console.log(res);
-                if (!res.ok) {
-                    throw new Error(
-                        `HTTP error ${res.status} – ${res.statusText}`
-                    );
-                }
-
-                const data: ApiResponse = await res.json();
-                setState({ status: "success", data });
-            } catch (err: any) {
-                console.error("Fout bij ophalen vrienden:", err);
-                setState({
-                    status: "error",
-                    error: err.message || "Onbekende fout",
-                });
-            }
-        };
-
-        fetchFriends();
-    }, []);
-
-    if (state.status === "idle" || state.status === "loading") {
-        return <p className="text-gray-600">Laden…</p>;
+    if (loading || !user) {
+        return <p className="p-4 text-gray-600">Laden...</p>;
     }
 
-    if (state.status === "error") {
-        return <p className="text-red-600">Fout: {state.error}</p>;
+    if (!friendships || friendships.length === 0) {
+        return <p className="p-4 text-gray-600">Geen resultaten gevonden.</p>;
     }
 
-    const { accepted } = state.data;
-
-    if (accepted.length === 0) {
-        return (
-            <p className="text-gray-600">
-                Je hebt nog geen vrienden toegevoegd.
-            </p>
-        );
-    }
-    console.log(accepted);
     return (
-        <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3  gap-6 p-6">
-            {accepted.map((f) => (
-                <li
-                    key={f.id}
-                    className=" space-x-4 border p-4 rounded-lg hover:bg-gray-100"
-                >
-                    <img
-                        src={
-                            f.friend.path_image_profile || "/guest_picture.png"
-                        }
-                        alt={f.friend.name}
-                        className="w-12 h-12 rounded-full object-cover"
-                    />
-                    <Link href={`/profile/${f.id}`}>
-                        <span className="text-lg font-medium hover:underline">
-                            {f.friend.name}
-                        </span>
-                    </Link>
-                </li>
-            ))}
-        </div>
+        <ul className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 p-4">
+            {friendships.map((f) => {
+                // bepaal de andere gebruiker
+                const other = f.user?.id !== user.id ? f.user : f.friend;
+
+                return (
+                    <li
+                        key={f.id}
+                        className="flex flex-col items-start gap-4 border p-4 rounded-lg hover:bg-gray-100"
+                    >
+                        <div className="flex items-center w-full">
+                            {other?.path_image_profile ? (
+                                <Image
+                                    src={other.path_image_profile}
+                                    alt={`Avatar van ${other.name}`}
+                                    width={48}
+                                    height={48}
+                                    className="rounded-full object-cover"
+                                />
+                            ) : (
+                                <div className="w-12 h-12 bg-gray-200 rounded-full" />
+                            )}
+                            <Link href={`/profile/${other?.id}`}>
+                                <span className="ml-3 text-lg font-medium hover:underline">
+                                    {other?.name}
+                                </span>
+                            </Link>
+                        </div>
+
+                        {type === "incoming" && (
+                            <div className="flex gap-2 mt-2">
+                                {/* Accepteer verzoek */}
+                                <form
+                                    action={acceptFriendAction}
+                                    className="inline"
+                                >
+                                    <input
+                                        type="hidden"
+                                        name="friendshipId"
+                                        value={f.id}
+                                    />
+                                    <button
+                                        type="submit"
+                                        className="px-3 py-1 bg-green-600 text-white rounded hover:bg-green-700"
+                                    >
+                                        Accepteren
+                                    </button>
+                                </form>
+
+                                {/* Weiger verzoek */}
+                                <form
+                                    action={declineFriendAction}
+                                    className="inline"
+                                >
+                                    <input
+                                        type="hidden"
+                                        name="friendshipId"
+                                        value={f.id}
+                                    />
+                                    <button
+                                        type="submit"
+                                        className="px-3 py-1 bg-red-600 text-white rounded hover:bg-red-700"
+                                    >
+                                        Weigeren
+                                    </button>
+                                </form>
+                            </div>
+                        )}
+
+                        {type === "outgoing" && (
+                            <form action={declineFriendAction} className="mt-2">
+                                <input
+                                    type="hidden"
+                                    name="friendshipId"
+                                    value={f.id}
+                                />
+                                <button
+                                    type="submit"
+                                    className="px-3 py-1 bg-gray-400 text-white rounded hover:bg-gray-500"
+                                >
+                                    Annuleren
+                                </button>
+                            </form>
+                        )}
+                    </li>
+                );
+            })}
+        </ul>
     );
 }

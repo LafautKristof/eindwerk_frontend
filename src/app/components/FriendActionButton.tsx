@@ -4,20 +4,22 @@ import React from "react";
 import { useUser } from "../context/UserContext";
 import { sendFriendRequest } from "../actions/sendFriendRequest";
 import { removeFriend } from "../actions/removeFriend";
-import { User } from "../type";
-
-import { useActionState } from "react"; // ← uit 'react'
-import { useFormStatus } from "react-dom"; // ← uit 'react-dom'
+import { useActionState } from "react";
+import { useFormStatus } from "react-dom";
 
 interface Props {
-    profile: User;
+    profile: {
+        id: number;
+        name: string;
+        path_image_profile: string | null;
+    };
 }
 
 type ActionState = {
     success: boolean;
     error?: string;
 };
-// Generieke submit-knop die disabled + tekst regelt via useFormStatus
+
 function SubmitButton({
     normalText,
     pendingText = "Bezig...",
@@ -37,7 +39,6 @@ function SubmitButton({
     );
 }
 
-// Helemaal gelijk aan SubmitButton, maar dan voor "Ontvriend"
 function UnfriendButton() {
     const { pending } = useFormStatus();
     return (
@@ -52,7 +53,7 @@ function UnfriendButton() {
 }
 
 export default function FriendActionButton({ profile }: Props) {
-    const { user } = useUser();
+    const { user, setUser } = useUser();
 
     const isFriend = user?.accepted_friends?.some(
         (f: any) => f.id === profile.id
@@ -61,32 +62,51 @@ export default function FriendActionButton({ profile }: Props) {
         (f: any) => f.id === profile.id
     );
 
-    // 1) Server-action + state voor "voeg toe als vriend"
-
+    // 1) Voeg toe als vriend
     const [state, formAction] = useActionState<ActionState>(
-        async (prev) => {
+        async () => {
             const res = await sendFriendRequest(profile.id);
-            // `res` is { success: boolean; error?: string }
+            if (res.success && user) {
+                setUser({
+                    ...user,
+                    // push nieuwe pending friend
+                    pending_friends: [
+                        ...(user.pending_friends ?? []),
+                        {
+                            id: profile.id,
+                            name: profile.name,
+                            path_image_profile: profile.path_image_profile,
+                            status: "pending",
+                        },
+                    ],
+                });
+            }
             return res;
         },
-        // initialState: alleen success, geen error → error is undefined
         { success: false }
     );
 
-    // 2) Server-action + state voor "ontvriend"
+    // 2) Ontvrienden
     const [unfriendState, unfriendAction] = useActionState<ActionState>(
-        async (prev) => {
+        async () => {
             const res = await removeFriend(profile.id);
-            // `res` is { success: boolean; error?: string }
+            if (res.success && user) {
+                // removed friend => haal 'm uit accepted_friends
+                setUser({
+                    ...user,
+                    accepted_friends: user.accepted_friends.filter(
+                        (f: any) => f.id !== profile.id
+                    ),
+                });
+            }
             return res;
         },
         { success: false }
     );
 
-    // Jezelf niet tonen
     if (user?.id === profile.id) return null;
 
-    // 1️⃣ Al vrienden? Toon "ontvriend"-form
+    // Al vrienden?
     if (isFriend && !unfriendState.success) {
         return (
             <form action={unfriendAction} className="inline">
@@ -100,7 +120,7 @@ export default function FriendActionButton({ profile }: Props) {
         );
     }
 
-    // 2️⃣ Na ontvrienden: bevestigingstekst
+    // Net ontvriend
     if (unfriendState.success) {
         return (
             <div className="inline-block px-4 py-2 bg-gray-100 text-gray-700 rounded-xl font-semibold border border-gray-300 shadow">
@@ -109,7 +129,7 @@ export default function FriendActionButton({ profile }: Props) {
         );
     }
 
-    // 3️⃣ Request al verstuurd?
+    // Already pending?
     if (isPending) {
         return (
             <button
@@ -121,7 +141,7 @@ export default function FriendActionButton({ profile }: Props) {
         );
     }
 
-    // 4️⃣ Nog geen vriendschap: "voeg toe"-form
+    // Standaard: stuur nieuw verzoek
     return (
         <form action={formAction}>
             <SubmitButton

@@ -9,7 +9,6 @@ interface Props {
 
 export default function DashBoardClient({ user }: Props) {
     const router = useRouter();
-    console.log(user);
 
     return (
         <div className="p-6 max-w-5xl mx-auto">

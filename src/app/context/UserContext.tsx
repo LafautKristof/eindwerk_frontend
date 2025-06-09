@@ -13,7 +13,7 @@ import { useRouter } from "next/navigation";
 
 interface ContextValue {
     user: User | null;
-    setUser: (u: User | null) => void;
+    setUser: React.Dispatch<React.SetStateAction<User | null>>;
     loading: boolean;
     logout: () => Promise<void>;
 }

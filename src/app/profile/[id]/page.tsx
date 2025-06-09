@@ -48,7 +48,7 @@ export default async function ProfilePage({ params }: Props) {
     );
     if (!res.ok) return <ErrorMessage status={res.status} />;
     const profile = await res.json();
-    console.log(profile);
+
     return (
         <main className="min-h-screen bg-gray-100 pb-16">
             {/* Header */}

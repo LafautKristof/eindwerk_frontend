@@ -26,7 +26,6 @@ export function useUserCheckins(): UseUserCheckinsResult {
                 setIsError(true);
             }
         } catch (e) {
-            console.error("Failed to load user checkins", e);
             setIsError(true);
         } finally {
             setIsLoading(false);

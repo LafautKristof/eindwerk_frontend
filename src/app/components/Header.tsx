@@ -1,4 +1,5 @@
 "use client";
+
 import {
     Sheet,
     SheetContent,
@@ -9,16 +10,20 @@ import {
 } from "@/app/components/ui/sheet";
 import Link from "next/link";
 import { useUser } from "../context/UserContext";
-
 import Image from "next/image";
 import { GiHamburgerMenu } from "react-icons/gi";
+import { useNotifications } from "../context/NotificationsProvider";
+import { useState } from "react";
 
 const Header = () => {
     const { user, logout } = useUser();
+    const { count } = useNotifications();
+    const [friendsOpen, setFriendsOpen] = useState(false);
 
     return (
         <>
-            <div className="relative w-full h-32 ">
+            {/* Banner */}
+            <div className="relative w-full h-32">
                 <Image
                     src="/Ghent_banner_1.jpg"
                     alt="Ghent banner"
@@ -27,14 +32,31 @@ const Header = () => {
                     priority
                 />
             </div>
+
+            {/* Sheet en trigger */}
             <Sheet>
-                <SheetTrigger>
-                    <GiHamburgerMenu className="text-gray-600 hover:text-gray-900 w-10 h-10 p-2 transition-colors duration-200 " />
+                <SheetTrigger className="relative">
+                    <GiHamburgerMenu className="text-gray-600 hover:text-gray-900 w-10 h-10 p-2 transition-colors duration-200" />
+                    {count > 0 && (
+                        <span className="absolute -top-0 -right-0 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center animate-pulse">
+                            {count}
+                        </span>
+                    )}
                 </SheetTrigger>
-                <SheetContent>
+
+                <SheetContent aria-describedby="sheet-description">
+                    <div id="sheet-description" className="sr-only">
+                        Navigatiemenu met links naar Home, Locations, Profiel,
+                        Map, Friends en Inloggen of Uitloggen.
+                    </div>
+
                     <SheetHeader>
-                        <SheetTitle className=" text-[var(--rust)] font-bold text-2xl"></SheetTitle>
+                        <SheetTitle className="text-[var(--rust)] font-bold text-2xl">
+                            Menu
+                        </SheetTitle>
+
                         <div className="flex flex-col gap-4 pt-4">
+                            {/* Standaard links */}
                             <SheetClose asChild>
                                 <Link href="/">Home</Link>
                             </SheetClose>
@@ -50,9 +72,64 @@ const Header = () => {
                                     <SheetClose asChild>
                                         <Link href="/locations">Map</Link>
                                     </SheetClose>
-                                    <SheetClose asChild>
-                                        <Link href="/friends">Friends</Link>
-                                    </SheetClose>
+
+                                    {/* Friends-knop toggle submenu */}
+                                    <button
+                                        onClick={() =>
+                                            setFriendsOpen((open) => !open)
+                                        }
+                                        className="relative inline-flex items-center text-left font-medium"
+                                    >
+                                        Friends
+                                        {count > 0 && (
+                                            <span className="absolute -top-1 -right-4 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center animate-pulse">
+                                                {count}
+                                            </span>
+                                        )}
+                                    </button>
+
+                                    {/* Submenu */}
+                                    {friendsOpen && (
+                                        <div className="pl-6 mt-1 space-y-1">
+                                            <SheetClose asChild>
+                                                <Link
+                                                    href="/friends"
+                                                    className="block px-2 py-1 rounded hover:bg-gray-100"
+                                                >
+                                                    Mijn vrienden
+                                                </Link>
+                                            </SheetClose>
+                                            <SheetClose asChild>
+                                                <Link
+                                                    href="/friends/requests"
+                                                    className="relative block px-2 py-1 rounded hover:bg-gray-100"
+                                                >
+                                                    Verzoeken ontvangen
+                                                    {count > 0 && (
+                                                        <span
+                                                            className="
+                                absolute
+                                -top-1
+                                -right-2
+                                bg-red-500
+                                text-white
+                                text-xs
+                                w-5
+                                h-5
+                                rounded-full
+                                flex
+                                items-center
+                                justify-center
+                                animate-pulse
+                              "
+                                                        >
+                                                            {count}
+                                                        </span>
+                                                    )}
+                                                </Link>
+                                            </SheetClose>
+                                        </div>
+                                    )}
 
                                     <button
                                         onClick={logout}
@@ -73,4 +150,5 @@ const Header = () => {
         </>
     );
 };
+
 export default Header;

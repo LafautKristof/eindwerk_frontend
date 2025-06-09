@@ -18,7 +18,6 @@ export async function GET() {
         return NextResponse.json([], { status: apiRes.status });
     }
     const data = await apiRes.json();
-    console.log("data checkinsdone route", data);
 
     const locations: number[] = data.map((c: any) => c.location_id);
     return NextResponse.json(locations);

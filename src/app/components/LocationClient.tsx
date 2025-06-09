@@ -134,9 +134,7 @@ export default function LocationsClient({
         setPointRange({ min: 0, max: 15 });
         setMaxDistance(null);
     };
-    useEffect(() => {
-        console.log("⏺️ visitedLocationIds (geüpdatet):", visitedLocationIds);
-    }, [visitedLocationIds]);
+    useEffect(() => {}, [visitedLocationIds]);
 
     return (
         <div className=" space-y-6">
@@ -148,7 +146,12 @@ export default function LocationsClient({
                 <SheetContent
                     side={isMobile ? "top" : "left"}
                     className={isMobile ? "w-full p-4 pt-0" : "w-80 p-4 pt-0"}
+                    aria-describedby="filters-sheet-description"
                 >
+                    <div id="filters-sheet-description" className="sr-only">
+                        Filters voor locaties: categorie, bezocht/niet bezocht,
+                        puntenbereik en afstand.
+                    </div>
                     <SheetHeader>
                         <VisuallyHidden>
                             <SheetTitle>Filters</SheetTitle>
