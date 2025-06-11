@@ -1,5 +1,5 @@
 // app/users/page.tsx
-"use client";
+
 import React from "react";
 import UsersClient from "@/app/components/UsersClient";
 import UsersFilter from "@/app/components/UsersFilter";

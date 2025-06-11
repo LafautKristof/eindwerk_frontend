@@ -18,6 +18,7 @@ export default function UserRankingPage() {
     const page = Number(params.page) || 1; // val terug op 1
 
     const { result, loading, error } = useUserRanking(page);
+    console.log("result", result);
 
     // Als niet ingelogd, doorsturen
     useEffect(() => {

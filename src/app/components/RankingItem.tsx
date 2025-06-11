@@ -59,26 +59,6 @@ export default function RankingItem({ user, rank }: RankingItemProps) {
                     <FaCheck /> <span>{user.checkins_count}</span>
                 </div>
             </div>
-
-            {/* <div className="col-span-1 flex items-center justify-end px-2">
-                {currentUser?.id !== user.id &&
-                    (isFriend ? (
-                        <FaUserFriends
-                            className="text-green-600"
-                            title="Jullie zijn al vrienden"
-                        />
-                    ) : requestSent ? (
-                        <FaHourglassHalf
-                            className="text-yellow-600"
-                            title="Vriendschapsverzoek verstuurd"
-                        />
-                    ) : (
-                        <FaUserPlus
-                            className="text-gray-400"
-                            title="Voeg toe"
-                        />
-                    ))}
-            </div> */}
         </Link>
     );
 }

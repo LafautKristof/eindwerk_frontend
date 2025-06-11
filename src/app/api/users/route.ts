@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 export async function GET(request: NextRequest) {
     const { searchParams } = request.nextUrl;
-
+    console.log("searchParams", searchParams);
     // 1. Lees query-params met defaults
     const limit = searchParams.get("limit") ?? "10";
     const page = searchParams.get("page") ?? "0";
@@ -11,7 +11,11 @@ export async function GET(request: NextRequest) {
     const rol = searchParams.get("rol") ?? "";
     const sortOrder = searchParams.get("sortOrder") ?? "asc";
     // (optioneel kun je ook sortBy nog lezen)
-
+    console.log("limit", limit);
+    console.log("page", page);
+    console.log("name", name);
+    console.log("rol", rol);
+    console.log("sortOrder", sortOrder);
     // 2. Bouw nieuwe URLSearchParams voor backend-call
     const params = new URLSearchParams({
         limit,

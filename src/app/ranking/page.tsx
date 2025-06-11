@@ -1,8 +1,7 @@
 // app/ranking/page.tsx
-"use client";
+import { redirect } from "next/navigation";
 
-import UserRanking from "../components/UserRanking";
-
-export default function Page() {
-    return <UserRanking />;
+// Wanneer iemand naar /ranking gaat, direct doorsturen naar /ranking/1
+export default function RankingIndexPage() {
+    redirect("/ranking/1");
 }
