@@ -1,11 +1,10 @@
-// app/components/UserRankingPage.tsx
 "use client";
 
 import React, { useEffect } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
-import RankingItem from "./RankingItem";
-import { useUserRanking } from "../hooks/useUserRanking";
-import type { User } from "../type";
+import { useRouter, useParams } from "next/navigation";
+import RankingItem from "@/app/components/RankingItem";
+import { useUserRanking } from "@/app/hooks/useUserRanking";
+import type { User } from "@/app/type";
 import {
     Pagination,
     PaginationContent,
@@ -15,15 +14,12 @@ import {
 
 export default function UserRankingPage() {
     const router = useRouter();
-    const searchParams = useSearchParams();
+    const params = useParams(); // 👈 haal dynamic segment op
+    const page = Number(params.page) || 1; // val terug op 1
 
-    // 1) Haal de pagina uit de URL, default naar 1
-    const page = Number(searchParams.get("page") ?? 1);
-
-    // 2) Gebruik die page om de hook aan te roepen
     const { result, loading, error } = useUserRanking(page);
 
-    // 3) Redirect als niet ingelogd
+    // Als niet ingelogd, doorsturen
     useEffect(() => {
         if (error === "Niet ingelogd") {
             router.replace("/login");
@@ -60,18 +56,16 @@ export default function UserRankingPage() {
             <div className="mt-6 flex justify-center">
                 <Pagination>
                     <PaginationContent>
-                        {/* Vorige pagina */}
                         {current_page > 1 && (
                             <PaginationItem>
                                 <PaginationLink
-                                    href={`?page=${current_page - 1}`}
+                                    href={`/ranking/${current_page - 1}`}
                                 >
                                     Vorige
                                 </PaginationLink>
                             </PaginationItem>
                         )}
 
-                        {/* Pagina-nummers */}
                         {Array.from({ length: last_page }, (_, i) => {
                             const pageNumber = i + 1;
                             return (
@@ -84,7 +78,7 @@ export default function UserRankingPage() {
                                     }
                                 >
                                     <PaginationLink
-                                        href={`?page=${pageNumber}`}
+                                        href={`/ranking/${pageNumber}`}
                                     >
                                         {pageNumber}
                                     </PaginationLink>
@@ -92,11 +86,10 @@ export default function UserRankingPage() {
                             );
                         })}
 
-                        {/* Volgende pagina */}
                         {current_page < last_page && (
                             <PaginationItem>
                                 <PaginationLink
-                                    href={`?page=${current_page + 1}`}
+                                    href={`/ranking/${current_page + 1}`}
                                 >
                                     Volgende
                                 </PaginationLink>

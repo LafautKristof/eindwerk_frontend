@@ -24,8 +24,6 @@ export default async function UsersClient({
     page = 0,
     filter = {},
 }: UsersFilterProps) {
-    const cookieStore = await cookies();
-    const cookieHeader = cookieStore.toString();
     const params = new URLSearchParams();
     params.set("limit", String(limit));
     params.set("page", String(page));
@@ -38,9 +36,6 @@ export default async function UsersClient({
             process.env.NEXT_PUBLIC_FRONTEND_URL
         }/api/users?${params.toString()}`,
         {
-            headers: {
-                cookie: cookieHeader,
-            },
             cache: "no-store",
         }
     );

@@ -17,9 +17,8 @@ import {
 import { Button } from "@/app/components/ui/button";
 
 interface UsersFilterProps {
-    initialFilters: Record<string, string>;
+    initialFilters: Record<string, string | undefined>;
 }
-
 export default function UsersFilter({ initialFilters }: UsersFilterProps) {
     const router = useRouter();
     const searchParams = useSearchParams();

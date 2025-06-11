@@ -17,7 +17,7 @@ export function FriendCarousel({ friends }: { friends: FriendItem[] }) {
             <CarouselContent className="grid grid-rows-2 grid-flow-col auto-cols-[200px] gap-4">
                 {friends.map((user) => (
                     <CarouselItem key={user.id}>
-                        <UserItem user={user} />
+                        {/* <UserItem user={user} /> */}
                     </CarouselItem>
                 ))}
             </CarouselContent>

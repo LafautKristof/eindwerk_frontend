@@ -12,12 +12,12 @@ import Link from "next/link";
 import { useUser } from "../context/UserContext";
 import Image from "next/image";
 import { GiHamburgerMenu } from "react-icons/gi";
-import { useNotifications } from "../context/NotificationsProvider";
+// import { useNotifications } from "../context/NotificationsProvider";
 import { useState } from "react";
 
 const Header = () => {
     const { user, logout } = useUser();
-    const { count } = useNotifications();
+    //  const { count } = useNotifications();
     const [friendsOpen, setFriendsOpen] = useState(false);
 
     return (
@@ -37,11 +37,11 @@ const Header = () => {
             <Sheet>
                 <SheetTrigger className="relative">
                     <GiHamburgerMenu className="text-gray-600 hover:text-gray-900 w-10 h-10 p-2 transition-colors duration-200" />
-                    {count > 0 && (
+                    {/* {count > 0 && (
                         <span className="absolute -top-0 -right-0 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center animate-pulse">
                             {count}
                         </span>
-                    )}
+                    )} */}
                 </SheetTrigger>
 
                 <SheetContent aria-describedby="sheet-description">
@@ -81,11 +81,11 @@ const Header = () => {
                                         className="relative inline-flex items-center text-left font-medium"
                                     >
                                         Friends
-                                        {count > 0 && (
+                                        {/* {count > 0 && (
                                             <span className="absolute -top-1 -right-4 bg-red-500 text-white text-xs w-5 h-5 rounded-full flex items-center justify-center animate-pulse">
                                                 {count}
                                             </span>
-                                        )}
+                                        )} */}
                                     </button>
 
                                     {/* Submenu */}
@@ -105,7 +105,7 @@ const Header = () => {
                                                     className="relative block px-2 py-1 rounded hover:bg-gray-100"
                                                 >
                                                     Verzoeken ontvangen
-                                                    {count > 0 && (
+                                                    {/* {count > 0 && (
                                                         <span
                                                             className="
                                 absolute
@@ -125,7 +125,7 @@ const Header = () => {
                                                         >
                                                             {count}
                                                         </span>
-                                                    )}
+                                                    )} */}
                                                 </Link>
                                             </SheetClose>
                                         </div>

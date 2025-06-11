@@ -1,25 +1,28 @@
-// src/app/users/page.tsx
-
+// app/users/page.tsx
+"use client";
 import React from "react";
 import UsersClient from "@/app/components/UsersClient";
 import UsersFilter from "@/app/components/UsersFilter";
 import Link from "next/link";
 
-export const metadata = {
-    title: "Gebruikers",
-    description: "Overzicht van alle gebruikers",
-};
-
+interface Props {
+    searchParams: {
+        page?: string;
+        limit?: string;
+        [key: string]: string | undefined;
+    };
+}
 export default async function UsersPage({
-    searchParams = {},
+    searchParams,
 }: {
-    searchParams?: Record<string, string>;
+    searchParams: Promise<{ page?: string; limit?: string }>;
 }) {
-    const params = await searchParams;
-    const limit = parseInt(params.limit || "10", 10);
-    const page = parseInt(params.page || "0", 10);
+    const limit = parseInt((await searchParams).limit || "10", 10);
+    const page = parseInt((await searchParams).page || "0", 10);
     const filters = Object.fromEntries(
-        Object.entries(params).filter(([k]) => k !== "limit" && k !== "page")
+        Object.entries(searchParams).filter(
+            ([k]) => k !== "limit" && k !== "page"
+        )
     );
 
     return (
@@ -39,24 +42,6 @@ export default async function UsersPage({
                     filter={filters as Record<string, string>}
                 />
             </div>
-            {/* <div>
-                <Pagination>
-                    <PaginationContent>
-                        <PaginationItem>
-                            <PaginationPrevious href="#" />
-                        </PaginationItem>
-                        <PaginationItem>
-                            <PaginationLink href="#">1</PaginationLink>
-                        </PaginationItem>
-                        <PaginationItem>
-                            <PaginationEllipsis />
-                        </PaginationItem>
-                        <PaginationItem>
-                            <PaginationNext href="#" />
-                        </PaginationItem>
-                    </PaginationContent>
-                </Pagination>
-            </div> */}
         </main>
     );
 }

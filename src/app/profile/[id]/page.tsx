@@ -4,9 +4,10 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
 //import FriendActionButton from "@/app/components/FriendActionButton";
-import type { Checkins, FriendItem, Reviews, User } from "@/app/type";
+import type { Checkins, Reviews, User } from "@/app/type";
 import { FriendCarousel } from "@/app/components/FriendCarousel";
 import FriendshipActionsButton from "@/app/components/Friendship/FriendshipActionsButton";
+import { useUser } from "@/app/context/UserContext";
 //import FriendshipLabel from "@/app/components/Friendship/FriendshipLabel";
 
 export const dynamic = "force-dynamic";
@@ -43,8 +44,13 @@ interface Props {
     params: { id: string };
 }
 
-export default async function ProfilePage({ params }: Props) {
+export default async function ProfilePage({
+    params,
+}: {
+    params: Promise<{ id: string }>;
+}) {
     const targetId = (await params).id;
+    console.log("targetId", targetId);
     const token = (await cookies()).get("auth_token")?.value;
     if (!token) redirect("/login");
 

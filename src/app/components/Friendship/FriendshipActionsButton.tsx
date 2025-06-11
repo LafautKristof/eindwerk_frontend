@@ -1,3 +1,4 @@
+"use client";
 import {
     handleSendRequest,
     handleAcceptRequest,
@@ -10,6 +11,7 @@ import UndoRequestButton from "./UndoRequestButton";
 import AcceptFriendButton from "./AcceptFriendButton";
 import DeclineFriendButton from "./DeclineFriendButton";
 import RemoveFriendButton from "./RemoveFriendButton";
+import { useUser } from "@/app/context/UserContext";
 interface FriendshipLists {
     incoming: Array<{ id: number; user: { id: number } }>;
     outgoing: Array<{ id: number; friend: { id: number } }>;
@@ -22,27 +24,12 @@ interface Props {
 }
 
 export default function FriendshipActions({ lists, targetId }: Props) {
+    const { user } = useUser();
+    console.log("user in friendshipactions", user);
     console.log("lists", lists);
-    // const initState = { type: "", message: "" };
-
-    // const [sendMsg, sendReq, sendPending] = useActionState<FormData>((formData: FormData) => removeFriend(formData), initState);
-    // const [acceptMsg, acceptReq, acceptPending] = useActionState(
-    //     acceptFriend,
-    //     initState
-    // );
-    // const [declineMsg, declineReq, declinePending] = useActionState(
-    //     declineFriend,
-    //     initState
-    // );
-    // const [cancelMsg, cancelReq, cancelPending] = useActionState(
-    //     undoRequest,
-    //     initState
-    // );
-    // const [removeMsg, removeReq, removePending] = useActionState(
-    //     removeFriend,
-    //     initState
-    // );
-
+    if (!user || user.id === targetId) {
+        return null;
+    }
     const isIncoming = lists.incoming.some((f) => f.user.id === targetId);
     const isOutgoing = lists.outgoing.some((f) => f.friend.id === targetId);
     const isFriend = lists.accepted.some((f) => f.user.id === targetId);
