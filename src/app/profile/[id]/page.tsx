@@ -52,12 +52,6 @@ export default async function ProfilePage({ params }: Props) {
         fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/user/${targetId}`, {
             headers: { Authorization: `Bearer ${token}` },
             cache: "no-store",
-<<<<<<< HEAD
-        }
-    );
-    if (!res.ok) return <ErrorMessage status={res.status} />;
-    const profile = await res.json();
-=======
             next: { revalidate: 0 },
         }),
         fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/friendships`, {
@@ -76,7 +70,6 @@ export default async function ProfilePage({ params }: Props) {
 
     const profile: User = await profileRes.json();
     const lists: FriendshipLists = await listsRes.json();
->>>>>>> friends
 
     return (
         <main className="min-h-screen bg-gray-100 pb-16">
