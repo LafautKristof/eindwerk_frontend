@@ -4,7 +4,7 @@ import { cookies } from "next/headers";
 import Link from "next/link";
 
 import type { User, Meta } from "../type";
-import UserItem from "./UserItem";
+import UserItem from "@/app/components/UserItem";
 import {
     Pagination,
     PaginationContent,

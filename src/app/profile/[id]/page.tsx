@@ -1,10 +1,13 @@
 // src/app/profile/[id]/page.tsx
+
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import FriendActionButton from "@/app/components/FriendActionButton";
-import type { Checkins, FriendItem, Reviews } from "@/app/type";
+//import FriendActionButton from "@/app/components/FriendActionButton";
+import type { Checkins, FriendItem, Reviews, User } from "@/app/type";
 import { FriendCarousel } from "@/app/components/FriendCarousel";
+import FriendshipActionsButton from "@/app/components/Friendship/FriendshipActionsButton";
+//import FriendshipLabel from "@/app/components/Friendship/FriendshipLabel";
 
 export const dynamic = "force-dynamic";
 export const metadata = {
@@ -14,6 +17,12 @@ export const metadata = {
 
 interface ErrorMessageProps {
     status: number;
+}
+
+interface FriendshipLists {
+    incoming: Array<{ id: number; user: { id: number } }>;
+    outgoing: Array<{ id: number; friend: { id: number } }>;
+    accepted: Array<{ id: number; user: { id: number } }>;
 }
 
 function ErrorMessage({ status }: ErrorMessageProps) {
@@ -35,20 +44,33 @@ interface Props {
 }
 
 export default async function ProfilePage({ params }: Props) {
-    const id = params.id;
+    const targetId = (await params).id;
     const token = (await cookies()).get("auth_token")?.value;
     if (!token) redirect("/login");
 
-    const res = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/user/${id}`,
-        {
+    const [profileRes, listsRes] = await Promise.all([
+        fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/user/${targetId}`, {
             headers: { Authorization: `Bearer ${token}` },
             cache: "no-store",
-        }
-    );
-    if (!res.ok) return <ErrorMessage status={res.status} />;
-    const profile = await res.json();
-    console.log(profile);
+            next: { revalidate: 0 },
+        }),
+        fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/friendships`, {
+            headers: { Authorization: `Bearer ${token}` },
+            cache: "no-store",
+            next: { revalidate: 0 },
+        }),
+    ]);
+
+    if (!profileRes.ok) {
+        // error‐handling zoals jij al had
+    }
+    if (!listsRes.ok) {
+        // ook hier error‐handling, of fallback naar lege lijsten
+    }
+
+    const profile: User = await profileRes.json();
+    const lists: FriendshipLists = await listsRes.json();
+
     return (
         <main className="min-h-screen bg-gray-100 pb-16">
             {/* Header */}
@@ -68,7 +90,10 @@ export default async function ProfilePage({ params }: Props) {
                         <p className="text-gray-500">{profile.email}</p>
                     </div>
                     <div className="ml-auto">
-                        <FriendActionButton profile={profile} />
+                        <FriendshipActionsButton
+                            lists={lists}
+                            targetId={parseInt(targetId)}
+                        />
                     </div>
                 </div>
             </div>

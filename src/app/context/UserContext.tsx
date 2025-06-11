@@ -28,10 +28,11 @@ export default function UserProvider({ children }: { children: ReactNode }) {
     useEffect(() => {
         async function fetchCurrentUser() {
             try {
-                const res = await fetch("/api/authenticate/", {
+                const res = await fetch("/api/authenticate", {
                     credentials: "include",
                     headers: {
                         Accept: "application/json",
+                        cache: "no-store",
                     },
                 });
 
@@ -57,6 +58,7 @@ export default function UserProvider({ children }: { children: ReactNode }) {
             const res = await fetch("/api/logout", {
                 method: "POST",
                 credentials: "include",
+                cache: "no-store",
             });
 
             if (!res.ok) {

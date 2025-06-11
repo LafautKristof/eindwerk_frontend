@@ -1,9 +1,9 @@
 // app/api/friendships/friends/route.ts
 import { NextRequest, NextResponse } from "next/server";
-
+import { cookies } from "next/headers";
 export async function GET(request: NextRequest) {
-    const token = request.cookies.get("auth_token")?.value;
-    console.log(token);
+    const token = request.headers.get("Authorization");
+    console.log("token", token);
     if (!token) {
         console.log("niet ingelogd");
         return NextResponse.json(
@@ -31,6 +31,7 @@ export async function GET(request: NextRequest) {
         });
 
         const data = await laravelRes.json();
+        console.log("friends", data);
 
         return NextResponse.json(data, { status: laravelRes.status });
     } catch (err: any) {

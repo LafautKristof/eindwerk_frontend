@@ -86,6 +86,16 @@ export type User = {
     latest_reviews: Reviews[];
     latest_likes: Likes[];
     latest_checkins: Checkins[];
+    pending_friends_incoming: Array<{
+        id: number;
+        name: string;
+        path_image_profile: string | null;
+    }>;
+    pending_friends_outgoing: Array<{
+        id: number;
+        name: string;
+        path_image_profile: string | null;
+    }>;
 };
 
 export type GeoLocation = {
@@ -121,4 +131,8 @@ export type FriendShip = {
     status: string;
     created_at: string;
     updated_at: string;
+};
+export type Message = {
+    type: string;
+    message: string;
 };
