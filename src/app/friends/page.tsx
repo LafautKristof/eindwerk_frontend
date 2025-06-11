@@ -1,61 +1,39 @@
 // app/friends/page.tsx
-
-import React from "react";
-import FriendList from "@/app/components/FriendList";
+import FriendTabs from "@/app/components/FriendTabs";
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
-import {
-    Tabs,
-    TabsContent,
-    TabsList,
-    TabsTrigger,
-} from "@/app/components/ui/tabs";
-export default async function FriendsPage() {
+async function getFriendshipData() {
     const token = (await cookies()).get("auth_token")?.value;
-    if (!token) redirect("/login");
-    const data = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/friendships`,
+    const res = await fetch(
+        `${process.env.NEXT_PUBLIC_FRONTEND_URL}/api/friendships/friends`,
         {
+            headers: { Authorization: `Bearer ${token}` },
             cache: "no-cache",
             credentials: "include",
-            headers: {
-                Authorization: `Bearer ${token}`,
-            },
+            next: { revalidate: 0, tags: ["friendships"] },
         }
     );
-    const friendships = await data.json();
-    console.log(friendships);
+
+    if (!res.ok) {
+        throw new Error("Kon vrienden niet ophalen");
+    }
+
+    return res.json();
+}
+
+export default async function FriendsPage() {
+    const { accepted, incoming, outgoing } = await getFriendshipData();
+    console.log("accepted", accepted);
+    console.log("incoming", incoming);
+    console.log("outgoing", outgoing);
+
     return (
         <>
-            <Tabs defaultValue="account" className="w-[400px]">
-                <TabsList>
-                    <TabsTrigger value="friends">Friends</TabsTrigger>
-                    <TabsTrigger value="FriendOutgoing">
-                        Friends Verzoek uit
-                    </TabsTrigger>
-                    <TabsTrigger value="friendIncoming">
-                        Friend VerzoekIn
-                    </TabsTrigger>
-                </TabsList>
-                <TabsContent value="friends">
-                    <FriendList
-                        friendships={friendships.accepted}
-                        type="accepted"
-                    />
-                </TabsContent>
-                <TabsContent value="FriendOutgoing">
-                    <FriendList
-                        friendships={friendships.outgoing}
-                        type="outgoing"
-                    />
-                </TabsContent>
-                <TabsContent value="friendIncoming">
-                    <FriendList
-                        friendships={friendships.incoming}
-                        type="incoming"
-                    />
-                </TabsContent>
-            </Tabs>
+            <h1 className="text-2xl font-bold">Vriendschappen</h1>
+            <FriendTabs
+                accepted={accepted}
+                incoming={incoming}
+                outgoing={outgoing}
+            />
         </>
     );
 }
