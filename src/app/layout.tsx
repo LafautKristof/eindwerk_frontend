@@ -27,7 +27,7 @@ const RootLayout = async ({ children }: { children: React.ReactNode }) => {
                             />
 
                             <Header />
-                            <main className="bg-beige-200">{children}</main>
+                            <main>{children}</main>
                             <Footer />
                         </LocationProvider>
                     </UserProvider>

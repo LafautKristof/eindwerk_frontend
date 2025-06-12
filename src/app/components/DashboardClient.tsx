@@ -3,6 +3,7 @@ import React from "react";
 import type { User } from "../type";
 
 import { useRouter } from "next/navigation";
+
 interface Props {
     user: User;
 }
