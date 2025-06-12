@@ -48,6 +48,7 @@
     "react-icons": "^5.5.0",
     "react-leaflet": "^5.0.0",
     "react-loading-indicators": "^1.0.1",
+    "react-spinners": "^0.17.0",
     "react-toastify": "^11.0.5",
     "slugify": "^1.6.6",
     "stream-chat": "^9.5.1",
