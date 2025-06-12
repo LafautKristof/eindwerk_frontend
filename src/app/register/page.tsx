@@ -1,7 +1,13 @@
 "use client";
 import Link from "next/link";
 import { registerUser } from "../actions/registerUser";
+import { useActionState } from "react";
+import type { Message } from "../type";
+import { register } from "module";
+import { useFormStatus } from "react-dom";
 export default function RegisterPage() {
+    const { pending } = useFormStatus();
+
     return (
         <div className="max-w-md mx-auto mt-20 p-6 border rounded">
             <h1 className="text-2xl mb-4">Inloggen</h1>
@@ -99,9 +105,10 @@ export default function RegisterPage() {
                 </div>
                 <button
                     type="submit"
-                    className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700"
+                    disabled={pending}
+                    className="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700 disabled:opacity-50"
                 >
-                    Register
+                    {pending ? "Even wachten…" : "Register"}
                 </button>
             </form>
             <div className="mt-6 flex justify-between text-sm">
