@@ -25,7 +25,10 @@ const Home = () => {
                 {!displayPoints && (
                     <p className="text-gray-600 italic">
                         Je bent als gast ingelogd.{" "}
-                        <Link href="/login" className="text-blue-600 underline">
+                        <Link
+                            href="/authenticatepage"
+                            className="text-blue-600 underline"
+                        >
                             Log in
                         </Link>{" "}
                         om je voortgang op te slaan.

@@ -23,7 +23,7 @@ export default function UserRankingPage() {
     // Redirect naar login als niet ingelogd
     useEffect(() => {
         if (error === "Niet ingelogd") {
-            router.replace("/login");
+            router.replace("/authenticatepage");
         }
     }, [error, router]);
 

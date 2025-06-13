@@ -9,6 +9,7 @@ import { useFormStatus } from "react-dom";
 const RegisterForm = () => {
     const [avatarFile, setAvatarFile] = useState<File | null>(null);
     const { pending } = useFormStatus();
+
     const handleAvatarChange = (e: ChangeEvent<HTMLInputElement>) => {
         const file = e.target.files?.[0] ?? null;
         setAvatarFile(file);

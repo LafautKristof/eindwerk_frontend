@@ -8,6 +8,7 @@ export async function GET() {
     // const { token } = await req.json();
     // console.log("token in route", token);
     const token = (await cookies()).get("auth_token")?.value;
+    console.log("token in route", token);
     if (!token) {
         return NextResponse.json({ error: "Unauthorized1" }, { status: 401 });
     }

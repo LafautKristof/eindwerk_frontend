@@ -22,7 +22,10 @@ export function Navbar() {
                     </button>
                 </form>
             ) : (
-                <a href="/login" className="text-blue-600 hover:underline">
+                <a
+                    href="/authenticate"
+                    className="text-blue-600 hover:underline"
+                >
                     Inloggen
                 </a>
             )}

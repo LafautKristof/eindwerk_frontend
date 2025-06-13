@@ -68,7 +68,7 @@ export default function UserProvider({ children }: { children: ReactNode }) {
             console.error("Fout bij aanroepen van /api/logout:", err);
         } finally {
             setUser(null);
-            router.push("/login");
+            router.push("/authenticatpage");
         }
     };
 

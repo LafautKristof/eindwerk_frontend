@@ -17,7 +17,9 @@ export async function POST(req: NextRequest) {
         }
     }
 
-    const response = NextResponse.redirect(new URL("/login", req.url));
+    const response = NextResponse.redirect(
+        new URL("/authenticatepage", req.url)
+    );
     response.cookies.set({
         name: "auth_token",
         value: "",

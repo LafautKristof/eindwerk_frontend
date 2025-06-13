@@ -140,7 +140,9 @@ const Header = () => {
                                 </>
                             ) : (
                                 <SheetClose asChild>
-                                    <Link href="/login">Inloggen</Link>
+                                    <Link href="/authenticatepage">
+                                        Inloggen
+                                    </Link>
                                 </SheetClose>
                             )}
                         </div>

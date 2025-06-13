@@ -60,7 +60,7 @@ export async function registerUser(formData: FormData): Promise<void> {
         backendData.append("path_image_profile", path_image_profile);
 
     await sendRegisterRequest(backendData);
-    redirect("/login");
+    redirect("/authenticatepage");
     // const res = await fetch(
     //     `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/register`,
     //     {

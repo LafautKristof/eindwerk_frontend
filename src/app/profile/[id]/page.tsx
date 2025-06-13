@@ -52,7 +52,7 @@ export default async function ProfilePage({
     const targetId = (await params).id;
     console.log("targetId", targetId);
     const token = (await cookies()).get("auth_token")?.value;
-    if (!token) redirect("/login");
+    if (!token) redirect("/authenticatepage");
 
     const [profileRes, listsRes] = await Promise.all([
         fetch(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/user/${targetId}`, {
@@ -76,7 +76,7 @@ export default async function ProfilePage({
 
     const profile: User = await profileRes.json();
     const lists: FriendshipLists = await listsRes.json();
-
+    const imageUrl = `${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${profile.path_image_profile}`;
     return (
         <main className="min-h-screen bg-gray-100 pb-16">
             {/* Header */}
@@ -84,7 +84,7 @@ export default async function ProfilePage({
                 <div className="max-w-4xl mx-auto px-6 py-8 flex items-center space-x-6">
                     {profile.path_image_profile ? (
                         <img
-                            src={profile.path_image_profile}
+                            src={imageUrl}
                             alt={profile.name}
                             className="w-24 h-24 rounded-full border-2 border-(--rust) object-cover"
                         />

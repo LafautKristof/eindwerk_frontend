@@ -10,11 +10,11 @@ export default function LogoutPage() {
     useEffect(() => {
         fetch("/api/logout", { method: "POST" })
             .then(() => {
-                router.push("/login");
+                router.push("/authenticatepage");
             })
             .catch((err) => {
                 console.error("Fout bij uitloggen:", err);
-                router.push("/login");
+                router.push("/authenticatepage");
             });
     }, [router]);
 

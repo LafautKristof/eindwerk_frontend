@@ -303,7 +303,9 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({ locations }) => {
                             eventHandlers={{
                                 click: () =>
                                     router.push(
-                                        user ? `/profile/${user.id}` : "/login"
+                                        user
+                                            ? `/profile/${user.id}`
+                                            : "/authenticatepage"
                                     ),
                             }}
                         />

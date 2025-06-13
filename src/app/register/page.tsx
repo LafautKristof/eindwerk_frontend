@@ -115,7 +115,10 @@ export default function RegisterPage() {
                 <Link href="/" className="text-blue-600 hover:underline">
                     Wachtwoord vergeten?
                 </Link>
-                <Link href="/login" className="text-blue-600 hover:underline">
+                <Link
+                    href="/authenticatepage"
+                    className="text-blue-600 hover:underline"
+                >
                     Heb je al een account? Inloggen
                 </Link>
             </div>
