@@ -1,6 +1,9 @@
 "use server";
-
-export async function sendChangePictureRequest(formData: FormData) {
+import type { User } from "@/app/type";
+import { revalidateTag } from "next/cache";
+export async function sendChangePictureRequest(
+    formData: FormData
+): Promise<User> {
     const { cookies } = await import("next/headers");
     const { revalidatePath } = await import("next/cache");
 
@@ -19,21 +22,27 @@ export async function sendChangePictureRequest(formData: FormData) {
             },
         }
     );
-    console.log("res in changePicture", res);
+
     if (!res.ok) {
         const txt = await res.text();
         console.error("Register request failed:", txt);
         throw new Error("Registreren mislukt");
     }
+    const updatedUser: User = await res.json();
+
+    console.log("🔄 updatedUser from server:", updatedUser);
+
+    return updatedUser;
 }
-export async function changePicture(fd: FormData): Promise<void> {
+export async function changePicture(fd: FormData): Promise<User> {
     const path_image_profile = fd.get("path_image_profile") as File | null;
     console.log("path_image_profile", path_image_profile);
-
-    if (path_image_profile) {
-        const formData = new FormData();
-        formData.append("path_image_profile", path_image_profile);
-
-        await sendChangePictureRequest(formData);
+    if (!path_image_profile) {
+        throw new Error("Niet ingelogd");
     }
+
+    const formData = new FormData();
+    formData.append("path_image_profile", path_image_profile);
+
+    return await sendChangePictureRequest(formData);
 }

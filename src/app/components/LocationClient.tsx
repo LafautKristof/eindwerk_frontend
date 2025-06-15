@@ -137,15 +137,33 @@ export default function LocationsClient({
     useEffect(() => {}, [visitedLocationIds]);
 
     return (
-        <div className=" space-y-6">
+        <div>
             <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
-                <SheetTrigger asChild className="absolute right-10 top-36 z-50">
-                    <Button variant="outline">Filters</Button>
+                <SheetTrigger
+                    asChild
+                    className="absolute bottom-4 left-1/2 transform -translate-x-1/2 z-50"
+                >
+                    <Button
+                        variant="outline"
+                        className={`
+        pointer-events-auto
+        bg-gradient-to-r from-rose-500 to-rose-700
+        text-white font-semibold
+        px-6 py-3
+        rounded-full
+        shadow-2xl
+        hover:scale-105 active:scale-95
+        transition-transform duration-200
+        animate-pulse
+      `}
+                    >
+                        Filters
+                    </Button>
                 </SheetTrigger>
 
                 <SheetContent
-                    side={isMobile ? "top" : "left"}
-                    className={isMobile ? "w-full p-4 pt-0" : "w-80 p-4 pt-0"}
+                    side="bottom"
+                    className="w-full max-h-[50vh] bg-white p-2 pt-0 rounded-b-lg overflow-auto"
                     aria-describedby="filters-sheet-description"
                 >
                     <div id="filters-sheet-description" className="sr-only">
@@ -158,7 +176,7 @@ export default function LocationsClient({
                         </VisuallyHidden>
                     </SheetHeader>
 
-                    <div className="flex flex-col space-y-4 mt-4">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
                         <LocationFilter
                             selectedCategories={selectedCategory}
                             onCategorieChange={setSelectedCategory}

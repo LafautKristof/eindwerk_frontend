@@ -35,7 +35,7 @@ export const dynamic = "force-dynamic";
 export default async function DashboardPage() {
     // 1) Haal de token uit de cookie
     const token = (await cookies()).get("auth_token")?.value;
-
+    console.log("token in dashboard", token);
     // 2) Redirect naar /login als er geen token is
     if (!token) {
         redirect("/authenticatepage");

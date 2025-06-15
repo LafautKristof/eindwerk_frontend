@@ -26,8 +26,8 @@ export async function registerUser(formData: FormData): Promise<void> {
     const name = formData.get("username")?.toString();
     const password = formData.get("password")?.toString();
     const confirm = formData.get("password_confirmation")?.toString();
-    const first_name = formData.get("first_name")?.toString();
-    const last_name = formData.get("last_name")?.toString();
+    const favorites = formData.getAll("favorites[]");
+    const bio = formData.get("bio")?.toString();
     const path_image_profile = formData.get(
         "path_image_profile"
     ) as File | null;
@@ -35,17 +35,11 @@ export async function registerUser(formData: FormData): Promise<void> {
     console.log("name", name);
     console.log("password", password);
     console.log("confirm", confirm);
-    console.log("first_name", first_name);
-    console.log("last_name", last_name);
+    console.log("favorites", favorites);
+    console.log("bio", bio);
+
     console.log("path_image_profile", path_image_profile);
-    if (
-        !email ||
-        !name ||
-        !password ||
-        password !== confirm ||
-        !first_name ||
-        !last_name
-    ) {
+    if (!email || !name || !password || password !== confirm) {
         throw new Error("Ongeldige invoer");
     }
     const backendData = new FormData();
@@ -53,15 +47,16 @@ export async function registerUser(formData: FormData): Promise<void> {
     backendData.append("name", name);
     backendData.append("password", password);
     backendData.append("password_confirmation", confirm);
-    backendData.append("first_name", first_name);
-    backendData.append("last_name", last_name);
+    favorites.forEach((id) => {
+        backendData.append("favorites[]", id.toString());
+    });
 
     if (path_image_profile)
         backendData.append("path_image_profile", path_image_profile);
 
     await sendRegisterRequest(backendData);
-    redirect("/authenticatepage");
-    // const res = await fetch(
+    console.log("en nu in registerUser");
+    redirect("/verify-email");
     //     `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/register`,
     //     {
     //         method: "POST",

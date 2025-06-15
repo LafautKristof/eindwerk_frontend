@@ -32,8 +32,8 @@ export default function UserProvider({ children }: { children: ReactNode }) {
                     credentials: "include",
                     headers: {
                         Accept: "application/json",
-                        cache: "no-store",
                     },
+                    next: { tags: ["current-user"] },
                 });
 
                 if (res.ok) {

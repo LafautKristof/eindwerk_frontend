@@ -21,6 +21,7 @@ export type Location = {
     user_commented?: boolean;
     user_checkedin?: boolean;
     random_photos_user?: Photo[];
+    reviews_avg_rating?: number;
 };
 
 export type Category = {
@@ -40,6 +41,8 @@ export type Checkins = {
     updated_at: string;
     location_name?: string;
     photo_url?: string;
+    points_earned?: number;
+    color?: string;
 };
 
 export type Likes = {
@@ -73,21 +76,13 @@ export type User = {
     reviews_count?: number;
     likes_count?: number;
     checkins_count?: number;
-    accepted_friends: FriendItem[]; // status = "accepted"
-    pending_friends: FriendItem[];
     latest_reviews: Reviews[];
     latest_likes: Likes[];
     latest_checkins: Checkins[];
-    pending_friends_incoming: Array<{
-        id: number;
-        name: string;
-        path_image_profile: string | null;
-    }>;
-    pending_friends_outgoing: Array<{
-        id: number;
-        name: string;
-        path_image_profile: string | null;
-    }>;
+    suggestions?: Location[];
+    photos?: Photo[];
+    bio?: string;
+    friends?: FriendsObject;
 };
 
 export type GeoLocation = {
@@ -101,11 +96,18 @@ export type Photo = {
     url: string;
 };
 
-export type FriendItem = {
+type Friend = {
     id: number;
     name: string;
-    path_image_profile: string | null;
-    status: "pending" | "accepted";
+    path_image_profile: string;
+    status: "accepted" | "pending";
+    friendship_id: number;
+};
+
+type FriendsObject = {
+    accepted: Friend[];
+    incoming: Friend[];
+    outgoing: Friend[];
 };
 
 export type Meta = {

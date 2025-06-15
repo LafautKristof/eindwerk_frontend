@@ -46,11 +46,11 @@ export default async function LocationsPage() {
     const categories: Category[] = await respCategories.json();
 
     return (
-        <main className="pt-8">
+        <div className="fixed inset-0 overflow-hidden">
             <LocationClient
                 initialLocations={locations}
                 categories={categories}
             />
-        </main>
+        </div>
     );
 }

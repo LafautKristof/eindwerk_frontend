@@ -25,19 +25,24 @@ const CategorieDetailButton: React.FC<CategorieDetailButtonProps> = ({
             <Link
                 key={category.id}
                 href={`/categories/${category.id}`}
-                className="h-full"
+                className=" block h-full"
             >
                 <Card
                     style={{ backgroundColor: bgRGBA }}
-                    className="h-full flex flex-col border rounded-lg overflow-hidden shadow-sm"
+                    className="h-full flex flex-col border rounded-lg overflow-hidden shadow-sm max-w-xs mx-auto"
                 >
-                    <CardHeader key={category.id} className="p-4">
-                        <CardTitle>{category.name}</CardTitle>
+                    <CardHeader
+                        key={category.id}
+                        className="p-4 flex-none h-16"
+                    >
+                        <CardTitle className="text-lg leading-tight line-clamp-2">
+                            {category.name}
+                        </CardTitle>
 
                         <CardAction></CardAction>
                     </CardHeader>
-                    <CardContent className="px-4">
-                        <div className="relative w-full aspect-square">
+                    <CardContent className="p-0 flex-none">
+                        <div className="relative w-full h-48">
                             <Image
                                 src={category.image}
                                 fill

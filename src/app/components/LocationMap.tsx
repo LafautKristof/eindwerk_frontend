@@ -2,13 +2,13 @@
 
 "use client";
 
-import React, { useState, useEffect, useRef, useCallback } from "react";
-import dynamic from "next/dynamic";
-import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import "leaflet/dist/leaflet.css";
 import "leaflet-defaulticon-compatibility";
 import "leaflet-defaulticon-compatibility/dist/leaflet-defaulticon-compatibility.css";
 import L from "leaflet";
+import React, { useState, useEffect, useRef, useCallback } from "react";
+import dynamic from "next/dynamic";
+import { MapContainer, TileLayer, Marker, Popup, useMap } from "react-leaflet";
 import { renderToStaticMarkup } from "react-dom/server";
 import {
     FaMapMarkerAlt,
@@ -24,6 +24,8 @@ import { useLocation } from "../context/UserLocationContext";
 import { CheckinButton } from "../components/CheckinButton";
 import Supercluster from "supercluster";
 import { useIsMobile } from "@/app/hooks/useIsMobile";
+import AvatarMenu from "./Layout/AvatarMenu";
+import FitBelgiumBounds from "./FitBelgium";
 
 export interface LocationMapProps {
     locations: Location[];
@@ -39,8 +41,8 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({ locations }) => {
         () => `map-${Math.random().toString(36).substr(2, 9)}`
     );
 
-    const DEFAULT_CENTER: [number, number] = [51.037861, 4.240528];
-    const DEFAULT_ZOOM = 8;
+    const DEFAULT_CENTER: [number, number] = [50.641111, 4.668056];
+    const DEFAULT_ZOOM = 7.2;
 
     const getCustomIcon = useCallback((color: string) => {
         const svgMarkup = renderToStaticMarkup(
@@ -272,26 +274,32 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({ locations }) => {
     }
 
     return (
-        <div className="flex flex-col items-center gap-3 w-full px-0 lg:px-6">
-            <CheckinButton locations={locations} />
-            <div style={{ touchAction: "pan-y" }} className="w-full">
+        <div className="fixed inset-0 overflow-hidden">
+            {/* <CheckinButton locations={locations} /> */}
+            <div className="absolute top-1 right-4 lg:right-8 z-2000">
+                <AvatarMenu />
+            </div>
+            <div className="h-full w-full">
                 <MapContainer
                     key={mapKey}
-                    center={DEFAULT_CENTER}
-                    zoom={DEFAULT_ZOOM}
+                    // center={DEFAULT_CENTER}
+                    // zoom={DEFAULT_ZOOM}
                     dragging={!isMobile} // kaarten pannen alleen op desktop
-                    touchZoom={!isMobile} // touch-zoom alleen op desktop
+                    touchZoom={!isMobile}
+                    doubleClickZoom={!isMobile} // touch-zoom alleen op desktop
                     scrollWheelZoom={!isMobile} // muis-scroll alleen op desktop
                     maxZoom={17}
                     minZoom={7}
-                    className="relative z-0 h-[500px] w-full p-0"
+                    style={{ touchAction: "pan-y" }}
+                    className="w-full h-full"
                 >
+                    {" "}
+                    <FitBelgiumBounds />
                     <ResizeHandler />
                     <TileLayer
                         attribution='&copy; <a href="https://www.openstreetmap.org/">OSM</a>'
                         url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
                     />
-
                     {!userLoading && (
                         <Marker
                             position={
@@ -310,7 +318,6 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({ locations }) => {
                             }}
                         />
                     )}
-
                     <ClusteringLayer />
                 </MapContainer>
             </div>

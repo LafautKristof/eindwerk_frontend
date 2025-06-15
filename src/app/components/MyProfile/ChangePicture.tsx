@@ -1,5 +1,5 @@
 "use client";
-import React, { useState, ChangeEvent, FormEvent, use } from "react";
+import React, { useState, ChangeEvent, useEffect } from "react";
 import { useUser } from "@/app/context/UserContext";
 import {
     Avatar,
@@ -10,37 +10,84 @@ import { Button } from "@/app/components/ui/button";
 import { Input } from "@/app/components/ui/input";
 import { Label } from "@/app/components/ui/label";
 import { changePicture } from "@/app/actions/changePicture";
-
-import type { User } from "@/app/type";
-import { useFormStatus } from "react-dom";
 import LoaderComponent from "../LoaderComponent";
-interface Props {
-    userPicture: User[];
-}
-const ChangePicture = () => {
-    const { user } = useUser();
-    const [avatarFile, setAvatarFile] = useState<File | null>(null);
-    const [avatarPreview, setAvatarPreview] = useState<string | null>(null);
-    function handleAvatarChange(e: ChangeEvent<HTMLInputElement>) {
-        const file = e.target.files?.[0] ?? null;
-        setAvatarFile(file);
-        if (file) {
-            const url = URL.createObjectURL(file);
-            setAvatarPreview(url);
+
+export default function ChangePicture() {
+    const { user, setUser } = useUser();
+
+    // bestaand
+    const [file, setFile] = useState<File | null>(null);
+    const [preview, setPreview] = useState<string | null>(null);
+    const [loading, setLoading] = useState(false);
+
+    // nieuw: houd de “officiële” avatar-URL bij
+    const [currentAvatarSrc, setCurrentAvatarSrc] = useState<string | null>(
+        null
+    );
+
+    // initieel vullen vanuit user.context
+    useEffect(() => {
+        if (user?.path_image_profile) {
+            setCurrentAvatarSrc(
+                `${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${user.path_image_profile}`
+            );
+        }
+    }, [user?.path_image_profile]);
+
+    function handleFileChange(e: ChangeEvent<HTMLInputElement>) {
+        const f = e.target.files?.[0] ?? null;
+        setFile(f);
+        setPreview(f ? URL.createObjectURL(f) : null);
+    }
+
+    async function onSave() {
+        if (!file) return;
+        setLoading(true);
+        const fd = new FormData();
+        fd.append("path_image_profile", file);
+
+        try {
+            const updatedUser = await changePicture(fd);
+            console.log("🔄 updatedUser from client:", updatedUser);
+
+            // update context én fixed‐state
+            setUser(updatedUser);
+            setCurrentAvatarSrc(
+                `${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${updatedUser.path_image_profile}`
+            );
+
+            // clear lokale selectie
+            setFile(null);
+            setPreview(null);
+        } catch (err) {
+            console.error("Upload mislukt", err);
+        } finally {
+            setLoading(false);
         }
     }
-    const { pending } = useFormStatus();
-    const imageUrl = `${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${user?.path_image_profile}`;
+
+    const displaySrc = preview || currentAvatarSrc;
+
     return (
-        <form action={changePicture} className="space-y-4">
+        <div className="space-y-4">
             <div className="flex items-center space-x-4">
-                <Avatar className="w-24 h-24">
-                    {avatarPreview ? (
-                        <AvatarImage src={avatarPreview} alt="Avatar Preview" />
-                    ) : (
-                        <AvatarImage src={imageUrl} alt="Avatar Preview" />
-                    )}
-                </Avatar>
+                {loading ? (
+                    <div className="w-24 h-24 bg-gray-200 animate-pulse rounded-full" />
+                ) : (
+                    <Avatar className="w-24 h-24">
+                        {displaySrc ? (
+                            <AvatarImage
+                                src={displaySrc}
+                                alt="Avatar Preview"
+                            />
+                        ) : (
+                            <AvatarFallback>
+                                <div className="w-full h-full bg-gray-200 animate-pulse rounded-full" />
+                            </AvatarFallback>
+                        )}
+                    </Avatar>
+                )}
+
                 <div>
                     <Label htmlFor="avatar" className="block mb-1">
                         Profielfoto
@@ -49,14 +96,19 @@ const ChangePicture = () => {
                         type="file"
                         id="avatar"
                         accept="image/*"
-                        name="path_image_profile"
-                        onChange={handleAvatarChange}
-                        disabled={pending}
+                        onChange={handleFileChange}
+                        disabled={loading}
                     />
                 </div>
             </div>
-            {pending ? <LoaderComponent /> : <Button>Sla foto op</Button>}
-        </form>
+
+            {loading ? (
+                <LoaderComponent />
+            ) : (
+                <Button onClick={onSave} disabled={!file}>
+                    Sla foto op
+                </Button>
+            )}
+        </div>
     );
-};
-export default ChangePicture;
+}

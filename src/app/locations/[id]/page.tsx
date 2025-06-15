@@ -139,7 +139,7 @@ export default async function LocationDetailPage({
                 />
                 <meta name="twitter:card" content="summary_large_image" />
             </Head>
-            <article className="max-w-3xl mx-auto p-4 space-y-6">
+            <article className="max-w-3xl mx-auto p-4 pb-40 space-y-6">
                 {/* 1) Terug‐knop + titel */}
                 <div className="flex items-center justify-between">
                     <BackButton />

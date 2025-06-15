@@ -29,11 +29,19 @@ export default function ProfilePage() {
     }
 
     return (
-        <div className="max-w-2xl mx-auto p-6 space-y-8">
+        <div className="max-w-2xl mx-auto p-6 space-y-8 pb-40">
+            <Card>
+                <CardHeader>
+                    <CardTitle>Verander ProfielTekst</CardTitle>
+                </CardHeader>
+                <CardContent>
+                    {/* <p>Profieltekst: {user?.profileText}</p> */}
+                </CardContent>
+            </Card>
             {/* Profiel bewerken */}
             <Card>
                 <CardHeader>
-                    <CardTitle>Mijn Profiel</CardTitle>
+                    <CardTitle>Verander Profielfoto</CardTitle>
                 </CardHeader>
                 <CardContent>
                     <ChangePicture />

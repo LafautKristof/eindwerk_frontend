@@ -87,7 +87,7 @@ export async function removeFriend(friendshipId: number): Promise<void> {
     "use server";
     const { cookies } = await import("next/headers");
     const { revalidatePath } = await import("next/cache");
-
+    console.log("friendshipId", friendshipId);
     const token = (await cookies()).get("auth_token")?.value;
     if (!token) throw new Error("Niet ingelogd");
 
@@ -103,35 +103,41 @@ export async function removeFriend(friendshipId: number): Promise<void> {
 }
 
 export async function handleSendRequest(fd: FormData): Promise<void> {
+    console.log("fd in handleSendFriend", fd);
     const targetId = fd.get("friendId") as string;
-    await sendRequest(parseInt(targetId));
+    console.log("friendshipIdtype ", typeof targetId);
+    // await sendRequest(parseInt(targetId));
     revalidatePath(`/profile/${targetId}`);
 }
 
 export async function handleAcceptRequest(fd: FormData): Promise<void> {
     console.log("fd in hanleAcceptFriend", fd);
-    const friendshipId = fd.get("friendshipId") as string;
+    const friendshipId = fd.get("friendIdAccept") as string;
+    console.log("friendshipId", friendshipId);
     await acceptRequest(parseInt(friendshipId));
     revalidatePath(`/profile/${friendshipId}`);
 }
 
 export async function handleDeclineRequest(fd: FormData): Promise<void> {
     console.log("fd in hanleDeclineFriend", fd);
-    const friendshipId = fd.get("friendshipId") as string;
+    const friendshipId = fd.get("friendIdDecline") as string;
+    console.log("friendshipIdtype ", typeof friendshipId);
     await declineRequest(parseInt(friendshipId));
     revalidatePath(`/profile/${friendshipId}`);
 }
 
 export async function handleCancelRequest(fd: FormData): Promise<void> {
-    console.log("fd in hanleCancelFriend", fd);
-    const friendshipId = fd.get("friendshipId") as string;
+    console.log("fd in handleCancelFriend", fd);
+    const friendshipId = fd.get("friendIdCancel") as string;
+    console.log("friendshipIdtype ", friendshipId);
     await cancelRequest(parseInt(friendshipId));
     revalidatePath(`/profile/${friendshipId}`);
 }
 
 export async function handleRemoveFriend(fd: FormData): Promise<void> {
     console.log("fd in hanleRemoveFriend", fd);
-    const friendshipId = fd.get("friendshipId") as string;
+    const friendshipId = fd.get("friendId") as string;
+    console.log("friendshipId ", friendshipId);
     await removeFriend(parseInt(friendshipId));
     revalidatePath(`/profile/${friendshipId}`);
 }
