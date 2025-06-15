@@ -2,8 +2,8 @@
 
 import CategorieDetailButton from "../components/CategorieDetailButton";
 import type { Category } from "@/app/type";
+export const dynamic = "force-dynamic";
 
-export const revalidate = 86400;
 export default async function CategoriesPage() {
     const baseUrl = process.env.NEXT_PUBLIC_FRONTEND_URL;
     const res = await fetch(`${baseUrl}/api/allCategories`, {
