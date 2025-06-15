@@ -1,5 +1,12 @@
+const withPWA = require("next-pwa")({
+    dest: "public",
+    register: true,
+    skipWaiting: true,
+    disable: process.env.NODE_ENV === "development", // Schakel uit tijdens dev
+});
+
 /** @type {import('next').NextConfig} */
-const nextConfig = {
+const nextConfig = withPWA({
     eslint: { ignoreDuringBuilds: true },
     images: {
         domains: [
@@ -18,6 +25,6 @@ const nextConfig = {
     },
     reactStrictMode: false,
     // Proxy API requests in development to your AWS-hosted Laravel backend
-};
+});
 
 module.exports = nextConfig;

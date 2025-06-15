@@ -1,4 +1,14 @@
+export const viewport = {
+    themeColor: "#008000",
+};
+export const metadata = {
+    title: "Belgian Checkin",
+    description: "Check in op unieke locaties in België.",
+    manifest: "/manifest.json",
+};
+
 import "leaflet/dist/leaflet.css";
+
 import NavigationWrapper from "./components/Layout/NavigationWrapper";
 import React from "react";
 
@@ -13,6 +23,11 @@ import ProximityNotifier from "./components/ProximityNotifier";
 const RootLayout = async ({ children }: { children: React.ReactNode }) => {
     return (
         <html lang="nl">
+            <head>
+                <link rel="manifest" href="/manifest.json" />
+                <meta name="theme-color" content="#008000" />
+                <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
+            </head>
             <body className="bg-blue-200 flex flex-col min-h-screen h-full">
                 <React.StrictMode>
                     <UserProvider>
