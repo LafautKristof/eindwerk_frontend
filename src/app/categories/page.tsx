@@ -29,7 +29,9 @@ export default async function CategoriesPage() {
                         md:grid-cols-4 md:gap-8"
                 >
                     {categories.map((cat) => (
-                        <CategorieDetailButton key={cat.id} category={cat} />
+                        <div key={cat.id}>
+                            <CategorieDetailButton category={cat} />
+                        </div>
                     ))}
                 </div>
             </div>

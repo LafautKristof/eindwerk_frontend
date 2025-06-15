@@ -9,9 +9,9 @@ import {
     CarouselNext,
     CarouselPrevious,
 } from "@/app/components/ui/carousel";
-import type { FriendItem } from "@/app/type";
+import type { Friend } from "@/app/type";
 
-export function FriendCarousel({ friends }: { friends: FriendItem[] }) {
+export function FriendCarousel({ friends }: { friends: Friend[] }) {
     return (
         <Carousel className="w-full">
             <CarouselContent className="grid grid-rows-2 grid-flow-col auto-cols-[200px] gap-4">

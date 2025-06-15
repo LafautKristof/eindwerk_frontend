@@ -96,7 +96,7 @@ export type Photo = {
     url: string;
 };
 
-type Friend = {
+export type Friend = {
     id: number;
     name: string;
     path_image_profile: string;
@@ -104,7 +104,7 @@ type Friend = {
     friendship_id: number;
 };
 
-type FriendsObject = {
+export type FriendsObject = {
     accepted: Friend[];
     incoming: Friend[];
     outgoing: Friend[];

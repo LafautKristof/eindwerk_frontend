@@ -12,11 +12,9 @@ import {
 import { hexToRGBA } from "../lib/color";
 
 interface CategorieDetailButtonProps {
-    key: number;
     category: Category;
 }
 const CategorieDetailButton: React.FC<CategorieDetailButtonProps> = ({
-    key,
     category,
 }) => {
     const bgRGBA = hexToRGBA(category.color, 0.2);

@@ -245,7 +245,7 @@ export default async function ProfilePage({
                         </Link>
                     ))}
                 </div> */}
-                <FriendCarousel friends={profile.accepted_friends} />
+                <FriendCarousel friends={profile.friends?.accepted || []} />
             </section>
         </main>
     );
