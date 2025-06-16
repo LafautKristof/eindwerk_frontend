@@ -15,6 +15,7 @@ interface PhotoCarouselProps {
 const PhotoCarousel = ({ photos }: PhotoCarouselProps) => {
     const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
     const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
+    console.log("BASE_URL", BASE_URL);
     const photos2: string[] = [
         "/B9718568855Z.1_20190213112928_000+GI6CVKMV3.1-0.jpg",
         "/phase_4_pont_des_trous_extramuros_apres.jpg",
