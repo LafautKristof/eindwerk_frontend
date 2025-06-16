@@ -42,12 +42,14 @@ const CategorieDetailButton: React.FC<CategorieDetailButtonProps> = ({
                     </CardHeader>
                     <CardContent className="p-0 flex-none">
                         <div className="relative w-full h-48">
-                            <Image
-                                src={`${BASE_URL}/storage/${category.image}`}
-                                fill
-                                className="object-cover rounded"
-                                alt={category.name}
-                            />
+                            {category?.image && (
+                                <Image
+                                    src={`https://api.belgiancheckin.be/storage/${category.image}`}
+                                    alt="Foto"
+                                    width={800}
+                                    height={600}
+                                />
+                            )}
                         </div>
                     </CardContent>
                     <CardDescription className="px-4 py-2 text-sm text-gray-800 flex-1">
