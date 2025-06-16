@@ -44,7 +44,7 @@ const CategorieDetailButton: React.FC<CategorieDetailButtonProps> = ({
                         <div className="relative w-full h-48">
                             {category?.image && (
                                 <Image
-                                    src={`https://api.belgiancheckin.be/storage/${category.image}`}
+                                    src={`${BASE_URL}/storage/${category.image}`}
                                     alt="Foto"
                                     width={800}
                                     height={600}
