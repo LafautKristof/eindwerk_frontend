@@ -18,6 +18,7 @@ const CategorieDetailButton: React.FC<CategorieDetailButtonProps> = ({
     category,
 }) => {
     const bgRGBA = hexToRGBA(category.color, 0.2);
+    const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
     return (
         <div>
             <Link
@@ -42,7 +43,7 @@ const CategorieDetailButton: React.FC<CategorieDetailButtonProps> = ({
                     <CardContent className="p-0 flex-none">
                         <div className="relative w-full h-48">
                             <Image
-                                src={category.image}
+                                src={`${BASE_URL}/storage/${category.image}`}
                                 fill
                                 className="object-cover rounded"
                                 alt={category.name}

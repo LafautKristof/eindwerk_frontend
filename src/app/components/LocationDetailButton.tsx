@@ -13,6 +13,7 @@ import { hexToRGBA } from "../lib/color";
 interface LocationDetailButtonProps {
     location: Location;
 }
+const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 const LocationDetailButton: React.FC<LocationDetailButtonProps> = ({
     location,
 }) => {
@@ -37,7 +38,7 @@ const LocationDetailButton: React.FC<LocationDetailButtonProps> = ({
                 <CardContent className="p-0 flex-none">
                     <div className="relative w-full h-48">
                         <Image
-                            src={location.photo}
+                            src={`${BASE_URL}/storage/${location.photo}`}
                             fill
                             className="object-cover rounded"
                             alt={location.name}
