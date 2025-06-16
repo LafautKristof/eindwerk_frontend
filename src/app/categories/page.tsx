@@ -7,7 +7,7 @@ export const dynamic = "force-dynamic";
 export default async function CategoriesPage() {
     const baseUrl = process.env.NEXT_PUBLIC_FRONTEND_URL;
     const res = await fetch(`${baseUrl}/api/allCategories`, {
-        cache: "force-cache",
+        cache: "no-store",
     });
 
     if (!res.ok) {
