@@ -17,7 +17,7 @@ const Home = () => {
         <>
             <section className="text-center">
                 <h2 className="text-4xl font-['Edu_NSW_ACT_Hand_Pre',sans-serif]mb-2 ">
-                    “Wie zijn verleden niet eert, verliest zijn toekomst.”
+                    “Beleef erfgoed nu”
                 </h2>
                 <div className="max-w-4xl mx-auto px-4 py-8 space-y-8">
                     <h4>

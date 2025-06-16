@@ -21,7 +21,7 @@ export default function NavigationWrapper({ children }: Props) {
 
     return (
         <>
-            {!isLocations && <Header />}
+            {/* {!isLocations && <Header />} */}
             <main
                 className={
                     isLocations ? "h-full w-full" : "flex-1 overflow-auto"
@@ -29,7 +29,7 @@ export default function NavigationWrapper({ children }: Props) {
             >
                 {children}
             </main>
-            {!isLocations && <Footer />}
+            {/* {!isLocations && <Footer />} */}
         </>
     );
 }

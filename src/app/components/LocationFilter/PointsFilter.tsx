@@ -24,7 +24,7 @@ const PointsFilter: React.FC<PointsFilterProps> = ({
 
     return (
         <div>
-            <label className="block mb-1 text-sm font-medium text-gray-700">
+            <label className="block mb-1 text-base font-medium text-gray-700">
                 Puntenbereik:
             </label>
 

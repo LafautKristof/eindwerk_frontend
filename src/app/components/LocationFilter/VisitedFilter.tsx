@@ -30,7 +30,7 @@ const VisitedFilter: React.FC<VisitedFilterProps> = ({
                 id="visitedFilter"
                 value={visitedFilter}
                 onChange={handleChange}
-                className="w-full border px-3 py-2 rounded"
+                className="w-full border px-4 py-3 rounded text-base"
             >
                 <option value="all">Toon alles</option>
                 <option value="visited">Bezocht</option>

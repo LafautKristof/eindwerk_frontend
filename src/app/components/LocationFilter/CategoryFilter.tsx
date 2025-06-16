@@ -38,7 +38,7 @@ const CategoryFilter: React.FC<CategoryFilterProps> = ({
                 id="categoryFilter"
                 value={selected ?? ""}
                 onChange={handleChange}
-                className="w-full border px-3 py-2 rounded"
+                className="w-full block border px-4 py-2 rounded text-base"
             >
                 <option value="">-- Toon alle categorieën --</option>
                 {categories.map((cat) => (
