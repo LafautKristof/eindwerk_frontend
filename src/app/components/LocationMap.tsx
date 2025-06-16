@@ -74,7 +74,8 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({ locations }) => {
     });
 
     const geoJSONFeatures = useRef<GeoJSON.Feature<GeoJSON.Point, any>[]>([]);
-
+    const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
+    console.log(BASE_URL);
     useEffect(() => {
         geoJSONFeatures.current = locations
             .filter((loc) => loc.latitude != null && loc.longitude != null)
@@ -210,7 +211,7 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({ locations }) => {
                 ${
                     props.photo
                         ? `<div class="w-20 h-20 flex-shrink-0 overflow-hidden rounded">
-                         <img src="${props.photo}" alt="${props.name}" class="w-full h-full object-cover" />
+                         <img src="${BASE_URL}/storage/${props.photo}" alt="${props.name}" class="w-full h-full object-cover" />
                        </div>`
                         : ""
                 }

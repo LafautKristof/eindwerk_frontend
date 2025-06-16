@@ -44,7 +44,7 @@ export default async function LocationsPage() {
         }
     );
     const categories: Category[] = await respCategories.json();
-
+    console.log("locations", locations);
     return (
         <div className="fixed inset-0 overflow-hidden">
             <LocationClient
