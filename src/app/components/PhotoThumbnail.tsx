@@ -20,7 +20,8 @@ export default function PhotoThumbnail({
     height = 500,
 }: PhotoThumbnailProps) {
     const [showDesc, setShowDesc] = useState(false);
-
+    console.log("src in thumbnail", src);
+    const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
     return (
         <div
             className="relative w-full h-[250px] md:h-[400px] rounded overflow-hidden cursor-pointer"
@@ -28,7 +29,12 @@ export default function PhotoThumbnail({
             onMouseLeave={() => setShowDesc(false)}
             onClick={() => setShowDesc((prev) => !prev)}
         >
-            <Image src={src} alt={alt} fill className="object-cover" />
+            <Image
+                src={`${BASE_URL}/storage/${src}`}
+                alt={alt}
+                fill
+                className="object-cover"
+            />
 
             {showDesc && (
                 <div
