@@ -31,7 +31,7 @@ export default function AvatarMenu() {
             {/* Trigger */}
             <button
                 onClick={() => setMenuOpen((o) => !o)}
-                className="w-12 h-12 rounded-full border-2 border-amber-800 hover:border-blue-500 transition-colors duration-200 bg-white flex items-center justify-center overflow-hidden focus:outline-none"
+                className="w-20 h-20 rounded-full border-2 border-amber-800 hover:border-blue-500 transition-colors duration-200 bg-white flex items-center justify-center overflow-hidden focus:outline-none"
             >
                 {loading ? (
                     <div className="w-full h-full bg-gray-200 animate-pulse rounded-full" />
@@ -58,10 +58,10 @@ export default function AvatarMenu() {
 
             {/* Dropdown kaartje */}
             {menuOpen && (
-                <div className="absolute right-0 mt-2 w-48 bg-white rounded-lg shadow-lg border border-gray-200 z-50">
+                <div className="absolute top-0 right-full mr-2 w-48 bg-white text-black dark:bg-gray-800 dark:text-white rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 z-50">
                     <nav className="flex flex-col p-4 space-y-2">
                         <Link href="/" onClick={() => setMenuOpen(false)}>
-                            <p className="hover:bg-gray-100 rounded px-2 py-1">
+                            <p className="text-black dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded px-2 py-1 transition-colors duration-200">
                                 Home
                             </p>
                         </Link>
@@ -69,7 +69,7 @@ export default function AvatarMenu() {
                             href="/locationsgrid"
                             onClick={() => setMenuOpen(false)}
                         >
-                            <p className="hover:bg-gray-100 rounded px-2 py-1">
+                            <p className="text-black dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded px-2 py-1 transition-colors duration-200">
                                 Locations
                             </p>
                         </Link>
@@ -77,7 +77,7 @@ export default function AvatarMenu() {
                             href="/categories"
                             onClick={() => setMenuOpen(false)}
                         >
-                            <p className="hover:bg-gray-100 rounded px-2 py-1">
+                            <p className="text-black dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded px-2 py-1 transition-colors duration-200">
                                 Categories
                             </p>
                         </Link>
@@ -88,7 +88,7 @@ export default function AvatarMenu() {
                                     href="/profile"
                                     onClick={() => setMenuOpen(false)}
                                 >
-                                    <p className="hover:bg-gray-100 rounded px-2 py-1">
+                                    <p className="text-black dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded px-2 py-1 transition-colors duration-200">
                                         Profiel
                                     </p>
                                 </Link>
@@ -96,7 +96,7 @@ export default function AvatarMenu() {
                                     href="/locations"
                                     onClick={() => setMenuOpen(false)}
                                 >
-                                    <p className="hover:bg-gray-100 rounded px-2 py-1">
+                                    <p className="text-black dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded px-2 py-1 transition-colors duration-200">
                                         Map
                                     </p>
                                 </Link>
@@ -104,7 +104,7 @@ export default function AvatarMenu() {
                                     href="/friends"
                                     onClick={() => setMenuOpen(false)}
                                 >
-                                    <p className="hover:bg-gray-100 rounded px-2 py-1">
+                                    <p className="text-black dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded px-2 py-1 transition-colors duration-200">
                                         Mijn vrienden
                                     </p>
                                 </Link>
@@ -112,7 +112,7 @@ export default function AvatarMenu() {
                                     href="/friends/requests"
                                     onClick={() => setMenuOpen(false)}
                                 >
-                                    <p className="hover:bg-gray-100 rounded px-2 py-1">
+                                    <p className="text-black dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded px-2 py-1 transition-colors duration-200">
                                         Verzoeken
                                     </p>
                                 </Link>

@@ -22,7 +22,7 @@ const VisitedFilter: React.FC<VisitedFilterProps> = ({
         <div>
             <label
                 htmlFor="visitedFilter"
-                className="block mb-1 text-sm font-medium text-gray-700"
+                className="block mb-1 text-sm font-medium text-gray-600 dark:text-gray-300"
             >
                 Bezoekstatus:
             </label>
@@ -30,9 +30,9 @@ const VisitedFilter: React.FC<VisitedFilterProps> = ({
                 id="visitedFilter"
                 value={visitedFilter}
                 onChange={handleChange}
-                className="w-full border px-4 py-3 rounded text-base"
+                className="w-full border px-4 py-2 rounded text-base bg-white text-black dark:bg-gray-800 dark:text-white dark:border-gray-700"
             >
-                <option value="all">Toon alles</option>
+                <option value="all">-- Toon alle --</option>
                 <option value="visited">Bezocht</option>
                 <option value="notVisited">Niet bezocht</option>
             </select>

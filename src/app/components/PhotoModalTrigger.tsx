@@ -1,0 +1,42 @@
+"use client";
+
+import { useEffect, useState } from "react";
+import PhotoModal from "./PhotoModal";
+import { Location } from "../type";
+import Image from "next/image";
+
+interface Props {
+    location: Location;
+}
+
+export default function PhotoModalTrigger({ location }: Props) {
+    const [open, setOpen] = useState(false);
+    const [mounted, setMounted] = useState(false);
+    const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
+
+    useEffect(() => {
+        setMounted(true); // alleen tonen na mount
+    }, []);
+
+    if (!mounted) return null;
+
+    return (
+        <>
+            <Image
+                src={`${BASE_URL}/storage/${location.photo}`}
+                width={800}
+                height={800}
+                onClick={() => setOpen(true)}
+                className="cursor-pointer rounded shadow w-full"
+                alt="Locatie preview"
+            />
+
+            {open && (
+                <PhotoModal
+                    photo={location.photo}
+                    onClose={() => setOpen(false)}
+                />
+            )}
+        </>
+    );
+}

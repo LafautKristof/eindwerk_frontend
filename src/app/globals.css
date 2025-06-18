@@ -4,6 +4,12 @@
 @import url("https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Hand+Pre:wght@400..700&display=swap");
 @custom-variant dark (&:is(.dark *));
 
+html,
+body {
+    overflow-x: hidden;
+    width: 100%;
+    max-width: 100vw;
+}
 @theme mycolors {
     --broken_white: #f5f0e6;
     --dark_grey: #4a4a4a;
@@ -130,4 +136,17 @@
     body {
         @apply bg-background text-foreground;
     }
+}
+
+.perspective {
+    perspective: 1000px;
+}
+.preserve-3d {
+    transform-style: preserve-3d;
+}
+.backface-hidden {
+    backface-visibility: hidden;
+}
+.rotate-y-180 {
+    transform: rotateY(180deg);
 }

@@ -163,7 +163,7 @@ export default function LocationsClient({
 
                 <SheetContent
                     side="bottom"
-                    className="w-full max-h-[50vh] bg-white p-2 pt-0 rounded-b-lg overflow-auto"
+                    className="w-full max-h-[50vh] bg-white dark:bg-gray-900 p-2 pt-0 rounded-b-lg overflow-auto"
                     aria-describedby="filters-sheet-description"
                 >
                     <div id="filters-sheet-description" className="sr-only">
@@ -190,15 +190,16 @@ export default function LocationsClient({
                             onResetFilters={resetFilters}
                         />
                     </div>
-                    <Button onClick={() => setSheetOpen(false)}>Sluiten</Button>
+                    <Button
+                        onClick={() => setSheetOpen(false)}
+                        className="bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white hover:opacity-90 shadow-md"
+                    >
+                        Sluiten
+                    </Button>
                 </SheetContent>
             </Sheet>
 
             <LocationMap locations={filteredLocations} />
-
-            <a href="/dashboard" className="text-blue-600 hover:underline">
-                ← Terug naar dashboard
-            </a>
         </div>
     );
 }

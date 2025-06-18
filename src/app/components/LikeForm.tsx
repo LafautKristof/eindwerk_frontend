@@ -2,6 +2,7 @@
 import React from "react";
 import { FaThumbsUp } from "react-icons/fa";
 import { toggleLike } from "../actions/toggleLike";
+import { ThumbsUp } from "lucide-react";
 
 interface LikeFormProps {
     locationId: number;
@@ -14,8 +15,11 @@ export default function LikeForm({
     likedUser,
     likesCount,
 }: LikeFormProps) {
+    console.log("locationId", locationId);
+    console.log("likedUser", likedUser);
+    console.log("likesCount", likesCount);
     return (
-        <form action={toggleLike} className="flex items-center gap-2">
+        <form action={toggleLike}>
             <input type="hidden" name="locationId" value={locationId} />
             {/* <input
                 type="hidden"
@@ -24,10 +28,10 @@ export default function LikeForm({
             /> */}
             <button
                 type="submit"
-                className="flex items-center gap-1 focus:outline-none"
+                className="flex flex-col items-center  focus:outline-none"
                 aria-pressed={likedUser}
             >
-                <FaThumbsUp
+                <ThumbsUp
                     className={`w-5 h-5 transition-colors duration-150 ${
                         likedUser
                             ? "text-red-600"
@@ -35,6 +39,7 @@ export default function LikeForm({
                     }`}
                 />
                 <span>{likesCount}</span>
+                <span className="text-xs">Likes</span>
             </button>
         </form>
     );

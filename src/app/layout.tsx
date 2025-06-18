@@ -19,6 +19,11 @@ import { LocationListProvider } from "@/app/context/LocationListContext";
 import { ToastContainer } from "react-toastify";
 import { Navigation } from "lucide-react";
 import ProximityNotifier from "./components/ProximityNotifier";
+import AvatarMenu from "./components/Layout/AvatarMenu";
+import { ThemeProvider } from "./context/ThemeContext";
+import ThemeToggler from "./components/Layout/ThemeToggler";
+import BackButton from "./components/BackButton";
+import CheckInButton from "./components/CheckinButton";
 // import { NotificationsProvider } from "./context/NotificationsProvider";
 const RootLayout = async ({ children }: { children: React.ReactNode }) => {
     return (
@@ -26,27 +31,32 @@ const RootLayout = async ({ children }: { children: React.ReactNode }) => {
             <head>
                 <link rel="manifest" href="/manifest.json" />
                 <meta name="theme-color" content="#008000" />
+                <meta
+                    name="viewport"
+                    content="width=device-width, initial-scale=1"
+                />
                 <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
             </head>
-            <body className="bg-blue-200 flex flex-col min-h-screen h-full">
+            <body className="bg-white-200 dark:bg-gray-900 text-black dark:text-white min-h-screen flex flex-col overflow-x-hidden pt-20">
+                {" "}
                 <React.StrictMode>
                     <UserProvider>
                         <LocationListProvider>
                             <LocationProvider>
-                                <ToastContainer
-                                    position="top-center"
-                                    autoClose={3000}
-                                    hideProgressBar={false}
-                                    newestOnTop
-                                    closeOnClick
-                                    pauseOnHover
-                                    theme="light"
-                                />
-
-                                <NavigationWrapper>
+                                <ThemeProvider>
+                                    <CheckInButton />
+                                    <div className="fixed top-4 left-4 z-50 flex items-center gap-2">
+                                        <BackButton />
+                                    </div>
+                                    <div className="fixed top-4 right-4 z-50 flex items-center gap-2 ">
+                                        <ThemeToggler />
+                                        <AvatarMenu />
+                                    </div>
+                                    {/* <NavigationWrapper> */}
                                     <ProximityNotifier />
                                     {children}
-                                </NavigationWrapper>
+                                    {/* </NavigationWrapper> */}
+                                </ThemeProvider>
                             </LocationProvider>
                         </LocationListProvider>
                     </UserProvider>

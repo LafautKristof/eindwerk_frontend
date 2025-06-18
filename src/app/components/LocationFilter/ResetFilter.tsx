@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useCallback } from "react";
+import { Button } from "../ui/button";
 
 interface ResetFiltersProps {
     onClick: () => void;
@@ -17,12 +18,13 @@ const ResetFilters: React.FC<ResetFiltersProps> = ({ onClick }) => {
 
     return (
         <div className="pt-4 col-span-full">
-            <button
+            <Button
                 onClick={handleClick}
-                className="w-full bg-gray-200 hover:bg-gray-300 text-gray-800 font-medium py-2 px-4 rounded text-base"
+                variant="secondary"
+                className="w-full dark:bg-gray-700 dark:text-white dark:hover:bg-gray-600"
             >
                 Reset filters
-            </button>
+            </Button>
         </div>
     );
 };

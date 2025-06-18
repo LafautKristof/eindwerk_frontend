@@ -8,29 +8,14 @@ import {
 } from "@/app/components/ui/carousel";
 import { Photo } from "../type";
 import { useState } from "react";
-import PhotoModal from "./PhotoModal";
+import Image from "next/image";
+import PhotoModalGalleryTrigger from "./PhotoModalGalleryTrigger";
 interface PhotoCarouselProps {
     photos: Photo[];
 }
 const PhotoCarousel = ({ photos }: PhotoCarouselProps) => {
     const [selectedPhoto, setSelectedPhoto] = useState<string | null>(null);
     const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
-    console.log("BASE_URL", BASE_URL);
-    const photos2: string[] = [
-        "/B9718568855Z.1_20190213112928_000+GI6CVKMV3.1-0.jpg",
-        "/phase_4_pont_des_trous_extramuros_apres.jpg",
-        "/Pont_des_Trous1.original.jpg",
-        "/pontdestrous056.jpg",
-        "/Pizza-3007395.jpg",
-        "/B9718568855Z.1_20190213112928_000+GI6CVKMV3.1-0.jpg",
-        "/phase_4_pont_des_trous_extramuros_apres.jpg",
-        "/Pont_des_Trous1.original.jpg",
-        "/pontdestrous056.jpg",
-        "/phase_4_pont_des_trous_extramuros_apres.jpg",
-        "/Pont_des_Trous1.original.jpg",
-        "/B9718568855Z.1_20190213112928_000+GI6CVKMV3.1-0.jpg",
-        "/phase_4_pont_des_trous_extramuros_apres.jpg",
-    ];
 
     const groups: Photo[][] = [];
     for (let i = 0; i < photos.length; i += 4) {
@@ -61,19 +46,30 @@ const PhotoCarousel = ({ photos }: PhotoCarouselProps) => {
                 </CarouselContent>
 
                 <CarouselPrevious className="absolute top-1/2 left-2 -translate-y-1/2 z-10">
-                    ◀
+                    <Image
+                        src="back-button.png"
+                        alt="back"
+                        width={32}
+                        height={32}
+                    />
                 </CarouselPrevious>
                 <CarouselNext className="absolute top-1/2 right-2 -translate-y-1/2 z-10">
-                    ▶
+                    <Image
+                        src="next-button.png"
+                        alt="next"
+                        width={32}
+                        height={32}
+                    />
                 </CarouselNext>
             </Carousel>
-            <PhotoModal
-                src={selectedPhoto || ""}
-                alt="Geselecteerde foto"
-                open={!!selectedPhoto}
+
+            {/* 👇 Enkel de modal tonen als er een geselecteerde foto is */}
+            <PhotoModalGalleryTrigger
+                photo={selectedPhoto}
                 onClose={() => setSelectedPhoto(null)}
             />
         </div>
     );
 };
+
 export default PhotoCarousel;

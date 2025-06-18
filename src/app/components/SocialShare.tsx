@@ -1,6 +1,7 @@
 import { MouseEvent } from "react";
 import { toast } from "react-toastify";
 import { FaFacebook, FaWhatsapp, FaInstagram, FaTwitter } from "react-icons/fa";
+import Image from "next/image";
 
 interface SocialShareProps {
     photoFile?: File;
@@ -35,66 +36,103 @@ export function SocialShare({
     };
 
     return (
-        <div className="flex flex-wrap justify-center gap-2 mt-4">
-            <button
-                onClick={(e) =>
-                    handleClick(
-                        e,
-                        `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
-                            shareUrl
-                        )}`
-                    )
-                }
-                className="btn flex items-center space-x-2"
-            >
-                <FaFacebook />
-                <span>Facebook</span>
-            </button>
+        <div className="flex flex-col items-center justify-center mt-8 space-y-6">
+            <p className="text-lg font-semibold text-center">
+                Deel je check-in met vrienden!
+            </p>
 
-            <button
-                onClick={(e) =>
-                    handleClick(
-                        e,
-                        `https://wa.me?text=${encodeURIComponent(
-                            shareText + " " + shareUrl
-                        )}`
-                    )
-                }
-                className="btn flex items-center space-x-2"
-            >
-                <FaWhatsapp />
-                <span>WhatsApp</span>
-            </button>
-
-            <button
-                onClick={(e) =>
-                    handleClick(
-                        e,
-                        `https://twitter.com/intent/tweet?text=${encodeURIComponent(
-                            shareText + " " + shareUrl
-                        )}`
-                    )
-                }
-                className="btn flex items-center space-x-2"
-            >
-                <FaTwitter />
-                <span>X</span>
-            </button>
-
-            <button
-                onClick={() =>
-                    navigator.clipboard
-                        .writeText(shareUrl)
-                        .then(() =>
-                            toast.info("Link gekopieerd, plak in Instagram.")
+            <div className="flex flex-wrap justify-center gap-4">
+                <button
+                    onClick={(e) =>
+                        handleClick(
+                            e,
+                            `https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(
+                                shareUrl
+                            )}`
                         )
-                        .catch(() => toast.error("Kon niet kopiëren."))
-                }
-                className="btn flex items-center space-x-2"
-            >
-                <FaInstagram />
-                <span>Instagram</span>
-            </button>
+                    }
+                    className="btn flex items-center space-x-2"
+                >
+                    <div className="bg-white rounded-2xl p-2">
+                        <Image
+                            src="/500px-Facebook_f_logo_(2019).svg.png" // jouw lokale afbeelding of externe URL
+                            alt="Instagram logo"
+                            width={60}
+                            height={60}
+                            className="rounded" // optioneel voor styling
+                        />
+                    </div>
+                </button>
+
+                <button
+                    onClick={(e) =>
+                        handleClick(
+                            e,
+                            `https://wa.me?text=${encodeURIComponent(
+                                shareText + " " + shareUrl
+                            )}`
+                        )
+                    }
+                    className="btn flex items-center space-x-2"
+                >
+                    <div className="bg-white rounded-2xl p-2">
+                        <Image
+                            src="/WhatsApp_Logo_green.svg" // jouw lokale afbeelding of externe URL
+                            alt="Instagram logo"
+                            width={60}
+                            height={60}
+                            className="rounded" // optioneel voor styling
+                        />
+                    </div>
+                </button>
+
+                <button
+                    onClick={(e) =>
+                        handleClick(
+                            e,
+                            `https://twitter.com/intent/tweet?text=${encodeURIComponent(
+                                shareText + " " + shareUrl
+                            )}`
+                        )
+                    }
+                    className="btn flex items-center space-x-2"
+                >
+                    {" "}
+                    <div className="bg-white rounded-2xl p-2">
+                        <Image
+                            src="/X_logo_2023.svg" // jouw lokale afbeelding of externe URL
+                            alt="Instagram logo"
+                            width={60}
+                            height={60}
+                            className="rounded" // optioneel voor styling
+                        />
+                    </div>
+                </button>
+
+                <button
+                    onClick={() =>
+                        navigator.clipboard
+                            .writeText(shareUrl)
+                            .then(() =>
+                                toast.info(
+                                    "Link gekopieerd, plak in Instagram."
+                                )
+                            )
+                            .catch(() => toast.error("Kon niet kopiëren."))
+                    }
+                    className="btn flex items-center space-x-2"
+                >
+                    <div className="bg-white rounded-2xl p-2">
+                        <Image
+                            src="/500px-Instagram_logo_2022.svg.png" // jouw lokale afbeelding of externe URL
+                            alt="Instagram logo"
+                            width={60}
+                            height={60}
+                            className="rounded bg-white " // optioneel voor styling
+                        />
+                    </div>
+                </button>
+            </div>
         </div>
     );
 }

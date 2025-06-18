@@ -9,7 +9,9 @@ export async function POST(req: Request) {
     }
 
     const formData = await req.formData();
-
+    for (let [key, value] of formData.entries()) {
+        console.log(key, value);
+    }
     const apiRes = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/checkin`,
         {

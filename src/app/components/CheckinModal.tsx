@@ -39,7 +39,7 @@ export function CheckinModal({
     const [step, setStep] = useState(1);
 
     useEffect(() => {
-        if (step !== 1) {
+        if (step !== 1 || photoBlob) {
             stream?.getTracks().forEach((t) => t.stop());
             setStream(null);
             return;
@@ -64,7 +64,7 @@ export function CheckinModal({
             setShowFallback(true);
         }
         return () => stream?.getTracks().forEach((t) => t.stop());
-    }, [cameraFacing, step]);
+    }, [cameraFacing, step, photoBlob]);
 
     const capture = () => {
         if (videoRef.current && canvasRef.current) {
@@ -74,7 +74,14 @@ export function CheckinModal({
             canvas.height = video.videoHeight;
             const ctx = canvas.getContext("2d");
             if (ctx) ctx.drawImage(video, 0, 0);
-            canvas.toBlob((b) => b && setPhotoBlob(b), "image/jpeg");
+            canvas.toBlob((b) => {
+                if (b) {
+                    console.log("📸 Foto genomen", b);
+                    setPhotoBlob(b);
+                } else {
+                    console.error("⚠️ Kon geen foto maken.");
+                }
+            }, "image/jpeg");
         }
     };
 
@@ -117,6 +124,10 @@ export function CheckinModal({
                       });
             formData.set("photo", file);
         }
+        console.log("➡️ FormData inhoud:");
+        for (let [key, val] of formData.entries()) {
+            console.log(`${key}:`, val);
+        }
         try {
             const res = await fetch("/api/checkin", {
                 method: "POST",
@@ -138,7 +149,7 @@ export function CheckinModal({
 
     return (
         <Modal onClose={onClose}>
-            <div className="bg-(--mos_green)/150 p-6 rounded-lg shadow-lg max-w-md mx-auto">
+            <div className="fixed inset-0 bg-white dark:bg-gray-900 z-50">
                 <form onSubmit={handleSubmit} className="space-y-6">
                     <input
                         ref={fileInputRef}
@@ -149,77 +160,101 @@ export function CheckinModal({
                     />
 
                     {step === 1 && (
-                        <>
-                            <h2 className="text-xl font-semibold text-center">
-                                Maak of upload een foto
-                            </h2>
-                            {!photoBlob ? (
-                                showFallback ? (
-                                    <label className="block border-2 border-dashed rounded p-8 text-center cursor-pointer">
-                                        📁 Upload foto
-                                        <input
-                                            type="file"
-                                            accept="image/*"
-                                            onChange={onFileChange}
-                                            className="hidden"
-                                        />
-                                    </label>
-                                ) : (
-                                    <div className="relative">
-                                        <video
-                                            ref={videoRef}
-                                            autoPlay
-                                            playsInline
-                                            className="w-full h-96 object-cover rounded"
-                                        />
-                                        <button
-                                            type="button"
-                                            onClick={capture}
-                                            className="absolute bottom-4 left-1/2 transform -translate-x-1/2 bg-(--rust) text-white p-3 rounded-full shadow-lg"
-                                        >
-                                            <MdBlurOn size={24} />
-                                        </button>
-                                    </div>
-                                )
-                            ) : (
-                                <img
-                                    src={URL.createObjectURL(photoBlob)}
-                                    alt="Preview"
-                                    className="w-full h-96 object-cover rounded"
-                                />
+                        <div className="fixed inset-0 z-50 bg-black flex flex-col justify-center items-center">
+                            <button
+                                type="button"
+                                onClick={() =>
+                                    setCameraFacing((prev) =>
+                                        prev === "user" ? "environment" : "user"
+                                    )
+                                }
+                                className="absolute top-4 left-4 bg-white/80 dark:bg-gray-800/80 text-black dark:text-white p-2 rounded-full shadow-lg z-50"
+                                aria-label="Wissel camera"
+                            >
+                                <MdCameraswitch size={24} />
+                            </button>
+                            {photoBlob && (
+                                <button
+                                    onClick={() => setPhotoBlob(null)}
+                                    className="absolute top-4 left-20 bg-white/80 dark:bg-gray-800/80 text-black dark:text-white py-1 px-3 rounded-full text-sm shadow z-50"
+                                >
+                                    Opnieuw
+                                </button>
                             )}
-                            <div className="flex justify-end">
+                            {/* Sluitknop */}
+                            <button
+                                type="button"
+                                onClick={onClose}
+                                className="absolute top-4 right-4 text-white dark:text-gray-200 text-3xl font-bold z-50"
+                                aria-label="Sluiten"
+                            >
+                                &times;
+                            </button>
+
+                            <div className="relative w-full h-full">
+                                {/* Toon de preview als er een foto is genomen */}
+                                {photoBlob ? (
+                                    <img
+                                        src={URL.createObjectURL(photoBlob)}
+                                        alt="Preview"
+                                        className="w-full h-full object-cover"
+                                    />
+                                ) : (
+                                    <video
+                                        ref={videoRef}
+                                        autoPlay
+                                        playsInline
+                                        muted
+                                        className="w-full h-full object-cover"
+                                    />
+                                )}
+
+                                {/* Foto-knop alleen tonen als er nog geen foto is */}
+                                {!photoBlob && (
+                                    <button
+                                        type="button"
+                                        onClick={capture}
+                                        className="absolute bottom-16 left-1/2 transform -translate-x-1/2 bg-white/80 dark:bg-gray-800/80 text-black dark:text-white p-4 rounded-full shadow-lg border-4 border-white dark:border-gray-900 z-10"
+                                    >
+                                        <MdBlurOn size={28} />
+                                    </button>
+                                )}
+                            </div>
+
+                            {/* Verder-knop rechtsonder blijft */}
+                            <div className="absolute bottom-4 right-4 z-10">
                                 <button
                                     type="button"
                                     onClick={() => setStep(2)}
                                     disabled={!canNextPhoto}
-                                    className="btn btn-primary disabled:opacity-50"
+                                    className="bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white font-semibold py-2 px-4 rounded-full text-sm disabled:opacity-40 shadow-lg"
                                 >
                                     Verder
                                 </button>
                             </div>
-                        </>
+                        </div>
                     )}
 
                     {step === 2 && (
-                        <>
-                            <h2 className="text-xl font-semibold text-center">
-                                Commentaar
+                        <div className="p-6 space-y-6">
+                            <h2 className="text-2xl font-bold text-center">
+                                Schrijf je review
                             </h2>
                             <textarea
                                 name="comment"
-                                rows={4}
+                                rows={6}
                                 value={comment}
                                 onChange={(e) => setComment(e.target.value)}
-                                className="w-full border rounded p-2"
-                                placeholder="Schrijf je commentaar…"
+                                className="w-full p-4 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 shadow-sm focus:outline-none focus:ring-2 focus:ring-pink-500 resize-none"
+                                placeholder="Vertel ons wat je van deze locatie vond..."
                                 required
                             />
+
                             <div className="flex justify-between">
                                 <button
                                     type="button"
                                     onClick={() => setStep(1)}
-                                    className="btn"
+                                    className="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white py-2 px-4 rounded-full font-medium shadow hover:bg-gray-300 dark:hover:bg-gray-600 transition"
                                 >
                                     Terug
                                 </button>
@@ -227,20 +262,21 @@ export function CheckinModal({
                                     type="button"
                                     onClick={() => setStep(3)}
                                     disabled={!canNextComment}
-                                    className="btn btn-primary disabled:opacity-50"
+                                    className="bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white py-2 px-6 rounded-full font-semibold shadow disabled:opacity-40 transition"
                                 >
                                     Verder
                                 </button>
                             </div>
-                        </>
+                        </div>
                     )}
 
                     {step === 3 && (
-                        <>
-                            <h2 className="text-xl font-semibold text-center">
-                                Beoordeling
+                        <div className="flex flex-col justify-center items-center min-h-screen px-4 py-10 space-y-10 bg-white dark:bg-gray-900">
+                            <h2 className="text-3xl font-bold text-center text-gray-800 dark:text-white">
+                                Geef je beoordeling
                             </h2>
-                            <div className="flex justify-center space-x-2">
+
+                            <div className="flex justify-center gap-4">
                                 {[1, 2, 3, 4, 5].map((star) => (
                                     <button
                                         key={star}
@@ -250,42 +286,76 @@ export function CheckinModal({
                                             setHoverRating(star)
                                         }
                                         onMouseLeave={() => setHoverRating(0)}
+                                        className="transition-transform transform hover:scale-110 focus:outline-none"
+                                        aria-label={`${star} ster${
+                                            star > 1 ? "ren" : ""
+                                        }`}
                                     >
                                         {star <= (hoverRating || rating) ? (
-                                            <IoStar size={32} />
+                                            <IoStar
+                                                size={44}
+                                                className="text-yellow-400"
+                                            />
                                         ) : (
-                                            <IoStarOutline size={32} />
+                                            <IoStarOutline
+                                                size={44}
+                                                className="text-gray-400 dark:text-gray-600"
+                                            />
                                         )}
                                     </button>
                                 ))}
                             </div>
-                            <div className="flex justify-between	mt-4">
+
+                            <div className="flex justify-between w-full max-w-md px-4">
                                 <button
                                     type="button"
                                     onClick={() => setStep(2)}
-                                    className="btn"
+                                    className="bg-gray-200 dark:bg-gray-700 text-gray-800 dark:text-white py-2 px-5 rounded-full font-medium shadow hover:bg-gray-300 dark:hover:bg-gray-600 transition"
                                 >
                                     Terug
                                 </button>
                                 <button
                                     type="submit"
                                     disabled={!canNextRating}
-                                    className="btn btn-primary disabled:opacity-50"
+                                    className="bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white py-2 px-6 rounded-full font-semibold shadow disabled:opacity-40 transition"
                                 >
                                     Bevestigen
                                 </button>
                             </div>
-                        </>
+                        </div>
                     )}
 
                     {step === 4 && (
                         <>
-                            <h2 className="text-xl font-semibold text-center text-green-600">
-                                Succes!
-                            </h2>
-                            <p className="text-center">
-                                Je check-in is succesvol ingediend.
-                            </p>
+                            <div className="relative w-full">
+                                <div className="flex flex-col items-center justify-center text-center px-6 py-8 space-y-4 bg-green-50 dark:bg-green-900 rounded-b-2xl shadow-md">
+                                    <h2 className="text-2xl font-bold text-green-700 dark:text-green-300">
+                                        ✅ Succesvol ingecheckt!
+                                    </h2>
+                                    <p className="text-green-800 dark:text-green-200 text-base max-w-md">
+                                        Bedankt voor je check-in. Je review is
+                                        opgeslagen en zichtbaar voor andere
+                                        gebruikers.
+                                    </p>
+                                </div>
+
+                                {/* Sluiten knop positioneert zich afhankelijk van oriëntatie */}
+                                <div
+                                    className="
+      w-full flex justify-center
+       fixed bottom-4
+      landscape:absolute landscape:bottom-[-16px]
+    "
+                                >
+                                    <button
+                                        onClick={onClose}
+                                        className="bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white py-2 px-6 rounded-full font-semibold shadow disabled:opacity-40 transition"
+                                    >
+                                        Sluiten
+                                    </button>
+                                </div>
+                            </div>
+
                             <SocialShare
                                 photoFile={
                                     photoBlob instanceof File
@@ -295,14 +365,10 @@ export function CheckinModal({
                                 shareText={shareText}
                                 shareUrl={shareUrl}
                             />
-                            <div className="flex justify-center mt-2">
-                                <button onClick={onClose} className="btn">
-                                    Sluit
-                                </button>
-                            </div>
                         </>
                     )}
                 </form>
+
                 <canvas ref={canvasRef} className="hidden" />
             </div>
         </Modal>

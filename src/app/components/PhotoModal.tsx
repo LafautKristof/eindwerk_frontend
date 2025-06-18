@@ -1,42 +1,37 @@
-// app/components/PhotoModal.tsx
 "use client";
 
-import React from "react";
+import Image from "next/image";
+import { useEffect } from "react";
 
-interface PhotoModalProps {
-    src: string;
-    alt?: string;
-    open: boolean;
+interface Props {
+    photo: string;
     onClose: () => void;
 }
 
-export default function PhotoModal({
-    src,
-    alt,
-    open,
-    onClose,
-}: PhotoModalProps) {
-    if (!open) return null;
+export default function PhotoModal({ photo, onClose }: Props) {
+    const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 
     return (
-        <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-gray-900/50 backdrop-blur-sm"
-            onClick={onClose}
-        >
+        <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50">
             <div
-                className="relative max-w-[90vw] max-h-[90vh] bg-white rounded-md shadow-lg"
-                onClick={(e) => e.stopPropagation()}
+                className="relative w-full max-w-4xl max-h-screen p-4 aspect-[4/3]"
+                onClick={onClose} // klik op heel de modal sluit hem
             >
-                <img
-                    src={src}
-                    alt={alt || "Foto"}
-                    className="max-w-full max-h-[80vh] object-contain rounded-md"
+                <Image
+                    src={`${BASE_URL}/storage/${photo}`}
+                    alt="Vergrote foto"
+                    fill
+                    priority
+                    className="object-contain w-full h-auto max-h-[80vh] rounded pointer-events-none"
                 />
                 <button
-                    onClick={onClose}
-                    className="absolute top-2 right-2 text-white bg-black bg-opacity-50 rounded-full p-1 hover:bg-opacity-75"
+                    className="absolute top-4 right-4 z-50 text-white text-3xl font-bold animate-bounce"
+                    onClick={(e) => {
+                        e.stopPropagation(); // voorkomt dat klik op X ook de hele modal sluit
+                        onClose();
+                    }}
                 >
-                    ✕
+                    &times;
                 </button>
             </div>
         </div>

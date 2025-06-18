@@ -20,8 +20,8 @@ import { useRouter } from "next/navigation";
 import type { Location } from "../type";
 import { useUser } from "../context/UserContext";
 import { useLocation } from "../context/UserLocationContext";
+import { ZoomControl } from "react-leaflet";
 
-import { CheckinButton } from "../components/CheckinButton";
 import Supercluster from "supercluster";
 import { useIsMobile } from "@/app/hooks/useIsMobile";
 import AvatarMenu from "./Layout/AvatarMenu";
@@ -277,9 +277,7 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({ locations }) => {
     return (
         <div className="fixed inset-0 overflow-hidden">
             {/* <CheckinButton locations={locations} /> */}
-            <div className="absolute top-1 right-4 lg:right-8 z-2000">
-                <AvatarMenu />
-            </div>
+
             <div className="h-full w-full">
                 <MapContainer
                     key={mapKey}
@@ -293,8 +291,10 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({ locations }) => {
                     minZoom={7}
                     style={{ touchAction: "pan-y" }}
                     className="w-full h-full"
+                    zoomControl={false}
                 >
                     {" "}
+                    <ZoomControl position="bottomright" />
                     <FitBelgiumBounds />
                     <ResizeHandler />
                     <TileLayer

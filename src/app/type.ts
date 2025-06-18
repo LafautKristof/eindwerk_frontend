@@ -13,17 +13,38 @@ export type Location = {
     category: Category;
     checkins?: Checkins[];
     likes?: Likes[];
-    reviews?: Reviews[];
+    reviews: PaginatedReviews;
     reviews_count?: number;
     likes_count?: number;
     checkins_count?: number;
+    photos_count?: number;
     user_liked?: boolean;
     user_commented?: boolean;
     user_checkedin?: boolean;
+    user_photo?: boolean;
     random_photos_user?: Photo[];
     reviews_avg_rating?: number;
 };
-
+type PaginatedReviews = {
+    current_page: number;
+    data: Reviews[];
+    first_page_url: string;
+    from: number;
+    last_page: number;
+    last_page_url: string;
+    links: PaginationLink[];
+    next_page_url: string | null;
+    path: string;
+    per_page: number;
+    prev_page_url: string | null;
+    to: number;
+    total: number;
+};
+export interface PaginationLink {
+    url: string | null;
+    label: string;
+    active: boolean;
+}
 export type Category = {
     id: number;
     name: string;
@@ -31,6 +52,11 @@ export type Category = {
     points: number;
     color: string;
     image: string;
+    locations_count: number;
+    checkins_count: number;
+    likes_count: number;
+    photos_count: number;
+    reviews_count: number;
 };
 
 export type Checkins = {
@@ -94,6 +120,7 @@ export type Photo = {
     id: number;
     location_id?: number;
     url: string;
+    user: User;
 };
 
 export type Friend = {

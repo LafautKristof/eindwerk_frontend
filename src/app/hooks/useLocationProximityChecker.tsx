@@ -11,11 +11,12 @@ export interface ProximityResult {
 
 export function useLocationProximityChecker(
     userPos: GeoLocation | null,
-    locaties: Location[]
+    locaties: Location[],
+    checkedIds: number[] = []
 ): ProximityResult {
     const [closest, setClosest] = useState<Location | null>(null);
     const [magInchecken, setMagInchecken] = useState(false);
-
+    console.log("locaties", locaties);
     useEffect(() => {
         if (!userPos || locaties.length === 0) {
             setMagInchecken(false);
@@ -23,23 +24,26 @@ export function useLocationProximityChecker(
             return;
         }
 
-        let found: Location | null = null;
+        let closestLocation: Location | null = null;
+        let shortestDistance = Infinity;
+
         for (const loc of locaties) {
+            if (checkedIds.includes(loc.id)) continue;
             const afstand = getDistanceFromLatLongInKm(
                 userPos.latitude,
                 userPos.longitude,
                 loc.latitude,
                 loc.longitude
             );
-
-            if (afstand < 50.05) {
-                found = loc;
-                break;
+            console.log(`📍 ${loc.name} op ${afstand.toFixed(2)} km`);
+            if (afstand < 50.05 && afstand < shortestDistance) {
+                shortestDistance = afstand;
+                closestLocation = loc;
             }
         }
 
-        setMagInchecken(found !== null);
-        setClosest(found);
+        setMagInchecken(closestLocation !== null);
+        setClosest(closestLocation);
     }, [userPos, locaties]);
 
     return { magInchecken, locatie: closest };

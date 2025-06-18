@@ -9,9 +9,9 @@ export default function BackButton() {
     return (
         <button
             onClick={() => router.back()}
-            className="text-blue-600 hover:underline mb-6 block"
+            className="mt-6 inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 text-white font-semibold rounded-full shadow-md hover:scale-105 hover:shadow-lg transition-all duration-300"
         >
-            ← vorige pagina
+            Vorig pagina
         </button>
     );
 }

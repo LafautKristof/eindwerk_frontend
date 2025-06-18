@@ -30,7 +30,7 @@ const CategoryFilter: React.FC<CategoryFilterProps> = ({
         <div>
             <label
                 htmlFor="categoryFilter"
-                className="block mb-1 text-sm font-medium text-gray-700"
+                className="block mb-1 text-sm font-medium text-gray-600 dark:text-gray-300"
             >
                 Filter op categorie:
             </label>
@@ -38,7 +38,7 @@ const CategoryFilter: React.FC<CategoryFilterProps> = ({
                 id="categoryFilter"
                 value={selected ?? ""}
                 onChange={handleChange}
-                className="w-full block border px-4 py-2 rounded text-base"
+                className="w-full border px-4 py-2 rounded text-base bg-white text-black dark:bg-gray-800 dark:text-white dark:border-gray-700"
             >
                 <option value="">-- Toon alle categorieën --</option>
                 {categories.map((cat) => (
