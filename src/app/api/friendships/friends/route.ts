@@ -3,9 +3,9 @@ import { NextRequest, NextResponse } from "next/server";
 import { cookies } from "next/headers";
 export async function GET(request: NextRequest) {
     const token = request.headers.get("Authorization");
-    console.log("token", token);
+    // console.log("token", token);
     if (!token) {
-        console.log("niet ingelogd");
+        // console.log("niet ingelogd");
         return NextResponse.json(
             { success: false, message: "Niet ingelogd" },
             { status: 401 }
@@ -13,7 +13,7 @@ export async function GET(request: NextRequest) {
     }
 
     const backendUrl = process.env.NEXT_PUBLIC_BACKEND_URL;
-    console.log("backend", backendUrl);
+    // console.log("backend", backendUrl);
     if (!backendUrl) {
         return NextResponse.json(
             { success: false, message: "BACKEND_URL niet ingesteld" },
@@ -31,7 +31,7 @@ export async function GET(request: NextRequest) {
         });
 
         const data = await laravelRes.json();
-        console.log("friends", data);
+        // console.log("friends", data);
 
         return NextResponse.json(data, { status: laravelRes.status });
     } catch (err: any) {

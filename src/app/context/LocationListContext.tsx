@@ -24,7 +24,7 @@ export const LocationListProvider = ({
             try {
                 const res = await fetch("/api/allLocations");
                 const data = await res.json();
-                console.log("✅ Gevonden locaties:", data); // <-- check deze log
+                //    console.log("✅ Gevonden locaties:", data); // <-- check deze log
                 setLocations(data);
             } catch (err) {
                 console.error("❌ Fout bij ophalen locaties:", err);

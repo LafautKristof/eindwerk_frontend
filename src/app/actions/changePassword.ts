@@ -17,7 +17,7 @@ export async function sendChangePasswordRequest(fd: FormData) {
             },
         }
     );
-    console.log("res in changePicture", res);
+    // console.log("res in changePicture", res);
     if (!res.ok) {
         const txt = await res.text();
         console.error("Register request failed:", txt);

@@ -1,7 +1,7 @@
 export const dynamic = "force-dynamic";
 import Link from "next/link";
 import type { Location } from "../type";
-import LocationDetailButton from "../components/LocationDetailButton";
+import LocationDetailButton from "../components/Location/LocationDetailButton";
 type PagedResponse = {
     data: Location[];
     total: number;

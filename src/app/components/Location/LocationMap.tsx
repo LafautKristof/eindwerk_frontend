@@ -17,21 +17,28 @@ import {
     FaCheck,
 } from "react-icons/fa";
 import { useRouter } from "next/navigation";
-import type { Location } from "../type";
-import { useUser } from "../context/UserContext";
-import { useLocation } from "../context/UserLocationContext";
+import type { Location } from "../../type";
+import { useUser } from "../../context/UserContext";
+import { useLocation } from "../../context/UserLocationContext";
 import { ZoomControl } from "react-leaflet";
 
 import Supercluster from "supercluster";
 import { useIsMobile } from "@/app/hooks/useIsMobile";
-import AvatarMenu from "./Layout/AvatarMenu";
-import FitBelgiumBounds from "./FitBelgium";
+import AvatarMenu from "../Layout/AvatarMenu";
+import FitBelgiumBounds from "../FitBelgium";
+import MapFocus from "./MapFocus";
 
 export interface LocationMapProps {
     locations: Location[];
+    selectedLocation?: Location | null;
+    fullscreen?: boolean;
 }
 
-const LocationMapComponent: React.FC<LocationMapProps> = ({ locations }) => {
+const LocationMapComponent: React.FC<LocationMapProps> = ({
+    locations,
+    selectedLocation,
+    fullscreen,
+}) => {
     const { user, loading: userLoading } = useUser();
     const { location: userPos } = useLocation();
     const isMobile = useIsMobile();
@@ -43,7 +50,12 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({ locations }) => {
 
     const DEFAULT_CENTER: [number, number] = [50.641111, 4.668056];
     const DEFAULT_ZOOM = 7.2;
-
+    function truncate(text: string | undefined | null, maxLength: number) {
+        if (!text) return "";
+        return text.length > maxLength
+            ? text.substring(0, maxLength) + "..."
+            : text;
+    }
     const getCustomIcon = useCallback((color: string) => {
         const svgMarkup = renderToStaticMarkup(
             <FaMapMarkerAlt size={30} color={color} />
@@ -76,6 +88,7 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({ locations }) => {
     const geoJSONFeatures = useRef<GeoJSON.Feature<GeoJSON.Point, any>[]>([]);
     const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
     console.log(BASE_URL);
+
     useEffect(() => {
         geoJSONFeatures.current = locations
             .filter((loc) => loc.latitude != null && loc.longitude != null)
@@ -93,7 +106,7 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({ locations }) => {
                     reviews_count: loc.reviews_count,
                     likes_count: loc.likes_count,
                     checkins_count: loc.checkins_count,
-                    color: loc.category.color ?? "#3388ff",
+                    color: loc.category?.color ?? "#3388ff",
                 },
             }));
     }, [locations]);
@@ -124,6 +137,23 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({ locations }) => {
     // ─── 3. ClusteringLayer Component ───────────────────────────────────────
     //
     const ClusteringLayer: React.FC = () => {
+        useEffect(() => {
+            const handlePopupClick = (e: MouseEvent) => {
+                const target = (e.target as HTMLElement).closest(
+                    ".popup-wrapper"
+                );
+                if (target && target instanceof HTMLElement) {
+                    const locationId = target.dataset.locationId;
+                    if (locationId) {
+                        router.push(`/locations/${locationId}`);
+                    }
+                }
+            };
+
+            document.addEventListener("click", handlePopupClick);
+            return () =>
+                document.removeEventListener("click", handlePopupClick);
+        }, [router]);
         const map = useMap();
         const markersLayerRef = useRef<L.LayerGroup | null>(null);
 
@@ -203,44 +233,46 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({ locations }) => {
                     const icon = getCustomIcon(color);
 
                     const popupHtml = `
-            <div class="cursor-pointer p-2 w-[200px]">
-              <h3 class="text-lg font-bold leading-tight mb-2 break-words">
-                ${props.name}
-              </h3>
-              <div class="flex items-start gap-2">
-                ${
-                    props.photo
-                        ? `<div class="w-20 h-20 flex-shrink-0 overflow-hidden rounded">
-                         <img src="${BASE_URL}/storage/${props.photo}" alt="${props.name}" class="w-full h-full object-cover" />
-                       </div>`
-                        : ""
-                }
-                <p class="text-xs text-gray-600 flex-1 break-words">
-                  ${props.description}
-                </p>
-              </div>
-              <div class="flex justify-center items-center text-xs text-gray-500 space-x-4 mt-2">
-                <div class="flex items-center gap-1">
-                  ${commentSvg}
-                  ${props.reviews_count}
-                </div>
-                <div class="flex items-center gap-1">
-                  ${thumbsUpSvg}
-                  ${props.likes_count}
-                </div>
-                <div class="flex items-center gap-1">
-                  ${checkSvg}
-                  ${props.checkins_count}
-                </div>
-              </div>
-            </div>
-          `;
-
+  <div 
+    class="popup-wrapper cursor-pointer p-2 w-[200px] rounded bg-white dark:bg-gray-800 text-black dark:text-white"
+    data-location-id="${props.id}"
+  >
+    <h3 class="text-lg font-bold leading-tight mb-2 break-words">
+      ${props.name}
+    </h3>
+    <div class="flex items-start gap-2">
+  ${
+      props.photo
+          ? `<div class="w-20 h-20 flex-shrink-0 overflow-hidden rounded">
+           <img 
+             src="${BASE_URL}/storage/${props.photo}" 
+             alt="${props.name}" 
+             class="w-full h-full object-cover align-top" />
+         </div>`
+          : ""
+  }
+  <div class="flex-1 flex items-start">
+    <p class="text-xs text-gray-600 dark:text-gray-300 break-words max-h-20 overflow-hidden leading-snug">
+      ${truncate(props.description, 100)}
+    </p>
+  </div>
+</div>
+    <div class="flex justify-center items-center text-xs text-gray-500 dark:text-gray-400 space-x-4 mt-2">
+      <div class="flex items-center gap-1">${commentSvg} ${
+                        props.reviews_count
+                    }</div>
+      <div class="flex items-center gap-1">${thumbsUpSvg} ${
+                        props.likes_count
+                    }</div>
+      <div class="flex items-center gap-1">${checkSvg} ${
+                        props.checkins_count
+                    }</div>
+    </div>
+  </div>
+`;
                     const marker = L.marker([lat, lon], { icon });
                     marker.bindPopup(popupHtml);
-                    marker.on("click", () => {
-                        router.push(`/locations/${props.id}`);
-                    });
+
                     markersLayer.addLayer(marker);
                 }
             });
@@ -275,9 +307,13 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({ locations }) => {
     }
 
     return (
-        <div className="fixed inset-0 overflow-hidden">
-            {/* <CheckinButton locations={locations} /> */}
-
+        <div
+            className={
+                fullscreen
+                    ? "fixed inset-0 overflow-hidden z-40"
+                    : "rounded-full overflow-hidden w-[300px] h-[300px] mx-auto shadow-lg border-4 border-blue-500"
+            }
+        >
             <div className="h-full w-full">
                 <MapContainer
                     key={mapKey}
@@ -293,7 +329,9 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({ locations }) => {
                     className="w-full h-full"
                     zoomControl={false}
                 >
-                    {" "}
+                    {selectedLocation && (
+                        <MapFocus location={selectedLocation} />
+                    )}{" "}
                     <ZoomControl position="bottomright" />
                     <FitBelgiumBounds />
                     <ResizeHandler />

@@ -12,6 +12,7 @@ export default function AvatarMenu() {
     const { user, logout, loading } = useUser();
     const [menuOpen, setMenuOpen] = useState(false);
     const ref = useRef<HTMLDivElement>(null);
+
     const imageSrc = user?.path_image_profile
         ? `${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${user.path_image_profile}`
         : "/guest_picture.png";
@@ -26,6 +27,11 @@ export default function AvatarMenu() {
         document.addEventListener("mousedown", handler);
         return () => document.removeEventListener("mousedown", handler);
     }, []);
+    // console.log(
+    //     `${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${user?.path_image_profile}`
+    // );
+    // console.log("✅ user.path_image_profile:", user?.path_image_profile);
+    // console.log("✅ imageSrc:", imageSrc);
     return (
         <div ref={ref} className="relative">
             {/* Trigger */}

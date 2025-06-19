@@ -22,9 +22,9 @@ async function getFriendshipData() {
 
 export default async function FriendsPage() {
     const { accepted, incoming, outgoing } = await getFriendshipData();
-    console.log("accepted", accepted);
-    console.log("incoming", incoming);
-    console.log("outgoing", outgoing);
+    // console.log("accepted", accepted);
+    // console.log("incoming", incoming);
+    // console.log("outgoing", outgoing);
 
     return (
         <>

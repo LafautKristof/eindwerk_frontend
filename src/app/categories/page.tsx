@@ -15,7 +15,7 @@ export default async function CategoriesPage() {
     }
 
     const categories: Category[] = await res.json();
-    console.log("categories", categories);
+    // console.log("categories", categories);
     return (
         <div className="bg-background min-h-screen mb-30 mt-6">
             <div className="max-w-4xl mx-auto ml-4 mt-8 mb-12 px-4">

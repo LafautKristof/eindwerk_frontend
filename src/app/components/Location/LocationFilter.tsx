@@ -1,10 +1,10 @@
 import { useCallback } from "react";
 
-import CategoryFilter from "./LocationFilter/CategoryFilter";
-import VisitedFilter from "./LocationFilter/VisitedFilter";
-import PointsFilter from "./LocationFilter/PointsFilter";
-import DistanceFilter from "./LocationFilter/DistanceFilter";
-import ResetFilters from "./LocationFilter/ResetFilter";
+import CategoryFilter from "../LocationFilter/CategoryFilter";
+import VisitedFilter from "../LocationFilter/VisitedFilter";
+import PointsFilter from "../LocationFilter/PointsFilter";
+import DistanceFilter from "../LocationFilter/DistanceFilter";
+import ResetFilters from "../LocationFilter/ResetFilter";
 
 type Props = {
     selectedCategories: number | null;

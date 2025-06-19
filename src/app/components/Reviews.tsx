@@ -56,10 +56,13 @@ export default function Reviews({ locationId }: Props) {
                 reviews.data.map((r) => (
                     <div key={r.id} className="border p-4 rounded">
                         <div className="flex justify-between items-center mb-2">
-                            <p className="font-medium">Rating: {r.rating}/5</p>
+                            <StarRating rating={r.rating} />
                             <p className="text-white-700">{r.user_name}</p>
                         </div>
-                        <p className="text-white-700">{r.comment}</p>
+                        <div
+                            className="text-white-700"
+                            dangerouslySetInnerHTML={{ __html: r.comment }}
+                        />
                         <p className="text-xs text-white-500">
                             Gepost op{" "}
                             {new Date(r.created_at).toLocaleDateString("nl-BE")}

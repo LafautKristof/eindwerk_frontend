@@ -76,12 +76,20 @@ export default function RegisterForm({ categories }: Props) {
     const handleBack = () => {
         if (step > 1) setStep(step - 1);
     };
-
+    const getProgressColor = (step: number) => {
+        if (step <= 2) return "bg-red-500";
+        if (step <= 4) return "bg-yellow-500";
+        return "bg-green-500";
+    };
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-50 dark:bg-gray-900 px-4">
             <Card className="max-w-xl mx-auto p-4 pb-6">
-                <Progress value={(step / totalSteps) * 100} className="mb-6 " />
-
+                <div className="relative h-4 w-full overflow-hidden rounded-full bg-muted">
+                    <div
+                        className="h-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 transition-all duration-300"
+                        style={{ width: `${(step / totalSteps) * 100}%` }}
+                    />
+                </div>
                 <CardContent className="space-y-2">
                     {step === 1 && (
                         <>

@@ -1,5 +1,5 @@
 // app/locations/page.tsx
-import LocationClient from "../components/LocationClient";
+import LocationClient from "../components/Location/LocationClient";
 import type { Category, Location } from "../type";
 import { Metadata } from "next";
 import { headers, cookies } from "next/headers";
@@ -44,7 +44,7 @@ export default async function LocationsPage() {
         }
     );
     const categories: Category[] = await respCategories.json();
-    console.log("locations", locations);
+    //  console.log("locations", locations);
     return (
         <div className="fixed inset-0 overflow-hidden">
             <LocationClient

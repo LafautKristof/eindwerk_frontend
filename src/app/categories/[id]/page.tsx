@@ -16,11 +16,11 @@ export default async function CategoryDetailPage({
             cache: "no-store",
         }
     );
-    console.log(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/categories/${id}`);
+    // console.log(`${process.env.NEXT_PUBLIC_BACKEND_URL}/api/categories/${id}`);
     if (!res.ok) return "pech";
 
     const category = await res.json();
-    console.log("categeory????", category);
+    // console.log("categeory????", category);
     return (
         <>
             <div className="max-w-4xl mx-auto ml-4 mt-8 mb-12 px-4">

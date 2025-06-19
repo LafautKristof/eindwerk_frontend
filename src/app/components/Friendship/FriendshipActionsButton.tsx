@@ -19,72 +19,87 @@ interface FriendshipLists {
 }
 
 interface Props {
-    lists: FriendshipLists;
+    status: "self" | "none" | "incoming" | "outgoing" | "accepted";
+    friendshipId: number | null;
     targetId: number;
 }
 
-export default function FriendshipActions({ lists, targetId }: Props) {
-    const { user } = useUser();
-    console.log("user in friendshipactions", user);
-    console.log("lists", lists);
-    if (!user || user.id === targetId) {
-        return null;
-    }
-    const isIncoming = lists.incoming.some((f) => f.user.id === targetId);
-    const isOutgoing = lists.outgoing.some((f) => f.friend.id === targetId);
-    const isFriend = lists.accepted.some((f) => f.user.id === targetId);
-
-    const getFid = () => {
-        const inc = lists.incoming.find((f) => f.user.id === targetId);
-        const out = lists.outgoing.find((f) => f.friend.id === targetId);
-        return inc?.id ?? out?.id ?? null;
-    };
+export default function FriendshipActions({
+    status,
+    friendshipId,
+    targetId,
+}: Props) {
+    if (status === "self") return null;
 
     return (
         <div className="flex space-x-2">
-            {!isIncoming && !isOutgoing && !isFriend && (
+            {status === "none" && (
                 <form action={handleSendRequest}>
                     <input type="hidden" name="friendId" value={targetId} />
                     <SendRequestButton />
                 </form>
             )}
 
-            {isOutgoing && (
+            {status === "outgoing" && friendshipId && (
                 <form action={handleCancelRequest}>
                     <input
                         type="hidden"
-                        name="friendshipId"
-                        value={getFid()?.toString()}
+                        name="friendshipIdCancel"
+                        value={friendshipId.toString()}
                     />
-                    <UndoRequestButton />
+                    <input
+                        type="hidden"
+                        name="targetId"
+                        value={targetId.toString()}
+                    />
+                    <UndoRequestButton size="full" />
                 </form>
             )}
 
-            {isIncoming && (
+            {status === "incoming" && friendshipId && (
                 <>
                     <form action={handleAcceptRequest}>
                         <input
                             type="hidden"
-                            name="friendshipId"
-                            value={getFid()?.toString()}
+                            name="friendshipIdAccept"
+                            value={friendshipId.toString()}
                         />
-                        <AcceptFriendButton />
+                        <input
+                            type="hidden"
+                            name="targetId"
+                            value={targetId.toString()}
+                        />
+                        <AcceptFriendButton size="full" />
                     </form>
                     <form action={handleDeclineRequest}>
                         <input
                             type="hidden"
-                            name="friendshipId"
-                            value={getFid()?.toString()}
+                            name="friendshipIdDecline"
+                            value={friendshipId.toString()}
                         />
-                        <DeclineFriendButton />
+                        <input
+                            type="hidden"
+                            name="targetId"
+                            value={targetId.toString()}
+                        />
+                        <DeclineFriendButton size="full" />
                     </form>
                 </>
             )}
 
-            {isFriend && (
+            {status === "accepted" && friendshipId && (
                 <form action={handleRemoveFriend}>
-                    <input type="hidden" name="friendshipId" value={targetId} />
-                    <RemoveFriendButton />
+                    <input
+                        type="hidden"
+                        name="friendIdRemove"
+                        value={friendshipId.toString()}
+                    />
+                    <input
+                        type="hidden"
+                        name="targetId"
+                        value={targetId.toString()}
+                    />
+                    <RemoveFriendButton size="full" />
                 </form>
             )}
         </div>

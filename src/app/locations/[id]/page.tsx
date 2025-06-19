@@ -149,19 +149,7 @@ export default async function LocationDetailPage({
                     </span>
                     <span className="text-xs">Check-ins</span>
                 </div>
-                {/* <div className="flex flex-col items-center">
-                    <FaThumbsUp
-                        className={`w-5 h-5 ${
-                            location.user_checkedin
-                                ? "text-red-600"
-                                : "text-gray-400"
-                        }`}
-                    />
-                    <span className="font-semibold">
-                        {location.likes_count}
-                    </span>
-                    <span className="text-xs">Likes</span>
-                </div> */}
+
                 <div className="flex flex-col items-center">
                     <LikeForm
                         locationId={location.id}

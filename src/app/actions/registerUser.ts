@@ -31,14 +31,14 @@ export async function registerUser(formData: FormData): Promise<void> {
     const path_image_profile = formData.get(
         "path_image_profile"
     ) as File | null;
-    console.log("email", email);
-    console.log("name", name);
-    console.log("password", password);
-    console.log("confirm", confirm);
-    console.log("favorites", favorites);
-    console.log("bio", bio);
+    // console.log("email", email);
+    // console.log("name", name);
+    // console.log("password", password);
+    // console.log("confirm", confirm);
+    // console.log("favorites", favorites);
+    // console.log("bio", bio);
 
-    console.log("path_image_profile", path_image_profile);
+    // console.log("path_image_profile", path_image_profile);
     if (!email || !name || !password || password !== confirm) {
         throw new Error("Ongeldige invoer");
     }

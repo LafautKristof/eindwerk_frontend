@@ -19,12 +19,12 @@ import { LocationListProvider } from "@/app/context/LocationListContext";
 import { ToastContainer } from "react-toastify";
 import { Navigation } from "lucide-react";
 import ProximityNotifier from "./components/ProximityNotifier";
-import AvatarMenu from "./components/Layout/AvatarMenu";
+import dynamic from "next/dynamic";
 import { ThemeProvider } from "./context/ThemeContext";
 import ThemeToggler from "./components/Layout/ThemeToggler";
 import BackButton from "./components/BackButton";
 import CheckInButton from "./components/CheckinButton";
-// import { NotificationsProvider } from "./context/NotificationsProvider";
+import AvatarMenu from "./components/Layout/AvatarMenu";
 const RootLayout = async ({ children }: { children: React.ReactNode }) => {
     return (
         <html lang="nl">

@@ -1,4 +1,4 @@
-import { Location } from "../type";
+import { Location } from "../../type";
 import Link from "next/link";
 import Image from "next/image";
 import {
@@ -9,7 +9,7 @@ import {
     CardHeader,
     CardTitle,
 } from "@/app/components/ui/card";
-import { hexToRGBA } from "../lib/color";
+import { hexToRGBA } from "../../lib/color";
 interface LocationDetailButtonProps {
     location: Location;
 }

@@ -12,7 +12,7 @@ export default function LimitFilter({ value, onChange }: LimitFilterProps) {
         <div>
             <label
                 htmlFor="limit-select"
-                className="block mb-1 text-sm font-medium text-gray-700"
+                className="block mb-1 text-sm font-medium text-gray-600 dark:text-gray-300"
             >
                 Items per pagina
             </label>
@@ -20,7 +20,7 @@ export default function LimitFilter({ value, onChange }: LimitFilterProps) {
                 id="limit-select"
                 value={value}
                 onChange={(e) => onChange(Number(e.target.value))}
-                className="w-full border px-3 py-2 rounded"
+                className="w-full border px-4 py-2 rounded text-base bg-white text-black dark:bg-gray-800 dark:text-white dark:border-gray-700"
             >
                 <option value={5}>5</option>
                 <option value={10}>10</option>

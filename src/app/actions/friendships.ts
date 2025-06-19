@@ -3,7 +3,7 @@
 // Deze server-actions gebruiken dynamische imports voor Next.js-only modules
 import { revalidatePath } from "next/cache";
 export async function sendRequest(targetId: number): Promise<void> {
-    console.log("targetId", targetId);
+    // console.log("targetId", targetId);
     const { cookies } = await import("next/headers");
     const { revalidatePath } = await import("next/cache");
 
@@ -87,7 +87,7 @@ export async function removeFriend(friendshipId: number): Promise<void> {
     "use server";
     const { cookies } = await import("next/headers");
     const { revalidatePath } = await import("next/cache");
-    console.log("friendshipId", friendshipId);
+    // console.log("friendshipId", friendshipId);
     const token = (await cookies()).get("auth_token")?.value;
     if (!token) throw new Error("Niet ingelogd");
 
@@ -103,41 +103,54 @@ export async function removeFriend(friendshipId: number): Promise<void> {
 }
 
 export async function handleSendRequest(fd: FormData): Promise<void> {
-    console.log("fd in handleSendFriend", fd);
+    // console.log("fd in handleSendFriend", fd);
     const targetId = fd.get("friendId") as string;
-    console.log("friendshipIdtype ", typeof targetId);
-    // await sendRequest(parseInt(targetId));
+    // console.log("friendshipIdtype ", typeof targetId);
+    await sendRequest(parseInt(targetId));
     revalidatePath(`/profile/${targetId}`);
+    revalidatePath("/dashboard");
 }
 
 export async function handleAcceptRequest(fd: FormData): Promise<void> {
-    console.log("fd in hanleAcceptFriend", fd);
-    const friendshipId = fd.get("friendIdAccept") as string;
-    console.log("friendshipId", friendshipId);
-    await acceptRequest(parseInt(friendshipId));
-    revalidatePath(`/profile/${friendshipId}`);
+    // console.log("fd in hanleAcceptFriend", fd);
+    const friendshipIdAccept = fd.get("friendshipIdAccept") as string;
+    const targetId = fd.get("targetId")?.toString();
+    await acceptRequest(parseInt(friendshipIdAccept));
+    if (targetId) {
+        revalidatePath(`/profile/${targetId}`);
+    }
+    revalidatePath("/dashboard");
 }
 
 export async function handleDeclineRequest(fd: FormData): Promise<void> {
-    console.log("fd in hanleDeclineFriend", fd);
-    const friendshipId = fd.get("friendIdDecline") as string;
-    console.log("friendshipIdtype ", typeof friendshipId);
-    await declineRequest(parseInt(friendshipId));
-    revalidatePath(`/profile/${friendshipId}`);
+    // console.log("fd in hanleDeclineFriend", fd);
+    const friendshipIdDecline = fd.get("friendshipIdDecline") as string;
+    const targetId = fd.get("targetId")?.toString();
+    await declineRequest(parseInt(friendshipIdDecline));
+    if (targetId) {
+        revalidatePath(`/profile/${targetId}`);
+    }
+    revalidatePath("/dashboard");
 }
 
 export async function handleCancelRequest(fd: FormData): Promise<void> {
-    console.log("fd in handleCancelFriend", fd);
-    const friendshipId = fd.get("friendIdCancel") as string;
-    console.log("friendshipIdtype ", friendshipId);
-    await cancelRequest(parseInt(friendshipId));
-    revalidatePath(`/profile/${friendshipId}`);
+    // console.log("fd in handleCancelFriend", fd);
+    const friendshipIdCancel = fd.get("friendshipIdCancel") as string;
+    const targetId = fd.get("targetId")?.toString();
+    await cancelRequest(parseInt(friendshipIdCancel));
+    if (targetId) {
+        revalidatePath(`/profile/${targetId}`);
+    }
+    revalidatePath("/dashboard");
 }
 
 export async function handleRemoveFriend(fd: FormData): Promise<void> {
     console.log("fd in hanleRemoveFriend", fd);
-    const friendshipId = fd.get("friendId") as string;
-    console.log("friendshipId ", friendshipId);
-    await removeFriend(parseInt(friendshipId));
-    revalidatePath(`/profile/${friendshipId}`);
+    const friendIdRemove = fd.get("friendIdRemove") as string;
+    const targetId = fd.get("targetId")?.toString();
+    await removeFriend(parseInt(friendIdRemove));
+    if (targetId) {
+        revalidatePath(`/profile/${targetId}`);
+    }
+    revalidatePath(`/dashboard`);
 }

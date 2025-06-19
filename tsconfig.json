@@ -29,7 +29,8 @@
         "**/*.tsx",
         ".next/types/**/*.ts",
         "src/app/ranking",
-        "src/app/dashboard"
+        "src/app/dashboard",
+        "src/types"
     ],
     "exclude": ["node_modules"]
 }

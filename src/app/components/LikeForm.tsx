@@ -15,9 +15,9 @@ export default function LikeForm({
     likedUser,
     likesCount,
 }: LikeFormProps) {
-    console.log("locationId", locationId);
-    console.log("likedUser", likedUser);
-    console.log("likesCount", likesCount);
+    // console.log("locationId", locationId);
+    // console.log("likedUser", likedUser);
+    // console.log("likesCount", likesCount);
     return (
         <form action={toggleLike}>
             <input type="hidden" name="locationId" value={locationId} />

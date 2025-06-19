@@ -8,8 +8,8 @@ export async function sendChangePictureRequest(
     const { revalidatePath } = await import("next/cache");
 
     const token = (await cookies()).get("auth_token")?.value;
-    console.log("token in changePicture", token);
-    console.log("formData in changePicture", formData);
+    // console.log("token in changePicture", token);
+    // console.log("formData in changePicture", formData);
     if (!token) throw new Error("Niet ingelogd");
     const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/changeprofilepicture`,
@@ -30,13 +30,13 @@ export async function sendChangePictureRequest(
     }
     const updatedUser: User = await res.json();
 
-    console.log("🔄 updatedUser from server:", updatedUser);
+    // console.log("🔄 updatedUser from server:", updatedUser);
 
     return updatedUser;
 }
 export async function changePicture(fd: FormData): Promise<User> {
     const path_image_profile = fd.get("path_image_profile") as File | null;
-    console.log("path_image_profile", path_image_profile);
+    // console.log("path_image_profile", path_image_profile);
     if (!path_image_profile) {
         throw new Error("Niet ingelogd");
     }

@@ -5,6 +5,8 @@ import { MdCameraswitch, MdBlurOn } from "react-icons/md";
 import { IoStar, IoStarOutline } from "react-icons/io5";
 import { useUser } from "../context/UserContext";
 import { SocialShare } from "./SocialShare";
+import dynamic from "next/dynamic";
+import MobileEditor from "./MobileEditor";
 
 interface CheckinModalProps {
     locatie: { id: number; name: string };
@@ -76,7 +78,7 @@ export function CheckinModal({
             if (ctx) ctx.drawImage(video, 0, 0);
             canvas.toBlob((b) => {
                 if (b) {
-                    console.log("📸 Foto genomen", b);
+                    // console.log("📸 Foto genomen", b);
                     setPhotoBlob(b);
                 } else {
                     console.error("⚠️ Kon geen foto maken.");
@@ -124,9 +126,9 @@ export function CheckinModal({
                       });
             formData.set("photo", file);
         }
-        console.log("➡️ FormData inhoud:");
+        // console.log("➡️ FormData inhoud:");
         for (let [key, val] of formData.entries()) {
-            console.log(`${key}:`, val);
+            // console.log(`${key}:`, val);
         }
         try {
             const res = await fetch("/api/checkin", {
@@ -240,14 +242,10 @@ export function CheckinModal({
                             <h2 className="text-2xl font-bold text-center">
                                 Schrijf je review
                             </h2>
-                            <textarea
-                                name="comment"
-                                rows={6}
-                                value={comment}
-                                onChange={(e) => setComment(e.target.value)}
-                                className="w-full p-4 border border-gray-300 dark:border-gray-700 rounded-lg bg-white dark:bg-gray-800 text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 shadow-sm focus:outline-none focus:ring-2 focus:ring-pink-500 resize-none"
-                                placeholder="Vertel ons wat je van deze locatie vond..."
-                                required
+
+                            <MobileEditor
+                                content={comment}
+                                setContent={setComment}
                             />
 
                             <div className="flex justify-between">

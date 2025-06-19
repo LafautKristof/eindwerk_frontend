@@ -1,0 +1,41 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { User } from "@/app/type";
+
+interface Props {
+    user: User;
+    position: number;
+}
+
+const RankingListItem = ({ user, position }: Props) => {
+    return (
+        <Link href={`/profile/${user.id}`}>
+            <div className="flex items-center gap-4 px-4 py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800 transition">
+                <span className="text-lg font-bold w-6 text-right">
+                    {position}.
+                </span>
+
+                <Image
+                    src={
+                        user.path_image_profile
+                            ? `${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${user.path_image_profile}`
+                            : "/guest_picture.png"
+                    }
+                    alt={user.name}
+                    width={40}
+                    height={40}
+                    className="rounded-full border border-gray-300 object-cover"
+                />
+
+                <div className="flex gap-2">
+                    <span className="font-medium">{user.name}</span>
+                    <span className="text-sm text-gray-500">
+                        ⭐ {user.points}
+                    </span>
+                </div>
+            </div>
+        </Link>
+    );
+};
+
+export default RankingListItem;

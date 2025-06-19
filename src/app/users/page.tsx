@@ -1,8 +1,8 @@
 // app/users/page.tsx
 
 import React from "react";
-import UsersClient from "@/app/components/UsersClient";
-import UsersFilter from "@/app/components/UsersFilter";
+import UsersClient from "@/app/components/Users/UsersClient";
+import UsersFilter from "@/app/components/Users/UsersFilter";
 import Link from "next/link";
 
 interface Props {
@@ -26,22 +26,22 @@ export default async function UsersPage({
     );
 
     return (
-        <main className="min-h-screen bg-gray-100 p-6">
-            <div className="max-w-4xl mx-auto">
-                <h1 className="text-3xl font-bold mb-4">Gebruikers</h1>
-                <Link
-                    href="/"
-                    className="text-blue-600 hover:underline mb-6 inline-block"
-                >
-                    ← Terug naar home
-                </Link>
-                <UsersFilter initialFilters={filters} />
-                <UsersClient
-                    limit={limit}
-                    page={page}
-                    filter={filters as Record<string, string>}
-                />
+        <div className="relative min-h-screen flex flex-col">
+            <div className="relative min-h-screen flex flex-col">
+                <h1 className="text-3xl font-bold mb-6 text-center">
+                    Gebruikers
+                </h1>
+                <div className="pb-[80px]">
+                    <UsersClient
+                        limit={limit}
+                        page={page}
+                        filter={filters as Record<string, string>}
+                    />
+                </div>
             </div>
-        </main>
+            <div className="fixed bottom-4 left-1/2 transform -translate-x-1/2 z-50">
+                <UsersFilter initialFilters={filters} />{" "}
+            </div>
+        </div>
     );
 }

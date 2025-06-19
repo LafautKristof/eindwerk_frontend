@@ -19,7 +19,7 @@ export default function CheckInButton() {
         locations,
         checkedLocations
     );
-
+    const [showPreview, setShowPreview] = useState(true);
     const [modalOpen, setModalOpen] = useState(false);
     const [checkinJustDone, setCheckinJustDone] = useState(false);
     const handleOpen = () => {
@@ -63,6 +63,33 @@ export default function CheckInButton() {
                     Check in
                 </button>
             </div>
+            {locatie && showPreview && (
+                <div className="fixed bottom-20 left-4 z-50 flex flex-col items-start">
+                    <div
+                        onClick={() => setShowPreview(false)}
+                        className="bg-white dark:bg-gray-800 rounded-xl p-3 shadow-xl ring-2 ring-pink-300 dark:ring-pink-500 text-left relative max-w-[80vw] cursor-pointer"
+                    >
+                        {/* Sluit-kruisje */}
+                        <button
+                            onClick={(e) => {
+                                e.stopPropagation(); // voorkom dat button click ook de kaart sluit
+                                setShowPreview(false);
+                            }}
+                            className="absolute -top-1 right-1 text-gray-400 hover:text-gray-700 dark:hover:text-white text-xl leading-none"
+                            aria-label="Sluiten"
+                        >
+                            &times;
+                        </button>
+
+                        <h2 className="text-lg font-bold text-gray-800 dark:text-white">
+                            {locatie.name}
+                        </h2>
+
+                        {/* Pijltje */}
+                        <div className="absolute bottom-[-8px] left-6 w-0 h-0 border-l-8 border-r-8 border-t-8 border-l-transparent border-r-transparent border-t-white dark:border-t-gray-800"></div>
+                    </div>
+                </div>
+            )}
 
             {modalOpen && locatie && (
                 <CheckinModal

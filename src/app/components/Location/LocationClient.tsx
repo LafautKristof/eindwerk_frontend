@@ -2,11 +2,11 @@
 
 import dynamic from "next/dynamic";
 import { useState, useEffect, useMemo } from "react";
-import LocationFilter from "../components/LocationFilter";
-import { getDistanceFromLatLongInKm } from "../lib/geo";
-import { useUser } from "../context/UserContext";
-import { useLocation } from "../context/UserLocationContext";
-import type { Location, Category, Checkins } from "../type";
+import LocationFilter from "./LocationFilter";
+import { getDistanceFromLatLongInKm } from "../../lib/geo";
+import { useUser } from "../../context/UserContext";
+import { useLocation } from "../../context/UserLocationContext";
+import type { Location, Category, Checkins } from "../../type";
 import {
     Sheet,
     SheetTrigger,
@@ -15,10 +15,10 @@ import {
     SheetTitle,
     SheetClose,
 } from "@/app/components/ui/sheet";
-import { Button } from "./ui/button";
+import { Button } from "../ui/button";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
-import { useIsMobile } from "../hooks/useIsMobile";
-const LocationMap = dynamic(() => import("../components/LocationMap"), {
+import { useIsMobile } from "../../hooks/useIsMobile";
+const LocationMap = dynamic(() => import("./LocationMap"), {
     ssr: false,
 });
 
@@ -199,7 +199,7 @@ export default function LocationsClient({
                 </SheetContent>
             </Sheet>
 
-            <LocationMap locations={filteredLocations} />
+            <LocationMap locations={filteredLocations} fullscreen />
         </div>
     );
 }

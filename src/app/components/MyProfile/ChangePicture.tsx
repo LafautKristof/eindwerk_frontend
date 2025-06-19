@@ -48,7 +48,7 @@ export default function ChangePicture() {
 
         try {
             const updatedUser = await changePicture(fd);
-            console.log("🔄 updatedUser from client:", updatedUser);
+            //console.log("🔄 updatedUser from client:", updatedUser);
 
             // update context én fixed‐state
             setUser(updatedUser);

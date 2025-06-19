@@ -150,3 +150,34 @@ body {
 .rotate-y-180 {
     transform: rotateY(180deg);
 }
+
+/* Dark mode styles for Leaflet popups */
+html.dark .leaflet-popup-content-wrapper {
+    background-color: #1f2937 !important; /* Tailwind: bg-gray-800 */
+    color: #f9fafb !important; /* Tailwind: text-gray-100 */
+    border: none;
+}
+
+html.dark .leaflet-popup-tip {
+    background-color: #1f2937 !important;
+}
+
+.darkmode-popup {
+    background-color: #ffffff;
+}
+
+html.dark .darkmode-popup {
+    background-color: #1f2937;
+}
+
+.darkmode-text {
+    color: #1f2937;
+}
+
+html.dark .darkmode-text {
+    color: #f9fafb;
+}
+
+html.dark .darkmode-subtext {
+    color: #9ca3af; /* Tailwind: text-gray-400 */
+}

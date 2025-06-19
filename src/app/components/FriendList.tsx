@@ -13,7 +13,7 @@ export default function FriendList({
         <ul>
             {friends.map((f) => {
                 const profile = f.friend || f.user || {};
-                console.log("friendshipid in friendlist", f.id);
+                // console.log("friendshipid in friendlist", f.id);
                 return (
                     <UserItem
                         key={profile.id}

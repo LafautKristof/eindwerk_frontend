@@ -24,10 +24,26 @@ export type Location = {
     user_photo?: boolean;
     random_photos_user?: Photo[];
     reviews_avg_rating?: number;
+    points?: number;
 };
 type PaginatedReviews = {
     current_page: number;
     data: Reviews[];
+    first_page_url: string;
+    from: number;
+    last_page: number;
+    last_page_url: string;
+    links: PaginationLink[];
+    next_page_url: string | null;
+    path: string;
+    per_page: number;
+    prev_page_url: string | null;
+    to: number;
+    total: number;
+};
+type PaginatedFriendsResponse = {
+    current_page: number;
+    data: Friend[];
     first_page_url: string;
     from: number;
     last_page: number;
@@ -101,6 +117,7 @@ export type User = {
     points?: number;
     reviews_count?: number;
     likes_count?: number;
+    photos_count?: number;
     checkins_count?: number;
     latest_reviews: Reviews[];
     latest_likes: Likes[];
@@ -120,7 +137,12 @@ export type Photo = {
     id: number;
     location_id?: number;
     url: string;
-    user: User;
+    user?: User;
+    created_at?: string;
+    review: string;
+    rating: number;
+    location_name?: string;
+    color?: string;
 };
 
 export type Friend = {
@@ -129,6 +151,7 @@ export type Friend = {
     path_image_profile: string;
     status: "accepted" | "pending";
     friendship_id: number;
+    points?: number;
 };
 
 export type FriendsObject = {

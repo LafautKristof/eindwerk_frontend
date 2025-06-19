@@ -18,7 +18,7 @@ const RoleFilter: React.FC<RoleProps> = ({ selectedRole, onRoleChange }) => {
         <div>
             <label
                 htmlFor="roleFilter"
-                className="block mb-1 text-sm font-medium text-gray-700"
+                className="block mb-1 text-sm font-medium text-gray-600 dark:text-gray-300"
             >
                 Rol:
             </label>
@@ -26,9 +26,9 @@ const RoleFilter: React.FC<RoleProps> = ({ selectedRole, onRoleChange }) => {
                 id="roleFilter"
                 value={selectedRole}
                 onChange={handleRoleChange}
-                className="w-full border px-3 py-2 rounded"
+                className="w-full border px-4 py-2 rounded text-base bg-white text-black dark:bg-gray-800 dark:text-white dark:border-gray-700"
             >
-                <option value="all">Alle</option>
+                <option value="all">-- Toon Alle --</option>
                 <option value="admin">Admin</option>
                 <option value="user">Gebruiker</option>
             </select>

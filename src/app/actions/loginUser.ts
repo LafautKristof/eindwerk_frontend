@@ -4,8 +4,8 @@ import { redirect } from "next/navigation";
 import { cookies } from "next/headers";
 
 export async function sendLoginRequest(email: string, password: string) {
-    console.log("email", email);
-    console.log("password", password);
+    // console.log("email", email);
+    // // console.log("password", password);
     const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/login`,
         {
@@ -44,11 +44,11 @@ export async function sendLoginRequest(email: string, password: string) {
 }
 
 export async function loginUser(fd: FormData): Promise<void> {
-    console.log("fd in loginUser", fd);
+    //console.log("fd in loginUser", fd);
     const email = fd.get("email") as string;
     const password = fd.get("password") as string;
-    console.log("email", email);
-    console.log("password", password);
+    // console.log("email", email);
+    //console.log("password", password);
 
     await sendLoginRequest(email, password);
 }

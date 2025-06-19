@@ -21,7 +21,7 @@ export default function NameFilter({ value, onChange }: NameFilterProps) {
                 type="text"
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
-                className="w-full border px-3 py-2 rounded"
+                className="w-full border px-4 py-2 rounded text-base bg-white text-black dark:bg-gray-800 dark:text-white dark:border-gray-700"
                 placeholder="Vul naam in..."
             />
         </div>
