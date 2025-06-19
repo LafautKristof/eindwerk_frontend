@@ -52,7 +52,7 @@ export default function UserItem({
                         name="friendshipId"
                         value={friendshipId}
                     />
-                    <RemoveFriendButton />
+                    <RemoveFriendButton size="full" />
                 </form>
             )}
 
@@ -64,7 +64,7 @@ export default function UserItem({
                             name="friendshipId"
                             value={friendshipId}
                         />
-                        <AcceptFriendButton />
+                        <AcceptFriendButton size="full" />
                     </form>
                     <form action={handleDeclineRequest}>
                         <input
@@ -72,7 +72,7 @@ export default function UserItem({
                             name="friendshipId"
                             value={friendshipId}
                         />
-                        <DeclineFriendButton />
+                        <DeclineFriendButton size="full" />
                     </form>
                 </div>
             )}
@@ -83,7 +83,7 @@ export default function UserItem({
                         name="friendshipId"
                         value={friendshipId}
                     />
-                    <UndoRequestButton />
+                    <UndoRequestButton size="full" />
                 </form>
             )}
         </div>
