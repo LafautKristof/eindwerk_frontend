@@ -13,7 +13,7 @@ export default function SortOrderFilter({
 }: SortOrderFilterProps) {
     return (
         <fieldset className="space-y-2">
-            <legend className="block text-sm font-medium text-gray-700">
+            <legend className="block mb-1 text-sm font-medium text-gray-600 dark:text-gray-300">
                 Sorteer volgorde
             </legend>
             <div className="flex items-center space-x-4">

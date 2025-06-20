@@ -15,7 +15,7 @@ const tabs = [
 ];
 
 const tabDescriptions: Record<string, string> = {
-    profile: "Bekijk je profielfoto, gebruikersnaam en persoonlijk tekstje.",
+    profile: "Bekijk je profielfoto,stats en persoonlijk bio.",
     photos: "Een fotolijst van al je check-ins op verschillende locaties.",
     friends: "Bekijk je vriendschappen, accepteer of stuur verzoeken.",
     checkins: "Lees je eigen reviews terug met locatie.",

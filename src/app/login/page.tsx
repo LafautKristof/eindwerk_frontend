@@ -3,7 +3,7 @@ import { redirect } from "next/navigation";
 import LoginForm from "../components/LoginRegister/LoginForm";
 export default async function LoginPage() {
     return (
-        <div>
+        <div className="bg-background">
             <LoginForm />
         </div>
         // <div className="max-w-sm mx-auto mt-24 p-6 border rounded">

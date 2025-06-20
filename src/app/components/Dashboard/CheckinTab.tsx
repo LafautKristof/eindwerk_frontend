@@ -4,12 +4,7 @@ import dynamic from "next/dynamic";
 import PaginationButtons from "../Dashboard/PaginationButton";
 import React, { useState } from "react";
 
-const LocationMap = dynamic(
-    () => import("@/app/components/Location/LocationMap"),
-    {
-        ssr: false,
-    }
-);
+import LocationMap from "@/app/components/Location/MiniLocationMapWrapper";
 type Props = {
     checkins: PaginatedCheckinsResponse;
     currentPage: number;

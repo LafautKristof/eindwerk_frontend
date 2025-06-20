@@ -19,7 +19,8 @@ export default function CheckInButton() {
         locations,
         checkedLocations
     );
-    const [showPreview, setShowPreview] = useState(true);
+    const [showPreview, setShowPreview] = useState(false);
+    const [previewManueelGesloten, setPreviewManueelGesloten] = useState(false);
     const [modalOpen, setModalOpen] = useState(false);
     const [checkinJustDone, setCheckinJustDone] = useState(false);
     const handleOpen = () => {
@@ -28,6 +29,17 @@ export default function CheckInButton() {
     const handleCheckinComplete = () => {
         refetch(); // 👈 na het inchecken haal je de nieuwste data op
         setCheckinJustDone(true);
+    };
+    useEffect(() => {
+        const isClosed =
+            localStorage.getItem("checkinPreviewClosed") === "true";
+        setShowPreview(!isClosed);
+        setPreviewManueelGesloten(isClosed); // toon alleen als het nog niet eerder gesloten werd
+    }, []);
+    const handleClosePreview = () => {
+        localStorage.setItem("checkinPreviewClosed", "true");
+        setShowPreview(false);
+        setPreviewManueelGesloten(true);
     };
     const shouldShowButton =
         magInchecken &&
@@ -55,7 +67,19 @@ export default function CheckInButton() {
 
     return (
         <>
-            <div className="fixed bottom-4 left-4 z-50">
+            <div className="fixed bottom-4 left-4 z-50 flex flex-col items-start gap-2">
+                {previewManueelGesloten && (
+                    <span
+                        onClick={() => {
+                            localStorage.removeItem("checkinPreviewClosed");
+                            setShowPreview(true);
+                            setPreviewManueelGesloten(false);
+                        }}
+                        className="absolute -top-2 -right-2 w-3 h-3 bg-pink-500 rounded-full animate-ping cursor-pointer"
+                        title="Toon preview"
+                    ></span>
+                )}
+
                 <button
                     onClick={handleOpen}
                     className="bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white font-bold py-3 px-6 rounded-full shadow-lg hover:brightness-110 transition-all animate-pulse"
@@ -72,8 +96,8 @@ export default function CheckInButton() {
                         {/* Sluit-kruisje */}
                         <button
                             onClick={(e) => {
-                                e.stopPropagation(); // voorkom dat button click ook de kaart sluit
-                                setShowPreview(false);
+                                e.stopPropagation();
+                                handleClosePreview();
                             }}
                             className="absolute -top-1 right-1 text-gray-400 hover:text-gray-700 dark:hover:text-white text-xl leading-none"
                             aria-label="Sluiten"

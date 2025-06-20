@@ -20,12 +20,21 @@ const Home = () => {
                 </div>
                 <div className="flex flex-col items-center justify-center space-y-4 sm:flex-row sm:space-y-0 sm:space-x-4">
                     <form>
-                        <Button className="w-50 h-12 sm:w-40 bg-rose-900 hover:bg-rose-700 text-white transition-colors duration-200">
+                        <Button
+                            className="w-52 h-12 sm:w-44 bg-gradient-to-r from-pink-600 via-purple-600 to-blue-600 
+                   text-white font-semibold rounded-full shadow-lg 
+                   hover:brightness-110 transition duration-200"
+                        >
                             Check-in
                         </Button>
                     </form>
+
                     <form>
-                        <Button className="w-50 h-12 sm:w-40 bg-rose-500 hover:bg-rose-300 text-white transition-colors duration-200">
+                        <Button
+                            className="w-52 h-12 sm:w-44 bg-gradient-to-r from-rose-500 via-pink-500 to-red-500 
+                   text-white font-semibold rounded-full shadow-lg 
+                   hover:brightness-110 transition duration-200"
+                        >
                             Ontdek erfgoed
                         </Button>
                     </form>
@@ -94,35 +103,25 @@ const Home = () => {
                         toevluchtsoord bezoekt, en volg hoe jouw culturele
                         ontdekkingsreis steeds rijker wordt!
                     </p>
-                    <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                        <div className="p-6 rounded-lg shadow-sm">
-                            <h3 className="text-2xl font-bold dark:text-white mb-2">
-                                100+
-                            </h3>
-                            <p className="text-muted-foreground">Locaties</p>
-                        </div>
-                        <div className="p-6 rounded-lg shadow-sm">
-                            <h3 className="text-2xl font-bold dark:text-white mb-2">
-                                1000+
-                            </h3>
-                            <p className="text-muted-foreground">Check-ins</p>
-                        </div>
-                        <div className="p-6 rounded-lg shadow-sm">
-                            <h3 className="text-2xl font-bold dark:text-white mb-2">
-                                5000+
-                            </h3>
-                            <p className="text-muted-foreground">
-                                Punten Verdiend
-                            </p>
-                        </div>
-                        <div className="p-6 rounded-lg shadow-sm">
-                            <h3 className="text-2xl font-bold dark:text-white mb-2">
-                                100+
-                            </h3>
-                            <p className="text-muted-foreground">
-                                Foto's Gedeeld
-                            </p>
-                        </div>
+                    <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6">
+                        {[
+                            { value: "100+", label: "Locaties" },
+                            { value: "1000+", label: "Check-ins" },
+                            { value: "5000+", label: "Punten Verdiend" },
+                            { value: "100+", label: "Foto's Gedeeld" },
+                        ].map((item, idx) => (
+                            <div
+                                key={idx}
+                                className="p-6 rounded-xl bg-white dark:bg-zinc-900 shadow-md border border-pink-500 dark:border-blue-400"
+                            >
+                                <h3 className="text-2xl font-bold text-pink-600 dark:text-blue-400 mb-2">
+                                    {item.value}
+                                </h3>
+                                <p className="text-zinc-600 dark:text-zinc-300">
+                                    {item.label}
+                                </p>
+                            </div>
+                        ))}
                     </div>
                 </div>
             </section>

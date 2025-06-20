@@ -61,14 +61,14 @@ export default function UserProvider({ children }: { children: ReactNode }) {
                 cache: "no-store",
             });
 
-            if (!res.ok) {
+            if (!res.ok && res.status !== 307) {
                 console.error("Logout‐API gaf geen ok-status:", res.status);
             }
         } catch (err) {
             console.error("Fout bij aanroepen van /api/logout:", err);
         } finally {
             setUser(null);
-            router.push("/authenticatpage");
+            router.push("/login");
         }
     };
 

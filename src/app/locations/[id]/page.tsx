@@ -6,8 +6,9 @@ import Link from "next/link";
 import Reviews from "../../components/Reviews";
 import Head from "next/head";
 import BackButton from "@/app/components/BackButton";
+import dynamic from "next/dynamic";
 import PhotoModalTrigger from "@/app/components/PhotoModalTrigger";
-export const dynamic = "force-dynamic";
+import LocationMap from "@/app/components/Location/MiniLocationMapWrapper";
 import {
     FaMapMarkerAlt,
     FaRegComment,
@@ -20,6 +21,7 @@ import LikeForm from "@/app/components/LikeForm";
 import { cookies } from "next/headers";
 import { MapPin, Heart, MessageSquare, ImageIcon } from "lucide-react";
 import PhotoModal from "@/app/components/PhotoModal";
+
 interface PageParams {
     id: string;
 }
@@ -187,6 +189,16 @@ export default async function LocationDetailPage({
 
             <section className="max-w-3xl mx-auto p-4 pb-20 space-y-6">
                 {location && <PhotoModalTrigger location={location} />}
+            </section>
+
+            {/* map */}
+
+            <section>
+                <LocationMap
+                    locations={[location]}
+                    selectedLocation={location}
+                    fullscreen={false}
+                />
             </section>
             <section>
                 <PhotoCarousel photos={location.random_photos_user ?? []} />

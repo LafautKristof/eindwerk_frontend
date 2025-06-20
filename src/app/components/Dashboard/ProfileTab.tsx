@@ -1,4 +1,3 @@
-import { useUser } from "@/app/context/UserContext";
 import Image from "next/image";
 import Link from "next/link";
 import { Pencil } from "lucide-react";
@@ -26,35 +25,46 @@ type Props = {
     };
 };
 const ProfileTab = async ({ user }: Props) => {
+    console.log("Rendering ProfileTab with user:", user);
     return (
         <>
             <section className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 mb-6 relative max-w-xl mx-auto">
                 {/* Bewerken link rechtsboven */}
-                <div className="absolute top-4 right-4">
-                    <Link
-                        href="/profile/edit/"
-                        className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
-                    >
-                        <Pencil />
-                    </Link>
-                </div>
+                <div className="relative flex flex-col items-center justify-center bg-white dark:bg-gray-900 rounded-2xl shadow-lg p-6 mt-4 mb-6 w-full max-w-md mx-auto border border-zinc-200 dark:border-zinc-700">
+                    {/* Bewerken-knop */}
+                    <div className="absolute top-4 right-4">
+                        <Link
+                            href="/dashboard/edit"
+                            className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
+                        >
+                            <Pencil />
+                        </Link>
+                    </div>
 
+                    {/* Gebruikersnaam */}
+                    <h1 className="text-2xl font-bold text-blue-600 dark:text-blue-400 mb-4">
+                        {user?.name}
+                    </h1>
+
+                    {/* Puntenbadge */}
+                    <div className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white text-3xl md:text-4xl font-bold shadow-lg w-24 h-24 md:w-32 md:h-32">
+                        {user?.points ? (
+                            <span className="text-center">{user.points}</span>
+                        ) : (
+                            <span className="text-center">0</span>
+                        )}
+                    </div>
+
+                    <p className="mt-2 text-muted-foreground">Punten</p>
+                </div>
                 {/* Profiel info */}
-                <div className="flex flex-col landscape:flex-row items-center landscape:items-start text-center landscape:text-left gap-4">
-                    <Image
-                        src={
-                            user?.path_image_profile
-                                ? `${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${user.path_image_profile}`
-                                : "/guest_picture.png"
-                        }
-                        alt="Profielfoto"
-                        width={100}
-                        height={100}
-                        className="rounded-full border-4 border-purple-500 shadow"
+                <div className="flex flex-col landscape:flex-row items-center justify-center text-center  gap-4">
+                    <div
+                        className="text-gray-800  dark:text-gray-100 max-w-sm prose prose-sm dark:prose-invert"
+                        dangerouslySetInnerHTML={{
+                            __html: user?.bio || "<p>Geen bio ingesteld.</p>",
+                        }}
                     />
-                    <p className="text-gray-800 dark:text-gray-100 max-w-sm">
-                        {user?.bio || "Geen bio ingesteld."}
-                    </p>
                 </div>
             </section>
             <section className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 mb-6 relative max-w-xl mx-auto">
@@ -122,16 +132,6 @@ const ProfileTab = async ({ user }: Props) => {
                             Foto's
                         </span>
                     </div>
-                </div>
-            </section>
-            <section>
-                <div className="mt-8 text-center">
-                    <Link
-                        href="/edit-password"
-                        className="inline-block bg-red-600 hover:bg-red-700 text-white font-semibold py-2 px-4 rounded-full shadow-md transition-colors"
-                    >
-                        🔒 Verander wachtwoord
-                    </Link>
                 </div>
             </section>
         </>

@@ -43,11 +43,20 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({
     const { location: userPos } = useLocation();
     const isMobile = useIsMobile();
     const router = useRouter();
-
+    console.log("user in location map", user);
     const [mapKey] = useState(
         () => `map-${Math.random().toString(36).substr(2, 9)}`
     );
+    const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
+    let profileUrl = "/guest_picture.png";
 
+    if (userLoading) {
+        profileUrl = "/undefined_picture.png";
+    } else if (user) {
+        profileUrl = user.path_image_profile
+            ? `${BASE_URL}/storage/${user.path_image_profile}`
+            : "/undefined_picture.png";
+    }
     const DEFAULT_CENTER: [number, number] = [50.641111, 4.668056];
     const DEFAULT_ZOOM = 7.2;
     function truncate(text: string | undefined | null, maxLength: number) {
@@ -67,13 +76,7 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({
             iconAnchor: [15, 30],
         });
     }, []);
-
-    const profileUrl = userLoading
-        ? "/undefined_picture.png"
-        : user
-        ? user.path_image_profile || "/undefined_picture.png"
-        : "/guest_picture.png";
-
+    console.log("➡️ profileUrl", profileUrl);
     const userIcon = L.divIcon({
         html: `
       <div class="custom-user-marker">
@@ -86,8 +89,6 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({
     });
 
     const geoJSONFeatures = useRef<GeoJSON.Feature<GeoJSON.Point, any>[]>([]);
-    const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
-    console.log(BASE_URL);
 
     useEffect(() => {
         geoJSONFeatures.current = locations
@@ -310,7 +311,7 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({
         <div
             className={
                 fullscreen
-                    ? "fixed inset-0 overflow-hidden z-40"
+                    ? "fixed inset-0 overflow-hidden z-30"
                     : "rounded-full overflow-hidden w-[300px] h-[300px] mx-auto shadow-lg border-4 border-blue-500"
             }
         >

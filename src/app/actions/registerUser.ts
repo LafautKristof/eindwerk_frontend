@@ -1,72 +1,26 @@
-"use server";
+// app/actions/registerUser.ts
 
-import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
-
-export async function sendRegisterRequest(
-    backendData: FormData
-): Promise<void> {
+export async function registerUser(
+    fd: FormData
+): Promise<Record<string, string>> {
     const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/register`,
         {
             method: "POST",
-            body: backendData,
+            body: fd,
         }
     );
+    const body = await res.json();
+    console.log("✅ Laravel response:", res.status, body);
+
     if (!res.ok) {
-        const txt = await res.text();
-        console.error("Register request failed:", txt);
-        throw new Error("Registreren mislukt");
+        console.log("Registratie fout:", res.status, res.statusText);
+        if (res.status === 422) {
+            const data = await res.json();
+            return data.errors || {}; // Laravel stuurt errors in 'errors'
+        }
+        throw new Error("Registratie mislukt");
     }
-}
 
-export async function registerUser(formData: FormData): Promise<void> {
-    "use server";
-    const email = formData.get("email")?.toString();
-    const name = formData.get("username")?.toString();
-    const password = formData.get("password")?.toString();
-    const confirm = formData.get("password_confirmation")?.toString();
-    const favorites = formData.getAll("favorites[]");
-    const bio = formData.get("bio")?.toString();
-    const path_image_profile = formData.get(
-        "path_image_profile"
-    ) as File | null;
-    // console.log("email", email);
-    // console.log("name", name);
-    // console.log("password", password);
-    // console.log("confirm", confirm);
-    // console.log("favorites", favorites);
-    // console.log("bio", bio);
-
-    // console.log("path_image_profile", path_image_profile);
-    if (!email || !name || !password || password !== confirm) {
-        throw new Error("Ongeldige invoer");
-    }
-    const backendData = new FormData();
-    backendData.append("email", email);
-    backendData.append("name", name);
-    backendData.append("password", password);
-    backendData.append("password_confirmation", confirm);
-    favorites.forEach((id) => {
-        backendData.append("favorites[]", id.toString());
-    });
-
-    if (path_image_profile)
-        backendData.append("path_image_profile", path_image_profile);
-
-    await sendRegisterRequest(backendData);
-    console.log("en nu in registerUser");
-    redirect("/verify-email");
-    //     `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/register`,
-    //     {
-    //         method: "POST",
-    //         body: backendData,
-    //         cache: "no-store",
-    //         credentials: "include",
-    //     }
-    // );
-    // if (!res.ok) {
-    //     throw new Error("Registratie mislukt");
-    // }
-    // redirect("/login");
+    return {}; // Geen fouten
 }

@@ -12,7 +12,7 @@ export default function NameFilter({ value, onChange }: NameFilterProps) {
         <div>
             <label
                 htmlFor="name-search"
-                className="block mb-1 text-sm font-medium text-gray-700"
+                className="block mb-1 text-sm font-medium text-gray-600 dark:text-gray-300"
             >
                 Zoek naam
             </label>

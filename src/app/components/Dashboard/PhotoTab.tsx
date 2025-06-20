@@ -1,5 +1,6 @@
 import { Photo } from "@/app/type";
 import FlippingPhotoCard from "../FlippingPhotoCard";
+import Link from "next/link";
 
 type Props = {
     photos: Photo[];
@@ -12,9 +13,27 @@ export default function PhotoTab({ photos, currentPage, hasNextPage }: Props) {
     return (
         <div className="space-y-4">
             {photos.length === 0 && (
-                <p className="text-center text-gray-500 dark:text-gray-300">
-                    Je hebt nog geen foto's toegevoegd.
-                </p>
+                <div className="flex flex-col items-center justify-center text-center p-6 bg-white dark:bg-zinc-900 rounded-xl shadow-md border border-zinc-200 dark:border-zinc-700">
+                    <div className="mb-4 text-5xl text-blue-500 dark:text-blue-400">
+                        🗺️
+                    </div>
+
+                    <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">
+                        Nog geen foto's gevonden
+                    </h3>
+
+                    <p className="text-gray-500 dark:text-gray-300 mb-4 max-w-xs">
+                        Je hebt nog geen foto's gedeeld. Ontdek unieke locaties
+                        in België en maak je eerste check-in!
+                    </p>
+
+                    <Link
+                        href="/locations"
+                        className="bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white font-semibold px-6 py-2 rounded-full shadow hover:brightness-110 transition"
+                    >
+                        🌍 Ontdek locaties
+                    </Link>
+                </div>
             )}
 
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">

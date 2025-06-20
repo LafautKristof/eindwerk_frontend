@@ -91,14 +91,6 @@ export default function AvatarMenu() {
                         {user ? (
                             <>
                                 <Link
-                                    href="/profile"
-                                    onClick={() => setMenuOpen(false)}
-                                >
-                                    <p className="text-black dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded px-2 py-1 transition-colors duration-200">
-                                        Profiel
-                                    </p>
-                                </Link>
-                                <Link
                                     href="/locations"
                                     onClick={() => setMenuOpen(false)}
                                 >
@@ -107,7 +99,7 @@ export default function AvatarMenu() {
                                     </p>
                                 </Link>
                                 <Link
-                                    href="/friends"
+                                    href="/dashboard?tab=friends"
                                     onClick={() => setMenuOpen(false)}
                                 >
                                     <p className="text-black dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded px-2 py-1 transition-colors duration-200">
@@ -115,11 +107,11 @@ export default function AvatarMenu() {
                                     </p>
                                 </Link>
                                 <Link
-                                    href="/friends/requests"
+                                    href="/Ranking"
                                     onClick={() => setMenuOpen(false)}
                                 >
                                     <p className="text-black dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded px-2 py-1 transition-colors duration-200">
-                                        Verzoeken
+                                        Ranking
                                     </p>
                                 </Link>
                                 <button
@@ -133,14 +125,24 @@ export default function AvatarMenu() {
                                 </button>
                             </>
                         ) : (
-                            <Link
-                                href="/authenticatepage"
-                                onClick={() => setMenuOpen(false)}
-                            >
-                                <p className="hover:bg-gray-100 rounded px-2 py-1">
-                                    Inloggen
-                                </p>
-                            </Link>
+                            <>
+                                <Link
+                                    href="/login"
+                                    onClick={() => setMenuOpen(false)}
+                                >
+                                    <p className="hover:bg-gray-100 rounded px-2 py-1">
+                                        Inloggen
+                                    </p>
+                                </Link>
+                                <Link
+                                    href="/register"
+                                    onClick={() => setMenuOpen(false)}
+                                >
+                                    <p className="hover:bg-gray-100 rounded px-2 py-1">
+                                        Registreren
+                                    </p>
+                                </Link>
+                            </>
                         )}
                     </nav>
                 </div>
