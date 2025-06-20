@@ -41,6 +41,8 @@ export function CheckinModal({
     const [step, setStep] = useState(1);
 
     useEffect(() => {
+        stream?.getTracks().forEach((t) => t.stop());
+        setStream(null);
         if (step !== 1 || photoBlob) {
             stream?.getTracks().forEach((t) => t.stop());
             setStream(null);

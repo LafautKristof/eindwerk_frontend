@@ -7,6 +7,10 @@ import { User } from "@/app/type";
 const RankingClient = async () => {
     const token = (await cookies()).get("auth_token")?.value;
     console.log("token in ranking client", token);
+    console.log(
+        "process.env.NEXT_PUBLIC_BACKEND_URL",
+        process.env.NEXT_PUBLIC_BACKEND_URL + "/api/ranking"
+    );
     const resRanking = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/ranking`,
         {
