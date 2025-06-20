@@ -48,8 +48,7 @@ export function CheckinModal({
             setStream(null);
             return;
         }
-        const supportsCamera =
-            !!navigator.mediaDevices?.getUserMedia && window.isSecureContext;
+        const supportsCamera = !!navigator.mediaDevices?.getUserMedia;
         if (supportsCamera) {
             navigator.mediaDevices
                 .getUserMedia({ video: { facingMode: cameraFacing } })
