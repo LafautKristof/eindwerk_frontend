@@ -107,7 +107,7 @@ export function CheckinModal({
         }
     }, [photoBlob]);
 
-    const canNextPhoto = !!photoBlob;
+    const canNextPhoto = !!photoBlob && photoBlob.size > 1000;
     const canNextComment = comment.trim() !== "";
     const canNextRating = rating > 0;
 
@@ -225,16 +225,22 @@ export function CheckinModal({
                             </div>
 
                             {/* Verder-knop rechtsonder blijft */}
-                            <div className="absolute bottom-4 right-4 z-10">
-                                <button
-                                    type="button"
-                                    onClick={() => setStep(2)}
-                                    disabled={!canNextPhoto}
-                                    className="bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white font-semibold py-2 px-4 rounded-full text-sm disabled:opacity-40 shadow-lg"
-                                >
-                                    Verder
-                                </button>
-                            </div>
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    if (!canNextPhoto) {
+                                        toast.warn(
+                                            "Je moet eerst een foto nemen of uploaden."
+                                        );
+                                        return;
+                                    }
+                                    setStep(2);
+                                }}
+                                disabled={!canNextPhoto}
+                                className="..."
+                            >
+                                Verder
+                            </button>
                         </div>
                     )}
 
