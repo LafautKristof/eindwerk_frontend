@@ -43,12 +43,13 @@ export default function AvatarMenu() {
                     <div className="w-full h-full bg-gray-200 animate-pulse rounded-full" />
                 ) : user?.path_image_profile ? (
                     <Image
+                        key={user?.path_image_profile ?? "guest"}
                         src={imageSrc}
                         alt={user?.name ?? "Profielfoto"}
                         width={50}
                         height={50}
                         className="w-full h-full object-cover"
-                        priority
+                        priority={true}
                     />
                 ) : (
                     <Image

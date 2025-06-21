@@ -20,14 +20,15 @@ import { ToastContainer } from "react-toastify";
 import { Navigation } from "lucide-react";
 import ProximityNotifier from "./components/ProximityNotifier";
 import dynamic from "next/dynamic";
-import { ThemeProvider } from "./context/ThemeContext";
+
 import ThemeToggler from "./components/Layout/ThemeToggler";
 import BackButton from "./components/BackButton";
 import CheckInButton from "./components/CheckinButton";
 import AvatarMenu from "./components/Layout/AvatarMenu";
+import { ThemeProvider } from "./context/ThemeProvider";
 const RootLayout = async ({ children }: { children: React.ReactNode }) => {
     return (
-        <html lang="nl">
+        <html lang="nl" suppressHydrationWarning>
             <head>
                 <link rel="manifest" href="/manifest.json" />
                 <meta name="theme-color" content="#008000" />
@@ -39,11 +40,16 @@ const RootLayout = async ({ children }: { children: React.ReactNode }) => {
             </head>
             <body className="bg-white-200 dark:bg-gray-900 text-black dark:text-white min-h-screen flex flex-col overflow-x-hidden pt-20">
                 {" "}
-                <React.StrictMode>
-                    <UserProvider>
-                        <LocationListProvider>
-                            <LocationProvider>
-                                <ThemeProvider>
+                <ThemeProvider
+                    attribute="class"
+                    defaultTheme="system"
+                    enableSystem
+                    disableTransitionOnChange
+                >
+                    <React.StrictMode>
+                        <UserProvider>
+                            <LocationListProvider>
+                                <LocationProvider>
                                     <CheckInButton />
                                     <div className="fixed top-4 left-4 z-50 flex items-center gap-2">
                                         <BackButton />
@@ -56,11 +62,11 @@ const RootLayout = async ({ children }: { children: React.ReactNode }) => {
                                     <ProximityNotifier />
                                     {children}
                                     {/* </NavigationWrapper> */}
-                                </ThemeProvider>
-                            </LocationProvider>
-                        </LocationListProvider>
-                    </UserProvider>
-                </React.StrictMode>
+                                </LocationProvider>
+                            </LocationListProvider>
+                        </UserProvider>
+                    </React.StrictMode>
+                </ThemeProvider>
             </body>
         </html>
     );
