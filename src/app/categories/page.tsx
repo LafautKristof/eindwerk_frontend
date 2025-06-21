@@ -17,8 +17,8 @@ export default async function CategoriesPage() {
     const categories: Category[] = await res.json();
     // console.log("categories", categories);
     return (
-        <div className="bg-background min-h-screen mb-30 mt-6">
-            <div className="max-w-4xl mx-auto ml-4 mt-8 mb-12 px-4">
+        <div className="min-h-screen mb-30 mt-6">
+            <div className="max-w-4xl text-center mx-auto  mt-8 mb-12 px-4">
                 <h1 className="text-4xl text-center font-extrabold bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-transparent bg-clip-text drop-shadow-md mb-4">
                     Categorieën
                 </h1>

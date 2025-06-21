@@ -38,7 +38,7 @@ const RootLayout = async ({ children }: { children: React.ReactNode }) => {
                 />
                 <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
             </head>
-            <body className="bg-white-200 dark:bg-gray-900 text-black dark:text-white min-h-screen flex flex-col overflow-x-hidden pt-20">
+            <body className="bg-white-200 text-black dark:bg-gray-900 dark:text-white min-h-screen flex flex-col overflow-x-hidden pt-20">
                 {" "}
                 <ThemeProvider
                     attribute="class"

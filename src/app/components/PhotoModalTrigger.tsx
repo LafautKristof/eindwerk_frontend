@@ -11,14 +11,20 @@ interface Props {
 
 export default function PhotoModalTrigger({ location }: Props) {
     const [open, setOpen] = useState(false);
-    const [mounted, setMounted] = useState(false);
+
     const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 
     useEffect(() => {
-        setMounted(true); // alleen tonen na mount
-    }, []);
+        if (open) {
+            document.body.classList.add("modal-open");
+        } else {
+            document.body.classList.remove("modal-open");
+        }
 
-    if (!mounted) return null;
+        return () => {
+            document.body.classList.remove("modal-open"); // cleanup
+        };
+    }, [open]);
 
     return (
         <>

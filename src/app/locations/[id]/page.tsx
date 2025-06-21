@@ -193,7 +193,7 @@ export default async function LocationDetailPage({
 
             {/* map */}
 
-            <section>
+            <section className="hide-when-modal">
                 <LocationMap
                     locations={[location]}
                     selectedLocation={location}

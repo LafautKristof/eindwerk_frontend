@@ -187,3 +187,7 @@ html.dark .darkmode-text {
 html.dark .darkmode-subtext {
     color: #9ca3af; /* Tailwind: text-gray-400 */
 }
+
+body.modal-open .hide-when-modal {
+    display: none;
+}

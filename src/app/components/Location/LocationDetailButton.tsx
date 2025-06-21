@@ -24,33 +24,41 @@ const LocationDetailButton: React.FC<LocationDetailButtonProps> = ({
             href={`/locations/${location.id}`}
             className="block h-full"
         >
-            <Card
-                style={{ backgroundColor: bgRGBA }}
-                className="h-full flex flex-col border rounded-lg overflow-hidden shadow-sm max-w-xs mx-auto"
-            >
-                <CardHeader key={location.id} className="p-4 flex-none h-16">
-                    <CardTitle className="text-lg leading-tight line-clamp-2">
-                        {location.name}
-                    </CardTitle>
+            <Card className="relative h-full flex flex-col border rounded-lg overflow-hidden shadow-sm max-w-xs mx-auto">
+                {/* achtergrondlaag op basis van categorie-kleur */}
+                <div className="absolute inset-0 bg-white dark:bg-white z-0" />
+                <div
+                    className="absolute inset-0 z-0"
+                    style={{
+                        backgroundColor: bgRGBA,
+                    }}
+                />
 
-                    <CardAction></CardAction>
-                </CardHeader>
-                <CardContent className="p-0 flex-none">
-                    <div className="relative w-full h-48">
-                        <Image
-                            src={`${BASE_URL}/storage/${location.photo}`}
-                            fill
-                            className="object-cover rounded"
-                            alt={location.name}
-                        />
-                    </div>
-                </CardContent>
-                <CardDescription className="px-4 py-2 text-sm text-gray-800 flex-1">
-                    {/* als lengt langer is dan 50 =<... */}
-                    {location.description.length > 50
-                        ? location.description.substring(0, 50) + "..."
-                        : location.description}
-                </CardDescription>
+                {/* inhoud erbovenop */}
+                <div className="relative z-10">
+                    <CardHeader className="p-4 flex-none h-16">
+                        <CardTitle className="text-lg leading-tight line-clamp-2 text-gray-900 dark:text-gray-900">
+                            {location.name}
+                        </CardTitle>
+                    </CardHeader>
+
+                    <CardContent className="p-0 flex-none">
+                        <div className="relative w-full h-48">
+                            <Image
+                                src={`${BASE_URL}/storage/${location.photo}`}
+                                fill
+                                className="object-cover"
+                                alt={location.name}
+                            />
+                        </div>
+                    </CardContent>
+
+                    <CardDescription className="px-4 py-2 text-sm text-gray-800 dark:text-gray-900 flex-1">
+                        {location.description.length > 50
+                            ? location.description.substring(0, 50) + "..."
+                            : location.description}
+                    </CardDescription>
+                </div>
             </Card>
         </Link>
     );

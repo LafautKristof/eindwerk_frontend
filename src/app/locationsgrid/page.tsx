@@ -31,38 +31,32 @@ export default async function LocationsGridPage(props: PageProps) {
     const pagedResult: PagedResponse = await res.json();
     console.log("Paged Result:", pagedResult);
     return (
-        <div className="bg-background min-h-screen ">
-            <div className="mx-auto px-4 py-8 max-w-screen-lg">
-                <h1 className="text-4xl text-center font-extrabold bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-transparent bg-clip-text drop-shadow-md mb-4">
-                    Locaties
-                </h1>
-                <PaginationButtons
-                    currentPage={pagedResult.page}
-                    lastPage={Math.ceil(
-                        pagedResult.total / pagedResult.per_page
-                    )}
-                    tab="locations"
-                    sub="grid"
-                />
+        <div className="mx-auto px-4 py-8 max-w-screen-lg">
+            <h1 className="text-4xl text-center font-extrabold bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-transparent bg-clip-text drop-shadow-md mb-4">
+                Locaties
+            </h1>
+            <PaginationButtons
+                currentPage={pagedResult.page}
+                lastPage={Math.ceil(pagedResult.total / pagedResult.per_page)}
+                tab="locations"
+                sub="grid"
+            />
 
-                <div
-                    className="grid grid-cols-2 gap-4
+            <div
+                className="grid grid-cols-2 gap-4
                         sm:grid-cols-3 sm:gap-6
                         md:grid-cols-4 md:gap-8"
-                >
-                    {pagedResult.data.map((loc) => (
-                        <LocationDetailButton key={loc.id} location={loc} />
-                    ))}
-                </div>
-                <PaginationButtons
-                    currentPage={pagedResult.page}
-                    lastPage={Math.ceil(
-                        pagedResult.total / pagedResult.per_page
-                    )}
-                    tab="locations"
-                    sub="grid"
-                />
+            >
+                {pagedResult.data.map((loc) => (
+                    <LocationDetailButton key={loc.id} location={loc} />
+                ))}
             </div>
+            <PaginationButtons
+                currentPage={pagedResult.page}
+                lastPage={Math.ceil(pagedResult.total / pagedResult.per_page)}
+                tab="locations"
+                sub="grid"
+            />
         </div>
     );
 }

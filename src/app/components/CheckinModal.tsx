@@ -164,6 +164,13 @@ export function CheckinModal({
 
                     {step === 1 && (
                         <div className="fixed inset-0 z-50 bg-black flex flex-col justify-center items-center">
+                            <div className="absolute top-4 landscape:top-1 left-0 right-0 flex justify-center z-50">
+                                <div className="bg-white/80 dark:bg-gray-800/80 px-4 py-2 rounded-full shadow backdrop-blur-sm">
+                                    <h1 className="text-sm font-medium text-gray-800 dark:text-gray-100">
+                                        Check-in bij {locatie.name}
+                                    </h1>
+                                </div>
+                            </div>
                             <button
                                 type="button"
                                 onClick={() =>
@@ -217,7 +224,7 @@ export function CheckinModal({
                                     <button
                                         type="button"
                                         onClick={capture}
-                                        className="absolute bottom-20 left-1/2 transform -translate-x-1/2 bg-white/80 dark:bg-gray-800/80 text-black dark:text-white p-4 rounded-full shadow-lg border-4 border-white dark:border-gray-900 z-10"
+                                        className="absolute bottom-8 left-1/2 transform -translate-x-1/2 bg-white/80 dark:bg-gray-800/80 text-black dark:text-white p-4 rounded-full shadow-lg border-4 border-white dark:border-gray-900 z-10"
                                     >
                                         <MdBlurOn size={28} />
                                     </button>
@@ -248,6 +255,11 @@ export function CheckinModal({
 
                     {step === 2 && (
                         <div className="p-6 space-y-6">
+                            <div className="absolute top-0 inset-x-0 text-center py-4 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md shadow-md z-50">
+                                <h1 className="text-xl font-semibold text-gray-800 dark:text-gray-100">
+                                    Check-in bij {locatie.name}
+                                </h1>
+                            </div>
                             <h2 className="text-2xl font-bold text-center">
                                 Schrijf je review
                             </h2>
@@ -279,6 +291,11 @@ export function CheckinModal({
 
                     {step === 3 && (
                         <div className="flex flex-col justify-center items-center min-h-screen px-4 py-10 space-y-10 bg-white dark:bg-gray-900">
+                            <div className="absolute top-0 inset-x-0 text-center py-4 bg-white/90 dark:bg-gray-900/90 backdrop-blur-md shadow-md z-50">
+                                <h1 className="text-xl font-semibold text-gray-800 dark:text-gray-100">
+                                    Check-in bij {locatie.name}
+                                </h1>
+                            </div>
                             <h2 className="text-3xl font-bold text-center text-gray-800 dark:text-white">
                                 Geef je beoordeling
                             </h2>

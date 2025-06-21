@@ -51,7 +51,13 @@ export default function Reviews({ locationId }: Props) {
             </div>
 
             {Array.isArray(reviews.data) && reviews.data.length === 0 ? (
-                <p>Geen reviews beschikbaar.</p>
+                <div className="flex flex-col items-center justify-center text-center text-gray-600 dark:text-gray-300 py-8 space-y-4">
+                    <p className="text-lg font-medium">Nog geen reviews</p>
+                    <p className="text-sm text-gray-500 dark:text-gray-400 max-w-sm">
+                        Wees de eerste om een review te schrijven en deel je
+                        ervaring met deze locatie!
+                    </p>
+                </div>
             ) : (
                 Array.isArray(reviews.data) &&
                 reviews.data.map((r) => (

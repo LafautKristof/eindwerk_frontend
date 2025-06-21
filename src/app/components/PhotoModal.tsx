@@ -14,7 +14,7 @@ export default function PhotoModal({ photo, onClose }: Props) {
     return (
         <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50">
             <div
-                className="relative w-full max-w-4xl max-h-screen p-4 aspect-[4/3]"
+                className="relative w-full max-w-4xl aspect-[4/3] max-h-[80vh]"
                 onClick={onClose} // klik op heel de modal sluit hem
             >
                 <Image
