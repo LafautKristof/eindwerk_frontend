@@ -30,11 +30,19 @@ export function SocialShare({
         }
     };
 
-    const handleClick = (e: MouseEvent, url: string) => {
-        shareViaWebAPI();
-        window.open(url, "_blank");
-    };
+    const handleClick = async (e: React.MouseEvent, url: string) => {
+        e.preventDefault();
 
+        if (canUseWebShare && photoFile) {
+            try {
+                await shareViaWebAPI();
+            } catch {
+                toast.error("Web share mislukt.");
+            }
+        } else {
+            window.open(url, "_blank");
+        }
+    };
     return (
         <div className="flex flex-col items-center justify-center mt-8 space-y-6">
             <p className="text-lg font-semibold text-center">
@@ -56,7 +64,7 @@ export function SocialShare({
                     <div className="bg-white rounded-2xl p-2">
                         <Image
                             src="/500px-Facebook_f_logo_(2019).svg.png" // jouw lokale afbeelding of externe URL
-                            alt="Instagram logo"
+                            alt="Facebook logo"
                             width={60}
                             height={60}
                             className="rounded" // optioneel voor styling
@@ -78,7 +86,7 @@ export function SocialShare({
                     <div className="bg-white rounded-2xl p-2">
                         <Image
                             src="/WhatsApp_Logo_green.svg" // jouw lokale afbeelding of externe URL
-                            alt="Instagram logo"
+                            alt="Whatsapp logo"
                             width={60}
                             height={60}
                             className="rounded" // optioneel voor styling
@@ -101,7 +109,7 @@ export function SocialShare({
                     <div className="bg-white rounded-2xl p-2">
                         <Image
                             src="/X_logo_2023.svg" // jouw lokale afbeelding of externe URL
-                            alt="Instagram logo"
+                            alt="X logo"
                             width={60}
                             height={60}
                             className="rounded" // optioneel voor styling

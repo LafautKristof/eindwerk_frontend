@@ -47,13 +47,51 @@ const FriendsTab = ({
         { key: "incoming", label: "In", count: incoming.meta.total },
         { key: "outgoing", label: "Uit", count: outgoing.meta.total },
     ];
-
+    const emptyTextContent = {
+        accepted: {
+            title: "Nog geen vrienden gevonden",
+            description:
+                "Je hebt nog geen connecties gemaakt. Ontdek andere gebruikers en stuur een vriendschapsverzoek om je netwerk te starten!",
+        },
+        incoming: {
+            title: "Geen nieuwe verzoeken",
+            description:
+                "Je hebt momenteel geen openstaande vriendschapsverzoeken. Andere gebruikers kunnen jou uitnodigen om bevriend te worden.",
+        },
+        outgoing: {
+            title: "Nog geen verzoeken verstuurd",
+            description:
+                "Je hebt nog niemand uitgenodigd. Vind interessante gebruikers en stuur een vriendschapsverzoek om met hen in contact te komen.",
+        },
+    } satisfies Record<
+        "accepted" | "incoming" | "outgoing",
+        { title: string; description: string }
+    >;
     const renderList = (
         list: Friend[],
         type: "accepted" | "incoming" | "outgoing"
     ) =>
         list.length === 0 ? (
-            <p className="text-white text-center mt-4">Geen resultaten.</p>
+            <div className="flex flex-col items-center justify-center text-center p-6 bg-white dark:bg-zinc-900 rounded-xl shadow-md border border-zinc-200 dark:border-zinc-700">
+                <div className="mb-4 text-5xl text-blue-500 dark:text-blue-400">
+                    {/* Je kan hier eventueel een icoon plaatsen per type */}
+                </div>
+
+                <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">
+                    {emptyTextContent[type].title}
+                </h3>
+
+                <p className="text-gray-500 dark:text-gray-300 mb-4 max-w-xs">
+                    {emptyTextContent[type].description}
+                </p>
+
+                <Link
+                    href="/users"
+                    className="bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white font-semibold px-6 py-2 rounded-full shadow hover:brightness-110 transition"
+                >
+                    Ontdek gebruikers
+                </Link>
+            </div>
         ) : (
             <ul className="space-y-3">
                 {list.map((friend) => (

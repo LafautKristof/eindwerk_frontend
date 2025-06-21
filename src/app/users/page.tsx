@@ -28,7 +28,7 @@ export default async function UsersPage({
     return (
         <div className="relative min-h-screen flex flex-col">
             <div className="relative min-h-screen flex flex-col">
-                <h1 className="text-3xl font-bold mb-6 text-center">
+                <h1 className="text-4xl text-center font-extrabold bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-transparent bg-clip-text drop-shadow-md mb-10">
                     Gebruikers
                 </h1>
                 <div className="pb-[80px]">

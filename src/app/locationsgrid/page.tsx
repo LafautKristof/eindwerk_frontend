@@ -2,6 +2,7 @@ export const dynamic = "force-dynamic";
 import Link from "next/link";
 import type { Location } from "../type";
 import LocationDetailButton from "../components/Location/LocationDetailButton";
+import PaginationButtons from "../components/Dashboard/PaginationButton";
 type PagedResponse = {
     data: Location[];
     total: number;
@@ -28,13 +29,22 @@ export default async function LocationsGridPage(props: PageProps) {
         throw new Error("Kon locaties niet pagineren");
     }
     const pagedResult: PagedResponse = await res.json();
+    console.log("Paged Result:", pagedResult);
     return (
-        <div className="bg-background min-h-screen mb-30">
+        <div className="bg-background min-h-screen ">
             <div className="mx-auto px-4 py-8 max-w-screen-lg">
-                <h1 className="text-2xl sm:text-3xl font-bold mb-6 text-center">
-                    Locaties (Pagina {pagedResult.page} van{" "}
-                    {Math.ceil(pagedResult.total / pagedResult.per_page)})
+                <h1 className="text-4xl text-center font-extrabold bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-transparent bg-clip-text drop-shadow-md mb-4">
+                    Locaties
                 </h1>
+                <PaginationButtons
+                    currentPage={pagedResult.page}
+                    lastPage={Math.ceil(
+                        pagedResult.total / pagedResult.per_page
+                    )}
+                    tab="locations"
+                    sub="grid"
+                />
+
                 <div
                     className="grid grid-cols-2 gap-4
                         sm:grid-cols-3 sm:gap-6
@@ -44,12 +54,14 @@ export default async function LocationsGridPage(props: PageProps) {
                         <LocationDetailButton key={loc.id} location={loc} />
                     ))}
                 </div>
-                {/* <Pagination
+                <PaginationButtons
                     currentPage={pagedResult.page}
-                    totalItems={pagedResult.total}
-                    perPage={pagedResult.per_page}
-                    basePath="/locationsgrid"
-                /> */}
+                    lastPage={Math.ceil(
+                        pagedResult.total / pagedResult.per_page
+                    )}
+                    tab="locations"
+                    sub="grid"
+                />
             </div>
         </div>
     );

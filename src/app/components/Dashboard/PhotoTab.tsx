@@ -14,9 +14,7 @@ export default function PhotoTab({ photos, currentPage, hasNextPage }: Props) {
         <div className="space-y-4">
             {photos.length === 0 && (
                 <div className="flex flex-col items-center justify-center text-center p-6 bg-white dark:bg-zinc-900 rounded-xl shadow-md border border-zinc-200 dark:border-zinc-700">
-                    <div className="mb-4 text-5xl text-blue-500 dark:text-blue-400">
-                        🗺️
-                    </div>
+                    <div className="mb-4 text-5xl text-blue-500 dark:text-blue-400"></div>
 
                     <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">
                         Nog geen foto's gevonden
@@ -31,7 +29,7 @@ export default function PhotoTab({ photos, currentPage, hasNextPage }: Props) {
                         href="/locations"
                         className="bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white font-semibold px-6 py-2 rounded-full shadow hover:brightness-110 transition"
                     >
-                        🌍 Ontdek locaties
+                        Ontdek locaties
                     </Link>
                 </div>
             )}

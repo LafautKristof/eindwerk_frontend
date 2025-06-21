@@ -195,7 +195,7 @@ export function CheckinModal({
                             </button>
 
                             <div className="relative w-full h-full">
-                                {/* Toon de preview als er een foto is genomen */}
+                                {/* Foto of video */}
                                 {photoBlob ? (
                                     <img
                                         src={URL.createObjectURL(photoBlob)}
@@ -212,35 +212,37 @@ export function CheckinModal({
                                     />
                                 )}
 
-                                {/* Foto-knop alleen tonen als er nog geen foto is */}
+                                {/* Foto nemen */}
                                 {!photoBlob && (
                                     <button
                                         type="button"
                                         onClick={capture}
-                                        className="absolute bottom-16 left-1/2 transform -translate-x-1/2 bg-white/80 dark:bg-gray-800/80 text-black dark:text-white p-4 rounded-full shadow-lg border-4 border-white dark:border-gray-900 z-10"
+                                        className="absolute bottom-20 left-1/2 transform -translate-x-1/2 bg-white/80 dark:bg-gray-800/80 text-black dark:text-white p-4 rounded-full shadow-lg border-4 border-white dark:border-gray-900 z-10"
                                     >
                                         <MdBlurOn size={28} />
                                     </button>
                                 )}
+
+                                {/* Verder-knop verplaatst naar rechtsonder op de foto */}
+                                <button
+                                    type="button"
+                                    onClick={() => {
+                                        if (!canNextPhoto) {
+                                            toast.warn(
+                                                "Je moet eerst een foto nemen of uploaden."
+                                            );
+                                            return;
+                                        }
+                                        setStep(2);
+                                    }}
+                                    disabled={!canNextPhoto}
+                                    className="absolute bottom-4 right-4 bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white py-2 px-6 rounded-full font-semibold shadow disabled:opacity-40 transition z-10"
+                                >
+                                    Verder
+                                </button>
                             </div>
 
                             {/* Verder-knop rechtsonder blijft */}
-                            <button
-                                type="button"
-                                onClick={() => {
-                                    if (!canNextPhoto) {
-                                        toast.warn(
-                                            "Je moet eerst een foto nemen of uploaden."
-                                        );
-                                        return;
-                                    }
-                                    setStep(2);
-                                }}
-                                disabled={!canNextPhoto}
-                                className="..."
-                            >
-                                Verder
-                            </button>
                         </div>
                     )}
 
@@ -338,9 +340,9 @@ export function CheckinModal({
                                         ✅ Succesvol ingecheckt!
                                     </h2>
                                     <p className="text-green-800 dark:text-green-200 text-base max-w-md">
-                                        Bedankt voor je check-in. Je review is
-                                        opgeslagen en zichtbaar voor andere
-                                        gebruikers.
+                                        Bedankt voor je check-in. Je review,
+                                        foto en rating zijn opgeslagen en
+                                        zichtbaar voor andere gebruikers.
                                     </p>
                                 </div>
 

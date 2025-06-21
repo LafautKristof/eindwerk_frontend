@@ -2,6 +2,8 @@
 "use server";
 import type { Category } from "@/app/type";
 import PhotoGallery from "@/app/components/PhotoGallery";
+import Pagination from "@/app/components/Pagination";
+import PaginationButtons from "@/app/components/Dashboard/PaginationButton";
 
 export default async function CategoryDetailPage({
     params,
@@ -20,7 +22,7 @@ export default async function CategoryDetailPage({
     if (!res.ok) return "pech";
 
     const category = await res.json();
-    // console.log("categeory????", category);
+    console.log("categeory????", category);
     return (
         <>
             <div className="max-w-4xl mx-auto ml-4 mt-8 mb-12 px-4">
@@ -50,6 +52,12 @@ export default async function CategoryDetailPage({
                     categoryId={parseInt(category.id)}
                 />
             </div>
+            <PaginationButtons
+                currentPage={category.photos.current_page}
+                lastPage={category.photos.last_page}
+                tab="categories"
+                sub={id.toString()}
+            />
         </>
     );
 }

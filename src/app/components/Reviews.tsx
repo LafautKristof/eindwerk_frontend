@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import Pagination from "./Pagination";
 import type { Reviews } from "../type";
 import StarRating from "./StarRating";
+import PaginationButtons from "./Dashboard/PaginationButton";
 
 type PaginatedReviews = {
     data: Reviews[];
@@ -72,10 +73,11 @@ export default function Reviews({ locationId }: Props) {
             )}
 
             {/* 👇 pagination onderaan */}
-            <Pagination
+            <PaginationButtons
                 currentPage={reviews.current_page}
                 lastPage={reviews.last_page}
-                onPageChange={setPage}
+                tab="reviews"
+                sub={locationId.toString()}
             />
         </section>
     );
