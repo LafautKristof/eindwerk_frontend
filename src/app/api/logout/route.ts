@@ -3,7 +3,6 @@ import { cookies } from "next/headers";
 import { NextRequest, NextResponse } from "next/server";
 
 export async function POST(req: NextRequest) {
-    console.log("✅ API /api/logout aangeroepen");
     const token = (await cookies()).get("auth_token")?.value;
     if (token) {
         try {

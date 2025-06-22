@@ -3,8 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 export async function GET(request: NextRequest) {
     const { searchParams } = request.nextUrl;
-    console.log("searchParams", searchParams);
-    // 1. Lees query-params met defaults
+
     const limit = searchParams.get("limit") ?? "10";
     const page = searchParams.get("page") ?? "0";
     const name = searchParams.get("name") ?? "";

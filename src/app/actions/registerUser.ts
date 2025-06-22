@@ -12,7 +12,7 @@ export async function registerUser(
     );
     const body = await res.json();
     if (!res.ok) {
-        console.log("Registratie fout:", res.status, res.statusText);
+        console.error("Register request failed:", body);
         if (res.status === 422) {
             const data = await res.json();
             return data.errors || {};

@@ -19,7 +19,7 @@ export default async function CategoryDetailPage({
     if (!res.ok) return "pech";
 
     const category = await res.json();
-    console.log("categeory????", category);
+
     return (
         <>
             <div className="max-w-4xl mx-auto mt-8 mb-12 px-4 text-center">
