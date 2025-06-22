@@ -1,3 +1,4 @@
+//app/components/LocationFilter/PointsFilter.tsx
 "use client";
 
 import React, { useCallback } from "react";

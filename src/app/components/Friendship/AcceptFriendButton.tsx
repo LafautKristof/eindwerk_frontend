@@ -1,3 +1,4 @@
+// app/components/Friendship/AcceptFriendButton.tsx
 "use client";
 import { useFormStatus } from "react-dom";
 import { UserRoundCheck } from "lucide-react";

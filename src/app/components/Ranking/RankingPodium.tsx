@@ -1,10 +1,8 @@
-import Image from "next/image";
-import Link from "next/link";
+//app/components/Ranking/RankingPodium.tsx
 import type { User } from "@/app/type";
 import PodiumSpot from "./PodiumSpot";
 
 export default function RankingPodium({ topThree }: { topThree: User[] }) {
-    // Zorg dat users al gesorteerd zijn op punten desc
     const [second, first, third] = [topThree[1], topThree[0], topThree[2]];
 
     const positions = [

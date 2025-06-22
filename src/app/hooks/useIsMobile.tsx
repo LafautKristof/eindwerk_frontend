@@ -1,4 +1,4 @@
-// src/utils/useIsMobile.ts
+// src/hooks/useIsMobile.ts
 import { useState, useEffect } from "react";
 
 export function useIsMobile(): boolean {

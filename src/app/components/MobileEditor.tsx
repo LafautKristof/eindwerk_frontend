@@ -1,3 +1,4 @@
+//app/components/MobileEditor.tsx
 "use client";
 
 import { useEditor, EditorContent } from "@tiptap/react";
@@ -37,7 +38,6 @@ export default function MobileEditor({ content, setContent }: Props) {
 
     return (
         <div className="relative border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-800 rounded-lg shadow-sm">
-            {/* Toolbar */}
             <div className="flex flex-wrap gap-2 border-b border-gray-200 dark:border-gray-600 px-2 py-1">
                 <ToolbarButton
                     active={editor.isActive("bold")}
@@ -87,7 +87,6 @@ export default function MobileEditor({ content, setContent }: Props) {
                 </ToolbarButton>
             </div>
 
-            {/* Emoji Picker */}
             {showEmojiPicker && (
                 <div className="absolute z-50 top-12 left-2 bg-white dark:bg-gray-900 p-2 border rounded shadow grid grid-cols-5 gap-2">
                     {emojis.map((emoji) => (
@@ -109,13 +108,11 @@ export default function MobileEditor({ content, setContent }: Props) {
                 </div>
             )}
 
-            {/* Editor content */}
             <EditorContent editor={editor} />
         </div>
     );
 }
 
-// 🧱 Toolbar button helper
 function ToolbarButton({
     active,
     onClick,

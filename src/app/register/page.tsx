@@ -1,3 +1,4 @@
+//app/register/page.tsx
 import RegisterForm from "../components/LoginRegister/RegisterForm";
 import { Category } from "../type";
 

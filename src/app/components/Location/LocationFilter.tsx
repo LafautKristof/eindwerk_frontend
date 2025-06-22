@@ -1,5 +1,5 @@
+//app/components/Location/LocationFilter.tsx
 import { useCallback } from "react";
-
 import CategoryFilter from "../LocationFilter/CategoryFilter";
 import VisitedFilter from "../LocationFilter/VisitedFilter";
 import PointsFilter from "../LocationFilter/PointsFilter";

@@ -1,3 +1,4 @@
+// app/components/Checkins.tsx
 import React from "react";
 import type { Checkins } from "../type";
 

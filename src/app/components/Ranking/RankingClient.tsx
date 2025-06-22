@@ -1,16 +1,11 @@
+//app//components/Ranking/RankingClient.tsx
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
 import RankingPodium from "./RankingPodium";
 import RankingListItem from "./RankingListItem";
 import { User } from "@/app/type";
 
 const RankingClient = async () => {
     const token = (await cookies()).get("auth_token")?.value;
-    console.log("token in ranking client", token);
-    console.log(
-        "process.env.NEXT_PUBLIC_BACKEND_URL",
-        process.env.NEXT_PUBLIC_BACKEND_URL + "/api/ranking"
-    );
     const resRanking = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/ranking`,
         {
@@ -22,9 +17,8 @@ const RankingClient = async () => {
         }
     );
     const ranking = await resRanking.json();
-    console.log("result ranking", ranking);
-    const topThree = ranking.data.slice(0, 3); // Top 3 voor het podium
-    const rest: User[] = ranking.data.slice(3); // De rest voor gewone lijst
+    const topThree = ranking.data.slice(0, 3);
+    const rest: User[] = ranking.data.slice(3);
 
     return (
         <>
@@ -37,7 +31,7 @@ const RankingClient = async () => {
                     <RankingListItem
                         key={user.id}
                         user={user}
-                        position={index + 4} // +4 want we starten na de top 3
+                        position={index + 4}
                     />
                 ))}
             </div>

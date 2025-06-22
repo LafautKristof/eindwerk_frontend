@@ -1,3 +1,4 @@
+//app/components/LoginRegister/RegisterForm.tsx
 "use client";
 import { useState } from "react";
 import { Input } from "@/app/components/ui/input";
@@ -5,10 +6,8 @@ import { Button } from "@/app/components/ui/button";
 import { Checkbox } from "@/app/components/ui/checkbox";
 import { Label } from "@/app/components/ui/label";
 import { Card, CardContent } from "@/app/components/ui/card";
-import { Progress } from "@/app/components/ui/progress";
 import { registerUser } from "@/app/actions/registerUser";
 import { Category } from "@/app/type";
-import { Textarea } from "../ui/textarea";
 import MobileEditor from "../MobileEditor";
 
 interface Props {
@@ -62,7 +61,7 @@ export default function RegisterForm({ categories }: Props) {
         if (Object.keys(newErrors).length > 0) {
             setErrors(newErrors);
 
-            return; // ⛔ stop als er fouten zijn
+            return;
         }
 
         setErrors({});
@@ -70,7 +69,7 @@ export default function RegisterForm({ categories }: Props) {
             setStep(step + 1);
         } else if (step === 5) {
             handleSubmit();
-        } // Ga naar bevestigingsscherm
+        }
     };
 
     const toggleFavorite = (id: number) => {
@@ -100,7 +99,7 @@ export default function RegisterForm({ categories }: Props) {
         const fd = new FormData();
         Object.entries(formData).forEach(([key, value]) => {
             if (key === "favorites" && Array.isArray(value)) {
-                value.forEach((id) => fd.append("favorites[]", String(id))); // zet om naar string
+                value.forEach((id) => fd.append("favorites[]", String(id)));
             } else if (key === "path_image_profile" && value instanceof File) {
                 fd.append(key, value);
             } else if (typeof value === "string") {

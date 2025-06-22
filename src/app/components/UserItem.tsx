@@ -1,3 +1,4 @@
+//app/components/UserItem.tsx
 import AcceptFriendButton from "@/app/components/Friendship/AcceptFriendButton";
 import DeclineFriendButton from "@/app/components/Friendship/DeclineFriendButton";
 import RemoveFriendButton from "@/app/components/Friendship/RemoveFriendButton";
@@ -11,10 +12,6 @@ import {
     handleDeclineRequest,
 } from "../actions/friendships";
 import type { User } from "../type";
-// import { removeFriend } from "../actions/removeFriend";
-// import { acceptFriend } from "../actions/acceptFriend";
-// import { declineFriend } from "../actions/declineFriend";
-// import { undoOutgoingFriend } from "../actions/undoOutgoingFriend";
 export default function UserItem({
     user,
     friendshipId,

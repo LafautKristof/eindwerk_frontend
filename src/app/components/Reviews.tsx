@@ -1,7 +1,7 @@
+// app/components/Reviews.tsx
 "use client";
 
 import { useEffect, useState } from "react";
-import Pagination from "./Pagination";
 import type { Reviews } from "../type";
 import StarRating from "./StarRating";
 import PaginationButtons from "./Dashboard/PaginationButton";
@@ -78,7 +78,6 @@ export default function Reviews({ locationId }: Props) {
                 ))
             )}
 
-            {/* 👇 pagination onderaan */}
             <PaginationButtons
                 currentPage={reviews.current_page}
                 lastPage={reviews.last_page}

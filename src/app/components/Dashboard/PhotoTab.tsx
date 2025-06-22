@@ -1,3 +1,4 @@
+//app/components/Dashboard/PhotoTab.tsx
 import { Photo } from "@/app/type";
 import FlippingPhotoCard from "../FlippingPhotoCard";
 import Link from "next/link";
@@ -50,7 +51,6 @@ export default function PhotoTab({ photos, currentPage, hasNextPage }: Props) {
                     </a>
                 )}
 
-                {/* Meer laden knop */}
                 {hasNextPage && (
                     <a
                         href={`?tab=checkins&page=${currentPage + 1}`}

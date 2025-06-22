@@ -1,3 +1,4 @@
+//app/components/PhotoGallery.tsx
 "use client";
 
 import { useEffect, useState } from "react";
@@ -66,7 +67,6 @@ export default function PhotoGallery({
     return (
         <>
             <div>
-                {/* Modal */}
                 {selectedPhoto && (
                     <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50">
                         <div className="relative w-full max-w-4xl max-h-screen p-4">
@@ -106,8 +106,6 @@ export default function PhotoGallery({
                         </div>
                     </div>
                 )}
-
-                {/* Foto grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                     {photos.map((photo) => (
                         <div
@@ -128,9 +126,9 @@ export default function PhotoGallery({
 
                             <div
                                 className="absolute bottom-0 left-0 w-full text-white text-xs p-2
-  bg-black/50 backdrop-blur-sm
-  opacity-100 md:opacity-0 md:group-hover:opacity-100
-  transition-opacity duration-300"
+                                    bg-black/50 backdrop-blur-sm
+                                    opacity-100 md:opacity-0 md:group-hover:opacity-100
+                                    transition-opacity duration-300"
                             >
                                 <div className="flex justify-between">
                                     <p className="font-semibold">
@@ -149,25 +147,16 @@ export default function PhotoGallery({
                                     </p>
                                 </div>
                             </div>
-                            {/* {mounted && photo.created_at && (
-                            <p className="absolute bottom-1 left-1 text-[10px] text-white bg-black bg-opacity-50 px-1 rounded">
-                                {new Date(
-                                    photo.created_at
-                                ).toLocaleDateString()}
-                            </p>
-                        )} */}
                         </div>
                     ))}
                 </div>
 
-                {/* Geen foto's */}
                 {!loading && photos.length === 0 && (
                     <p className="text-center text-gray-600 mt-8">
                         Geen foto's gevonden voor deze categorie.
                     </p>
                 )}
 
-                {/* Laad meer */}
                 {hasMore && (
                     <div className="flex justify-center mt-6">
                         <button

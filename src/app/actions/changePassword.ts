@@ -1,9 +1,10 @@
+// app/actions/changePassword.ts
 "use server";
 export async function sendChangePasswordRequest(fd: FormData) {
     const { cookies } = await import("next/headers");
+    import("next/headers");
     const { revalidatePath } = await import("next/cache");
     const token = (await cookies()).get("auth_token")?.value;
-
     if (!token) {
         throw new Error("Niet ingelogd");
     }
@@ -17,16 +18,13 @@ export async function sendChangePasswordRequest(fd: FormData) {
             },
         }
     );
-    // console.log("res in changePicture", res);
     if (!res.ok) {
         const txt = await res.text();
         console.error("Register request failed:", txt);
         throw new Error("Registreren mislukt");
     }
 }
-
 export async function changePassword(fd: FormData): Promise<void> {
-    const currentPassword = fd.get("currentPassword") as string;
     const newPassword = fd.get("newPassword") as string;
     const confirmPassword = fd.get("confirmPassword") as string;
 

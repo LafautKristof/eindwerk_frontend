@@ -7,8 +7,7 @@ export default function VerifyEmailPage() {
                 Klik op de link in je inbox om door te gaan.
             </p>
             <p className="mt-4">
-                Niet ontvangen?{" "}
-                <a href="#" /* you could implement resend */>Stuur opnieuw</a>
+                Niet ontvangen? <a href="#">Stuur opnieuw</a>
             </p>
         </div>
     );

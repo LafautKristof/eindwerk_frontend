@@ -1,3 +1,4 @@
+// app/actions/toggleLike.ts
 import { revalidatePath } from "next/cache";
 import { cookies } from "next/headers";
 export async function toggleLike(formData: FormData) {
@@ -20,7 +21,6 @@ export async function toggleLike(formData: FormData) {
     if (!apiRes.ok) {
         console.error("Like toggle failed:", await apiRes.text());
     }
-    //console.log("Like toggle success:");
 
     revalidatePath(`/locations/${locationId}`);
 }

@@ -1,3 +1,4 @@
+//app/components/Badge.tsx
 import React, { ReactNode } from "react";
 const Badge = ({
     icon,

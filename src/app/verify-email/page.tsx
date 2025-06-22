@@ -1,7 +1,8 @@
+//app/verify-email/page.tsx
+
 "use client";
 
-import { useSearchParams, useRouter } from "next/navigation";
-import { Suspense, useEffect, useState } from "react";
+import { Suspense } from "react";
 import VerifyEmailClient from "@/app/components/LoginRegister/VerifyEmailClient";
 export default function VerifyEmailPage() {
     return (

@@ -1,3 +1,4 @@
+//app/components/PhotoCarousel.tsx
 "use client";
 import {
     Carousel,
@@ -63,7 +64,6 @@ const PhotoCarousel = ({ photos }: PhotoCarouselProps) => {
                 </CarouselNext>
             </Carousel>
 
-            {/* 👇 Enkel de modal tonen als er een geselecteerde foto is */}
             <PhotoModalGalleryTrigger
                 photo={selectedPhoto}
                 onClose={() => setSelectedPhoto(null)}

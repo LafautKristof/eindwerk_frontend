@@ -1,3 +1,4 @@
+// app/src/components/Pagination.tsx
 type PaginationProps = {
     currentPage: number;
     lastPage: number;

@@ -11,16 +11,13 @@ export async function registerUser(
         }
     );
     const body = await res.json();
-    console.log("✅ Laravel response:", res.status, body);
-
     if (!res.ok) {
         console.log("Registratie fout:", res.status, res.statusText);
         if (res.status === 422) {
             const data = await res.json();
-            return data.errors || {}; // Laravel stuurt errors in 'errors'
+            return data.errors || {};
         }
         throw new Error("Registratie mislukt");
     }
-
-    return {}; // Geen fouten
+    return {};
 }

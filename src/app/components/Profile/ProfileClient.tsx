@@ -1,3 +1,4 @@
+// app/components/Profile/ProfileClient.tsx
 import { cookies } from "next/headers";
 import Image from "next/image";
 import { redirect } from "next/navigation";
@@ -29,7 +30,7 @@ const ProfileClient = async ({ activeTab, page, targetId }: Props) => {
     let profile = null;
     let friends = null;
     const token = (await cookies()).get("auth_token")?.value;
-    if (!token) redirect("/authenticatepage");
+    if (!token) redirect("/login");
 
     const resProfile = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/user/${targetId}/profile`,
@@ -83,10 +84,7 @@ const ProfileClient = async ({ activeTab, page, targetId }: Props) => {
                 <h1 className="text-4xl text-center font-extrabold bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-transparent bg-clip-text drop-shadow-md mb-6">
                     {profile.name || "Onbekende gebruiker"}
                 </h1>
-
-                {/* Container die alles netjes regelt */}
                 <div className="relative w-full flex flex-col items-center landscape:block landscape:h-[140px]">
-                    {/* Foto - altijd exact gecentreerd */}
                     <div className="mx-auto w-[100px] h-[100px] relative z-10">
                         <Image
                             src={
@@ -97,6 +95,7 @@ const ProfileClient = async ({ activeTab, page, targetId }: Props) => {
                             alt="Profielfoto"
                             width={100}
                             height={100}
+                            priority
                             className="rounded-full border-4 border-purple-500 shadow object-cover"
                         />
 
@@ -104,22 +103,20 @@ const ProfileClient = async ({ activeTab, page, targetId }: Props) => {
                             ⭐ {profile.points} punten
                         </div>
                     </div>
-
-                    {/* Bio: onderaan in portrait, rechts gepositioneerd in landscape */}
                     <div
                         className="
-        mt-4
-        landscape:mt-0
-        landscape:absolute
-        landscape:right-[calc(50%-50px-300px)]  /* 50% - halve fotobreedte - marge */
-        landscape:top-1/2
-        landscape:-translate-y-1/2
-        
-        max-w-sm
-        text-center
-        landscape:text-left
-         w-[clamp(200px,32vw,240px)]
-      "
+                                mt-4
+                                landscape:mt-0
+                                landscape:absolute
+                                landscape:right-[calc(50%-50px-300px)]  /* 50% - halve fotobreedte - marge */
+                                landscape:top-1/2
+                                landscape:-translate-y-1/2
+                                
+                                max-w-sm
+                                text-center
+                                landscape:text-left
+                                w-[clamp(200px,32vw,240px)]
+                            "
                     >
                         <div
                             className="text-gray-800 dark:text-gray-400 prose dark:prose-invert max-w-none"

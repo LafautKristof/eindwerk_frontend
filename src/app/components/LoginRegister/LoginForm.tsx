@@ -10,8 +10,6 @@ import { loginUser } from "@/app/actions/loginUser";
 
 import { useRouter } from "next/navigation";
 import { useState } from "react";
-import LoaderComponent from "../LoaderComponent";
-
 const LoginForm = () => {
     const { setUser } = useUser();
     const router = useRouter();

@@ -1,5 +1,5 @@
+// app/context/UserLocationContext.tsx
 "use client";
-
 import React, {
     createContext,
     useContext,
@@ -15,7 +15,7 @@ export interface GeoLocation {
 
 interface LocationContextValue {
     location: GeoLocation | null;
-    permission: PermissionState; // 'granted' | 'denied' | 'prompt'
+    permission: PermissionState;
 }
 
 const LocationContext = createContext<LocationContextValue | undefined>(

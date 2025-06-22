@@ -1,3 +1,4 @@
+// app/components/Likes.tsx
 import React from "react";
 import type { Likes } from "@/app/type";
 

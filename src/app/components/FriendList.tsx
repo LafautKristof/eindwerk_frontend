@@ -1,3 +1,4 @@
+// app/components/FriendList.tsx
 import UserItem from "./UserItem";
 
 export default function FriendList({
@@ -13,7 +14,6 @@ export default function FriendList({
         <ul>
             {friends.map((f) => {
                 const profile = f.friend || f.user || {};
-                // console.log("friendshipid in friendlist", f.id);
                 return (
                     <UserItem
                         key={profile.id}

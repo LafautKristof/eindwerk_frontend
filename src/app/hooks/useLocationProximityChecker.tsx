@@ -16,7 +16,7 @@ export function useLocationProximityChecker(
 ): ProximityResult {
     const [closest, setClosest] = useState<Location | null>(null);
     const [magInchecken, setMagInchecken] = useState(false);
-    //   console.log("locaties", locaties);
+
     useEffect(() => {
         if (!userPos || locaties.length === 0) {
             setMagInchecken(false);
@@ -35,7 +35,6 @@ export function useLocationProximityChecker(
                 loc.latitude,
                 loc.longitude
             );
-            // console.log(`📍 ${loc.name} op ${afstand.toFixed(2)} km`);
             if (afstand < 50.05 && afstand < shortestDistance) {
                 shortestDistance = afstand;
                 closestLocation = loc;

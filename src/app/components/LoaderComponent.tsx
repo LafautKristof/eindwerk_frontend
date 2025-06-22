@@ -1,3 +1,4 @@
+// app/components/LoaderComponent.tsx
 const LoaderComponent = () => {
     return (
         <div className="flex items-start justify-center h-screen pt-34">

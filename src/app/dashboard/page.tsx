@@ -3,15 +3,14 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import DashboardClient from "../components/Dashboard/DashboardClient";
-import { getUserFromToken } from "@/app/lib/auth"; // helper om token te valideren
+import { getUserFromToken } from "@/app/lib/auth";
 
 export const dynamic = "force-dynamic";
 
-export default async function DashboardPage({
-    searchParams,
-}: {
-    searchParams: { tab?: string; page?: string; sub?: string };
+export default async function DashboardPage(props: {
+    searchParams: Promise<{ tab?: string; page?: string; sub?: string }>;
 }) {
+    const searchParams = await props.searchParams;
     const allowedTabs = [
         "profile",
         "photos",
@@ -28,17 +27,15 @@ export default async function DashboardPage({
     console.log("token in dashboard", token);
 
     if (!token) {
-        redirect("/authenticatepage");
+        redirect("/login");
     }
 
     let user;
     try {
         user = await getUserFromToken(token);
     } catch (err) {
-        // Ongeldige of verlopen token? Terug naar login.
-        redirect("/authenticatepage");
+        redirect("/login");
     }
 
-    // 4) Alles OK → render de client-component met de user
     return <DashboardClient activeTab={activeTab} page={page} sub={sub} />;
 }

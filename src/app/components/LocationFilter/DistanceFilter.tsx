@@ -1,5 +1,5 @@
+//app/components/LocationFilter/DistanceFilter.tsx
 "use client";
-
 import React, { useCallback } from "react";
 
 type DistanceFilterProps = {

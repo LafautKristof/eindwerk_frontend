@@ -1,7 +1,6 @@
+//app/components/LocationFilter/CategoryFilter.tsx
 "use client";
-
 import React, { useCallback } from "react";
-
 export interface CategorySummary {
     id: number;
     name: string;

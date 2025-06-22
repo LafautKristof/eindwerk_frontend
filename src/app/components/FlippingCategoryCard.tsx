@@ -1,10 +1,11 @@
+//app/components/FlippingCategoryCard.tsx
 "use client";
 import { useState } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import Image from "next/image";
 import { Category } from "@/app/type";
 import { hexToRGBA } from "@/app/lib/color";
-import { useRouter } from "next/navigation";
+
 import { MapPin, Heart, MessageSquare, ImageIcon } from "lucide-react";
 import Link from "next/link";
 interface Props {
@@ -25,7 +26,6 @@ export default function FlippingCategoryCard({ category }: Props) {
                 animate={{ rotateY: flipped ? 180 : 0 }}
                 style={{ transformStyle: "preserve-3d" }}
             >
-                {/* Front */}
                 <div className="absolute w-full h-full backface-hidden bg-white dark:bg-gray-800 border rounded-lg shadow-md overflow-hidden flex flex-col">
                     <div className="relative h-52 w-full">
                         <Image
@@ -42,13 +42,8 @@ export default function FlippingCategoryCard({ category }: Props) {
                     </div>
                 </div>
 
-                {/* Back */}
-                {/* Back */}
                 <div className="absolute w-full h-full backface-hidden rotate-y-180 border rounded-lg shadow-md overflow-hidden">
-                    {/* Vaste witte achtergrond */}
                     <div className="absolute inset-0 bg-white" />
-
-                    {/* Transparante kleurlaag met content */}
                     <div
                         className="absolute inset-0 z-10 flex flex-col justify-between p-4 text-center"
                         style={{ backgroundColor: bgRGBA }}

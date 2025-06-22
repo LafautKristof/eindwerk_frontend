@@ -1,6 +1,6 @@
-import { MouseEvent } from "react";
+//app//components/SocialShare.tsx
+
 import { toast } from "react-toastify";
-import { FaFacebook, FaWhatsapp, FaInstagram, FaTwitter } from "react-icons/fa";
 import Image from "next/image";
 
 interface SocialShareProps {
@@ -63,11 +63,11 @@ export function SocialShare({
                 >
                     <div className="bg-white rounded-2xl p-2">
                         <Image
-                            src="/500px-Facebook_f_logo_(2019).svg.png" // jouw lokale afbeelding of externe URL
+                            src="/500px-Facebook_f_logo_(2019).svg.png"
                             alt="Facebook logo"
                             width={60}
                             height={60}
-                            className="rounded" // optioneel voor styling
+                            className="rounded"
                         />
                     </div>
                 </button>
@@ -85,11 +85,11 @@ export function SocialShare({
                 >
                     <div className="bg-white rounded-2xl p-2">
                         <Image
-                            src="/WhatsApp_Logo_green.svg" // jouw lokale afbeelding of externe URL
+                            src="/WhatsApp_Logo_green.svg"
                             alt="Whatsapp logo"
                             width={60}
                             height={60}
-                            className="rounded" // optioneel voor styling
+                            className="rounded"
                         />
                     </div>
                 </button>
@@ -108,11 +108,11 @@ export function SocialShare({
                     {" "}
                     <div className="bg-white rounded-2xl p-2">
                         <Image
-                            src="/X_logo_2023.svg" // jouw lokale afbeelding of externe URL
+                            src="/X_logo_2023.svg"
                             alt="X logo"
                             width={60}
                             height={60}
-                            className="rounded" // optioneel voor styling
+                            className="rounded"
                         />
                     </div>
                 </button>
@@ -132,11 +132,11 @@ export function SocialShare({
                 >
                     <div className="bg-white rounded-2xl p-2">
                         <Image
-                            src="/500px-Instagram_logo_2022.svg.png" // jouw lokale afbeelding of externe URL
+                            src="/500px-Instagram_logo_2022.svg.png"
                             alt="Instagram logo"
                             width={60}
                             height={60}
-                            className="rounded bg-white " // optioneel voor styling
+                            className="rounded bg-white"
                         />
                     </div>
                 </button>

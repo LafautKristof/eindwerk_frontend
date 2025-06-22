@@ -1,9 +1,9 @@
+//app/components/Location/LocationDetailButton.tsx
 import { Location } from "../../type";
 import Link from "next/link";
 import Image from "next/image";
 import {
     Card,
-    CardAction,
     CardContent,
     CardDescription,
     CardHeader,
@@ -25,7 +25,6 @@ const LocationDetailButton: React.FC<LocationDetailButtonProps> = ({
             className="block h-full"
         >
             <Card className="relative h-full flex flex-col border rounded-lg overflow-hidden shadow-sm max-w-xs mx-auto">
-                {/* achtergrondlaag op basis van categorie-kleur */}
                 <div className="absolute inset-0 bg-white dark:bg-white z-0" />
                 <div
                     className="absolute inset-0 z-0"
@@ -33,8 +32,6 @@ const LocationDetailButton: React.FC<LocationDetailButtonProps> = ({
                         backgroundColor: bgRGBA,
                     }}
                 />
-
-                {/* inhoud erbovenop */}
                 <div className="relative z-10">
                     <CardHeader className="p-4 flex-none h-16">
                         <CardTitle className="text-lg leading-tight line-clamp-2 text-gray-900 dark:text-gray-900">

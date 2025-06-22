@@ -3,7 +3,6 @@
 import React from "react";
 import UsersClient from "@/app/components/Users/UsersClient";
 import UsersFilter from "@/app/components/Users/UsersFilter";
-import Link from "next/link";
 
 interface Props {
     searchParams: {
@@ -12,11 +11,10 @@ interface Props {
         [key: string]: string | undefined;
     };
 }
-export default async function UsersPage({
-    searchParams,
-}: {
+export default async function UsersPage(props: {
     searchParams: Promise<{ page?: string; limit?: string }>;
 }) {
+    const searchParams = await props.searchParams;
     const limit = parseInt((await searchParams).limit || "10", 10);
     const page = parseInt((await searchParams).page || "0", 10);
     const filters = Object.fromEntries(

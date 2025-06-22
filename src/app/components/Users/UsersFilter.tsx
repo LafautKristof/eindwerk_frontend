@@ -1,12 +1,11 @@
+// app/components/Users/UsersFilter.tsx
 "use client";
-
 import React, { useState, useCallback, useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import RoleFilter from "../UserFilter/RoleFilter";
 import NameFilter from "../UserFilter/NameFilter";
 import LimitPerPageFilter from "../UserFilter/LimitPerPageFilter";
 import SortAlphFilter from "../UserFilter/SortAlphFilter";
-import { useIsMobile } from "../../hooks/useIsMobile";
 import {
     Sheet,
     SheetTrigger,
@@ -23,7 +22,6 @@ interface UsersFilterProps {
 export default function UsersFilter({ initialFilters }: UsersFilterProps) {
     const router = useRouter();
     const searchParams = useSearchParams();
-    const isMobile = useIsMobile();
 
     const [sheetOpen, setSheetOpen] = useState(false);
     const [selectedRole, setSelectedRole] = useState<"all" | "admin" | "user">(
@@ -77,15 +75,13 @@ export default function UsersFilter({ initialFilters }: UsersFilterProps) {
                     <Button
                         variant="outline"
                         className="fixed bottom-4 left-1/2 transform -translate-x-1/2 z-50
-      bg-gradient-to-r from-rose-500 to-rose-700
-      text-white font-semibold px-6 py-3 rounded-full shadow-2xl
-      hover:scale-105 active:scale-95 transition-transform duration-200 animate-pulse"
+                    bg-gradient-to-r from-rose-500 to-rose-700
+                    text-white font-semibold px-6 py-3 rounded-full shadow-2xl
+                    hover:scale-105 active:scale-95 transition-transform duration-200 animate-pulse"
                     >
                         Filters
                     </Button>
                 </SheetTrigger>
-
-                {/* DIT is correct */}
                 <SheetPortal>
                     <SheetContent
                         side="bottom"

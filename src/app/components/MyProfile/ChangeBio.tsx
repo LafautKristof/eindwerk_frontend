@@ -1,10 +1,10 @@
+// src/components/MyProfile/ChangeBio.tsx
 "use client";
 
 import { useFormStatus } from "react-dom";
 import { Button } from "@/app/components/ui/button";
 import { Card, CardContent } from "@/app/components/ui/card";
 import { Label } from "@/app/components/ui/label";
-
 import { changeBio } from "@/app/actions/changeBio";
 import { useEffect, useState } from "react";
 import { useUser } from "@/app/context/UserContext";
@@ -46,8 +46,6 @@ const ChangeBio = () => {
                 <CardContent className="space-y-4">
                     <div className="space-y-2">
                         <Label htmlFor="bio">Bio</Label>
-
-                        {/* Editor toont content en bewaart het lokaal */}
                         <MobileEditor content={bio} setContent={setBio} />
                     </div>
                     <SubmitButton />

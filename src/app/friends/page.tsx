@@ -16,15 +16,11 @@ async function getFriendshipData() {
     if (!res.ok) {
         throw new Error("Kon vrienden niet ophalen");
     }
-
     return res.json();
 }
 
 export default async function FriendsPage() {
     const { accepted, incoming, outgoing } = await getFriendshipData();
-    // console.log("accepted", accepted);
-    // console.log("incoming", incoming);
-    // console.log("outgoing", outgoing);
 
     return (
         <>

@@ -4,10 +4,7 @@ import { useState, useRef, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useUser } from "@/app/context/UserContext";
-interface Props {
-    avatarSrc: string;
-    userName: string | null;
-}
+
 export default function AvatarMenu() {
     const { user, logout, loading } = useUser();
     const [menuOpen, setMenuOpen] = useState(false);
@@ -17,7 +14,6 @@ export default function AvatarMenu() {
         ? `${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${user.path_image_profile}`
         : "/guest_picture.png";
 
-    // Close on outside click
     useEffect(() => {
         const handler = (e: MouseEvent) => {
             if (ref.current && !ref.current.contains(e.target as Node)) {
@@ -27,14 +23,9 @@ export default function AvatarMenu() {
         document.addEventListener("mousedown", handler);
         return () => document.removeEventListener("mousedown", handler);
     }, []);
-    // console.log(
-    //     `${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${user?.path_image_profile}`
-    // );
-    // console.log("✅ user.path_image_profile:", user?.path_image_profile);
-    // console.log("✅ imageSrc:", imageSrc);
+
     return (
         <div ref={ref} className="relative">
-            {/* Trigger */}
             <button
                 onClick={() => setMenuOpen((o) => !o)}
                 className="w-20 h-20 rounded-full border-2 border-amber-800 hover:border-blue-500 transition-colors duration-200 bg-white flex items-center justify-center overflow-hidden focus:outline-none"
@@ -62,8 +53,6 @@ export default function AvatarMenu() {
                     />
                 )}
             </button>
-
-            {/* Dropdown kaartje */}
             {menuOpen && (
                 <div className="absolute top-0 right-full mr-2 w-48 bg-white text-black dark:bg-gray-800 dark:text-white rounded-lg shadow-lg border border-gray-200 dark:border-gray-700 z-50">
                     <nav className="flex flex-col p-4 space-y-2">
@@ -77,7 +66,7 @@ export default function AvatarMenu() {
                             onClick={() => setMenuOpen(false)}
                         >
                             <p className="text-black dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded px-2 py-1 transition-colors duration-200">
-                                Locations
+                                Locaties
                             </p>
                         </Link>
                         <Link
@@ -85,7 +74,7 @@ export default function AvatarMenu() {
                             onClick={() => setMenuOpen(false)}
                         >
                             <p className="text-black dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded px-2 py-1 transition-colors duration-200">
-                                Categories
+                                Categorieën
                             </p>
                         </Link>
 
@@ -104,11 +93,11 @@ export default function AvatarMenu() {
                                     onClick={() => setMenuOpen(false)}
                                 >
                                     <p className="text-black dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded px-2 py-1 transition-colors duration-200">
-                                        Mijn vrienden
+                                        Vrienden
                                     </p>
                                 </Link>
                                 <Link
-                                    href="/Ranking"
+                                    href="/ranking"
                                     onClick={() => setMenuOpen(false)}
                                 >
                                     <p className="text-black dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded px-2 py-1 transition-colors duration-200">

@@ -1,3 +1,4 @@
+// app/components/Friendship/RemoveFriendButton.tsx
 "use client";
 import { useFormStatus } from "react-dom";
 import { X } from "lucide-react";
@@ -5,7 +6,6 @@ import { X } from "lucide-react";
 const RemoveFriendButton = ({ size }: { size: "dashboard" | "full" }) => {
     const { pending } = useFormStatus();
 
-    // Variant voor dashboard (alleen icoon)
     if (size === "dashboard") {
         return (
             <button
@@ -36,7 +36,6 @@ const RemoveFriendButton = ({ size }: { size: "dashboard" | "full" }) => {
         );
     }
 
-    // Volledige knop (full)
     return (
         <button
             disabled={pending}

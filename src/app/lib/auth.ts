@@ -12,5 +12,5 @@ export async function getUserFromToken(token: string) {
     if (!res.ok) {
         throw new Error("Invalid token");
     }
-    return await res.json(); // je User-object
+    return await res.json();
 }

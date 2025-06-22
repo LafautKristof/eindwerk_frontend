@@ -5,6 +5,7 @@ import { revalidatePath } from "next/cache";
 export async function sendRequest(targetId: number): Promise<void> {
     // console.log("targetId", targetId);
     const { cookies } = await import("next/headers");
+    import("next/headers");
     const { revalidatePath } = await import("next/cache");
 
     const token = (await cookies()).get("auth_token")?.value;
@@ -27,6 +28,7 @@ export async function sendRequest(targetId: number): Promise<void> {
 export async function acceptRequest(friendshipId: number): Promise<void> {
     "use server";
     const { cookies } = await import("next/headers");
+    import("next/headers");
     const { revalidatePath } = await import("next/cache");
 
     const token = (await cookies()).get("auth_token")?.value;
@@ -46,6 +48,7 @@ export async function acceptRequest(friendshipId: number): Promise<void> {
 export async function declineRequest(friendshipId: number): Promise<void> {
     "use server";
     const { cookies } = await import("next/headers");
+    import("next/headers");
     const { revalidatePath } = await import("next/cache");
 
     const token = (await cookies()).get("auth_token")?.value;
@@ -67,6 +70,7 @@ export async function declineRequest(friendshipId: number): Promise<void> {
 export async function cancelRequest(friendshipId: number): Promise<void> {
     "use server";
     const { cookies } = await import("next/headers");
+    import("next/headers");
     const { revalidatePath } = await import("next/cache");
 
     const token = (await cookies()).get("auth_token")?.value;

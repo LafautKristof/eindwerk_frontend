@@ -2,13 +2,10 @@
 "use client";
 
 import { useUser } from "../context/UserContext";
-import { useRouter } from "next/navigation";
 
 export function Navbar() {
     const { user, loading } = useUser();
-
     if (loading) return <nav className="p-4 bg-gray-100">Loading…</nav>;
-
     return (
         <header className="p-4 bg-gray-100 flex justify-between items-center">
             <h1 className="text-xl font-bold">Mijn App</h1>

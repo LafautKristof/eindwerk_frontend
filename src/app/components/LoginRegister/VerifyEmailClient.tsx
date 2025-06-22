@@ -1,10 +1,9 @@
+//app/components/VerifyEmailClient.tsx
 "use client";
 import { useEffect, useState } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { Card, CardContent } from "@/app/components/ui/card";
 import { Button } from "@/app/components/ui/button";
-import { Label } from "@/app/components/ui/label";
-import { Input } from "@/app/components/ui/input";
 const VerifyEmailClient = () => {
     const params = useSearchParams();
     const router = useRouter();
@@ -25,7 +24,7 @@ const VerifyEmailClient = () => {
             .catch(() => setStatus("error"))
             .finally(() => {
                 if (status === "success") {
-                    setTimeout(() => router.push("/authenticatepage"), 2000);
+                    setTimeout(() => router.push("/login"), 2000);
                 }
             });
     }, [token, router]);
@@ -33,9 +32,9 @@ const VerifyEmailClient = () => {
         if (status === "success") {
             const timeout = setTimeout(() => {
                 router.push("/login");
-            }, 3000); // 3 seconden wachten
+            }, 3000);
 
-            return () => clearTimeout(timeout); // clean-up
+            return () => clearTimeout(timeout);
         }
     }, [status, router]);
     return (

@@ -1,3 +1,4 @@
+//app/components/Dashboard/FriendsTab.tsx
 import PaginationButtons from "@/app/components/Dashboard/PaginationButton";
 import {
     handleAcceptRequest,
@@ -10,6 +11,7 @@ import AcceptFriendButton from "../Friendship/AcceptFriendButton";
 import DeclineFriendButton from "../Friendship/DeclineFriendButton";
 import UndoRequestButton from "../Friendship/UndoRequestButton";
 import Link from "next/link";
+import Image from "next/image";
 
 type Friend = {
     friendship_id?: number;
@@ -67,15 +69,14 @@ const FriendsTab = ({
         "accepted" | "incoming" | "outgoing",
         { title: string; description: string }
     >;
+    const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
     const renderList = (
         list: Friend[],
         type: "accepted" | "incoming" | "outgoing"
     ) =>
         list.length === 0 ? (
             <div className="flex flex-col items-center justify-center text-center p-6 bg-white dark:bg-zinc-900 rounded-xl shadow-md border border-zinc-200 dark:border-zinc-700">
-                <div className="mb-4 text-5xl text-blue-500 dark:text-blue-400">
-                    {/* Je kan hier eventueel een icoon plaatsen per type */}
-                </div>
+                <div className="mb-4 text-5xl text-blue-500 dark:text-blue-400"></div>
 
                 <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">
                     {emptyTextContent[type].title}
@@ -101,11 +102,14 @@ const FriendsTab = ({
                     >
                         <Link href={`profile/${friend.id}`}>
                             <div className="flex items-center gap-3">
-                                <img
+                                <Image
                                     src={
-                                        friend.path_image_profile ||
-                                        "/guest_picture.png"
+                                        friend.path_image_profile
+                                            ? `${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${friend.path_image_profile}`
+                                            : "/guest_picture.png"
                                     }
+                                    width={40}
+                                    height={40}
                                     alt={friend.name}
                                     className="w-10 h-10 rounded-full border-2 border-purple-500 object-cover"
                                 />

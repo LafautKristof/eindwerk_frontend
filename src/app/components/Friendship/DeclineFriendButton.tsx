@@ -1,3 +1,4 @@
+//app//components//Friendship//DeclineFriendButton.tsx
 "use client";
 import { useFormStatus } from "react-dom";
 import { X } from "lucide-react";

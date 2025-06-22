@@ -1,3 +1,4 @@
+// app/components/Location/LocationClient.tsx
 "use client";
 
 import dynamic from "next/dynamic";
@@ -13,11 +14,9 @@ import {
     SheetContent,
     SheetHeader,
     SheetTitle,
-    SheetClose,
 } from "@/app/components/ui/sheet";
 import { Button } from "../ui/button";
 import { VisuallyHidden } from "@radix-ui/react-visually-hidden";
-import { useIsMobile } from "../../hooks/useIsMobile";
 const LocationMap = dynamic(() => import("./LocationMap"), {
     ssr: false,
 });
@@ -34,7 +33,6 @@ export default function LocationsClient({
     const { user, loading } = useUser();
     const { location: userLocation } = useLocation();
     const [sheetOpen, setSheetOpen] = useState(false);
-    const isMobile = useIsMobile();
 
     const [selectedCategory, setSelectedCategory] = useState<number | null>(
         null
@@ -146,16 +144,16 @@ export default function LocationsClient({
                     <Button
                         variant="outline"
                         className={`
-        pointer-events-auto
-        bg-gradient-to-r from-rose-500 to-rose-700
-        text-white font-semibold
-        px-6 py-3
-        rounded-full
-        shadow-2xl
-        hover:scale-105 active:scale-95
-        transition-transform duration-200
-        animate-pulse
-      `}
+                                pointer-events-auto
+                                bg-gradient-to-r from-rose-500 to-rose-700
+                                text-white font-semibold
+                                px-6 py-3
+                                rounded-full
+                                shadow-2xl
+                                hover:scale-105 active:scale-95
+                                transition-transform duration-200
+                                animate-pulse
+                                              `}
                     >
                         Filters
                     </Button>

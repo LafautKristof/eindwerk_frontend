@@ -1,3 +1,4 @@
+// app/components/Friendship/FriendshipActionsButton.tsx
 "use client";
 import {
     handleSendRequest,
@@ -11,12 +12,6 @@ import UndoRequestButton from "./UndoRequestButton";
 import AcceptFriendButton from "./AcceptFriendButton";
 import DeclineFriendButton from "./DeclineFriendButton";
 import RemoveFriendButton from "./RemoveFriendButton";
-import { useUser } from "@/app/context/UserContext";
-interface FriendshipLists {
-    incoming: Array<{ id: number; user: { id: number } }>;
-    outgoing: Array<{ id: number; friend: { id: number } }>;
-    accepted: Array<{ id: number; user: { id: number } }>;
-}
 
 interface Props {
     status: "self" | "none" | "incoming" | "outgoing" | "accepted";

@@ -1,3 +1,4 @@
+//app/components/CategorieDetailButton.tsx
 "use client";
 import Link from "next/link";
 import { Category } from "../type";
@@ -65,7 +66,6 @@ const CategorieDetailButton: React.FC<CategorieDetailButtonProps> = ({
                                 </div>
                             </CardContent>
                             <CardDescription className="px-4 py-2 text-sm text-gray-800 flex-grow">
-                                {/* als lengt langer is dan 50 =<... */}
                                 {category.description.length > 50
                                     ? category.description.substring(0, 50) +
                                       "..."

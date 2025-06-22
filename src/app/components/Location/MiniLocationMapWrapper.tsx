@@ -1,9 +1,9 @@
+// app/components/Location/MiniLocationMapWrapper.tsx
 "use client";
 
 import dynamic from "next/dynamic";
 import type { Location } from "@/app/type";
 
-// Dynamisch importeren met SSR uit
 const LocationMap = dynamic(() => import("./LocationMap"), {
     ssr: false,
 });

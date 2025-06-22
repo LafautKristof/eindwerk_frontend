@@ -1,3 +1,4 @@
+//app/hooks/useUserCheckins.ts
 import { useState, useEffect, useCallback } from "react";
 
 interface UseUserCheckinsResult {
@@ -32,7 +33,6 @@ export function useUserCheckins(): UseUserCheckinsResult {
         }
     }, []);
 
-    // Fetch on mount and allow refetch
     useEffect(() => {
         load();
     }, [load]);

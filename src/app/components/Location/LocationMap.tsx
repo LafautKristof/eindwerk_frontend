@@ -1,7 +1,5 @@
 // app/components/LocationMap.tsx
-
 "use client";
-
 import "leaflet/dist/leaflet.css";
 import "leaflet-defaulticon-compatibility";
 import "leaflet-defaulticon-compatibility/dist/leaflet-defaulticon-compatibility.css";
@@ -134,9 +132,6 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({
         superclusterIndex.current = index;
     }, [geoJSONFeatures.current.length]);
 
-    //
-    // ─── 3. ClusteringLayer Component ───────────────────────────────────────
-    //
     const ClusteringLayer: React.FC = () => {
         useEffect(() => {
             const handlePopupClick = (e: MouseEvent) => {
@@ -198,17 +193,17 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({
                     const size = Math.min(50 + pointCount, 60);
 
                     const html = `<div style="
-            width: ${size}px;
-            height: ${size}px;
-            line-height: ${size}px;
-            background-color: ${color};
-            border-radius: 50%;
-            border: 2px solid #fff;
-            color: #fff;
-            font-size: 14px;
-            font-weight: bold;
-            text-align: center;
-          ">${pointCount}</div>`;
+                        width: ${size}px;
+                        height: ${size}px;
+                        line-height: ${size}px;
+                        background-color: ${color};
+                        border-radius: 50%;
+                        border: 2px solid #fff;
+                        color: #fff;
+                        font-size: 14px;
+                        font-weight: bold;
+                        text-align: center;
+                    ">${pointCount}</div>`;
 
                     const marker = L.marker([lat, lon], {
                         icon: L.divIcon({
@@ -234,43 +229,43 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({
                     const icon = getCustomIcon(color);
 
                     const popupHtml = `
-  <div 
-    class="popup-wrapper cursor-pointer p-2 w-[200px] rounded bg-white dark:bg-gray-800 text-black dark:text-white"
-    data-location-id="${props.id}"
-  >
-    <h3 class="text-lg font-bold leading-tight mb-2 break-words">
-      ${props.name}
-    </h3>
-    <div class="flex items-start gap-2">
-  ${
-      props.photo
-          ? `<div class="w-20 h-20 flex-shrink-0 overflow-hidden rounded">
-           <img 
-             src="${BASE_URL}/storage/${props.photo}" 
-             alt="${props.name}" 
-             class="w-full h-full object-cover align-top" />
-         </div>`
-          : ""
-  }
-  <div class="flex-1 flex items-start">
-    <p class="text-xs text-gray-600 dark:text-gray-300 break-words max-h-20 overflow-hidden leading-snug">
-      ${truncate(props.description, 100)}
-    </p>
-  </div>
-</div>
-    <div class="flex justify-center items-center text-xs text-gray-500 dark:text-gray-400 space-x-4 mt-2">
-      <div class="flex items-center gap-1">${commentSvg} ${
+                                <div 
+                                    class="popup-wrapper cursor-pointer p-2 w-[200px] rounded bg-white dark:bg-gray-800 text-black dark:text-white"
+                                    data-location-id="${props.id}"
+                                >
+                                    <h3 class="text-lg font-bold leading-tight mb-2 break-words">
+                                    ${props.name}
+                                    </h3>
+                                    <div class="flex items-start gap-2">
+                                ${
+                                    props.photo
+                                        ? `<div class="w-20 h-20 flex-shrink-0 overflow-hidden rounded">
+                                        <img 
+                                            src="${BASE_URL}/storage/${props.photo}" 
+                                            alt="${props.name}" 
+                                            class="w-full h-full object-cover align-top" />
+                                        </div>`
+                                        : ""
+                                }
+                                <div class="flex-1 flex items-start">
+                                    <p class="text-xs text-gray-600 dark:text-gray-300 break-words max-h-20 overflow-hidden leading-snug">
+                                    ${truncate(props.description, 100)}
+                                    </p>
+                                </div>
+                                </div>
+                                    <div class="flex justify-center items-center text-xs text-gray-500 dark:text-gray-400 space-x-4 mt-2">
+                                    <div class="flex items-center gap-1">${commentSvg} ${
                         props.reviews_count
                     }</div>
-      <div class="flex items-center gap-1">${thumbsUpSvg} ${
+                                    <div class="flex items-center gap-1">${thumbsUpSvg} ${
                         props.likes_count
                     }</div>
-      <div class="flex items-center gap-1">${checkSvg} ${
+                                    <div class="flex items-center gap-1">${checkSvg} ${
                         props.checkins_count
                     }</div>
-    </div>
-  </div>
-`;
+                                    </div>
+                                </div>
+                                `;
                     const marker = L.marker([lat, lon], { icon });
                     marker.bindPopup(popupHtml);
 
@@ -318,12 +313,10 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({
             <div className="h-full w-full">
                 <MapContainer
                     key={mapKey}
-                    // center={DEFAULT_CENTER}
-                    // zoom={DEFAULT_ZOOM}
-                    dragging={!isMobile} // kaarten pannen alleen op desktop
+                    dragging={!isMobile}
                     touchZoom={!isMobile}
-                    doubleClickZoom={!isMobile} // touch-zoom alleen op desktop
-                    scrollWheelZoom={!isMobile} // muis-scroll alleen op desktop
+                    doubleClickZoom={!isMobile}
+                    scrollWheelZoom={!isMobile}
                     maxZoom={17}
                     minZoom={7}
                     style={{ touchAction: "pan-y" }}
@@ -351,9 +344,7 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({
                             eventHandlers={{
                                 click: () =>
                                     router.push(
-                                        user
-                                            ? `/profile/${user.id}`
-                                            : "/authenticatepage"
+                                        user ? `/profile/${user.id}` : "/login"
                                     ),
                             }}
                         />

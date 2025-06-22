@@ -1,5 +1,5 @@
+//app/components/PhotoModalGallery.tsx
 "use client";
-
 import Image from "next/image";
 
 interface Props {
@@ -26,7 +26,7 @@ export default function PhotoModalGallery({ photo, onClose }: Props) {
                 <button
                     className="absolute top-4 right-4 z-50 text-white text-3xl font-bold animate-bounce"
                     onClick={(e) => {
-                        e.stopPropagation(); // voorkomt dat klik op X ook de hele modal sluit
+                        e.stopPropagation();
                         onClose();
                     }}
                 >

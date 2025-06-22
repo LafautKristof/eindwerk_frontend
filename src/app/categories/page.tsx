@@ -1,6 +1,5 @@
 // app/categories/page.tsx
 
-import CategorieDetailButton from "../components/CategorieDetailButton";
 import type { Category } from "@/app/type";
 export const dynamic = "force-dynamic";
 import FlippingCategoryCard from "../components/FlippingCategoryCard";
@@ -15,7 +14,6 @@ export default async function CategoriesPage() {
     }
 
     const categories: Category[] = await res.json();
-    // console.log("categories", categories);
     return (
         <div className="min-h-screen mb-30 mt-6">
             <div className="max-w-4xl text-center mx-auto  mt-8 mb-12 px-4">

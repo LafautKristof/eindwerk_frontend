@@ -1,3 +1,4 @@
+//app/components/PhotoModalTrigger.tsx
 "use client";
 
 import { useEffect, useState } from "react";
@@ -22,7 +23,7 @@ export default function PhotoModalTrigger({ location }: Props) {
         }
 
         return () => {
-            document.body.classList.remove("modal-open"); // cleanup
+            document.body.classList.remove("modal-open");
         };
     }, [open]);
 

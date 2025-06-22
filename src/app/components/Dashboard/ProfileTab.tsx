@@ -1,13 +1,8 @@
+// app/components/Dashboard/ProfileTab.tsx
 import Image from "next/image";
 import Link from "next/link";
 import { Pencil, Trophy } from "lucide-react";
-import {
-    MapPin,
-    Heart,
-    MessageSquare,
-    ImageIcon,
-    ThumbsUp,
-} from "lucide-react";
+import { MapPin, MessageSquare, ImageIcon, ThumbsUp } from "lucide-react";
 import { Achievements } from "@/app/type";
 
 type Props = {
@@ -32,9 +27,7 @@ const ProfileTab = async ({ user }: Props) => {
     return (
         <>
             <section className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 mb-6 relative max-w-xl mx-auto">
-                {/* Bewerken link rechtsboven */}
                 <div className="relative flex flex-col items-center justify-center bg-white dark:bg-gray-900 rounded-2xl shadow-lg p-6 mt-4 mb-6 w-full max-w-md mx-auto border border-zinc-200 dark:border-zinc-700">
-                    {/* Bewerken-knop */}
                     <div className="absolute top-4 right-4">
                         <Link
                             href="/dashboard/edit"
@@ -44,12 +37,10 @@ const ProfileTab = async ({ user }: Props) => {
                         </Link>
                     </div>
 
-                    {/* Gebruikersnaam */}
                     <h1 className="text-2xl font-bold text-blue-600 dark:text-blue-400 mb-4">
                         {user?.name}
                     </h1>
 
-                    {/* Puntenbadge */}
                     <div className="inline-flex items-center justify-center rounded-full bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white text-3xl md:text-4xl font-bold shadow-lg w-24 h-24 md:w-32 md:h-32">
                         {user?.points ? (
                             <span className="text-center">{user.points}</span>
@@ -60,7 +51,7 @@ const ProfileTab = async ({ user }: Props) => {
 
                     <p className="mt-2 text-muted-foreground">Punten</p>
                 </div>
-                {/* Profiel info */}
+
                 <div className="flex flex-col landscape:flex-row items-center justify-center text-center  gap-4">
                     <div
                         className="text-gray-800  dark:text-gray-100 max-w-sm prose prose-sm dark:prose-invert"
@@ -72,7 +63,6 @@ const ProfileTab = async ({ user }: Props) => {
             </section>
             <section className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 mb-6 relative max-w-xl mx-auto">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-6">
-                    {/* Check-ins */}
                     <div className="flex flex-col items-center">
                         <MapPin
                             className={`w-6 h-6 mb-1 ${
@@ -89,7 +79,6 @@ const ProfileTab = async ({ user }: Props) => {
                         </span>
                     </div>
 
-                    {/* Likes */}
                     <div className="flex flex-col items-center">
                         <ThumbsUp
                             className={`w-5 h-5 transition-colors duration-150 ${
@@ -102,7 +91,6 @@ const ProfileTab = async ({ user }: Props) => {
                         <span className="text-xs">Likes</span>
                     </div>
 
-                    {/* Reviews */}
                     <div className="flex flex-col items-center">
                         <MessageSquare
                             className={`w-6 h-6 mb-1 ${
@@ -119,7 +107,6 @@ const ProfileTab = async ({ user }: Props) => {
                         </span>
                     </div>
 
-                    {/* Photos */}
                     <div className="flex flex-col items-center">
                         <ImageIcon
                             className={`w-6 h-6 mb-1 ${
@@ -154,9 +141,9 @@ const ProfileTab = async ({ user }: Props) => {
             </section>
             <section className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 mb-6 relative max-w-xl mx-auto">
                 <h2 className="text-2xl font-semibold mb-4">Achievements</h2>{" "}
-                {user?.achievements.map((achievement) => (
+                {user?.achievements.map((achievement, index) => (
                     <div
-                        key={achievement.id}
+                        key={`${achievement.id}-${index}`}
                         className="flex items-center gap-4 mb-4"
                     >
                         <Image

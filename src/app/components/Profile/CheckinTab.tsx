@@ -1,3 +1,4 @@
+//app/components/Profile/CheckinTab.tsx
 "use client";
 import React, { useState } from "react";
 
@@ -50,7 +51,6 @@ const CheckinTab = ({ checkins, currentPage }: Props) => {
     return (
         <>
             <div className="flex flex-col landscape:flex-row gap-4 mb-12">
-                {/* Linkerkant: lijst met locaties */}
                 <div className="w-full landscape:w-1/2">
                     <h2 className="text-lg font-semibold mb-2 text-center">
                         Locaties
@@ -82,7 +82,6 @@ const CheckinTab = ({ checkins, currentPage }: Props) => {
                     </ul>
                 </div>
 
-                {/* Rechterkant: Kaart */}
                 <div className="w-full landscape:w-1/2">
                     <h2 className="text-lg font-semibold text-center mb-2">
                         Kaart

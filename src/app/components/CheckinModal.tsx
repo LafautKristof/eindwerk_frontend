@@ -1,3 +1,4 @@
+// app/components/CheckinModal.tsx
 import { useState, useRef, useEffect, FormEvent } from "react";
 import { toast } from "react-toastify";
 import { Modal } from "./Modal";
@@ -5,7 +6,6 @@ import { MdCameraswitch, MdBlurOn } from "react-icons/md";
 import { IoStar, IoStarOutline } from "react-icons/io5";
 import { useUser } from "../context/UserContext";
 import { SocialShare } from "./SocialShare";
-import dynamic from "next/dynamic";
 import MobileEditor from "./MobileEditor";
 
 interface CheckinModalProps {
@@ -37,7 +37,6 @@ export function CheckinModal({
         "environment"
     );
 
-    // Steps: 1=photo,2=comment,3=rating,4=success
     const [step, setStep] = useState(1);
 
     useEffect(() => {
@@ -79,7 +78,6 @@ export function CheckinModal({
             if (ctx) ctx.drawImage(video, 0, 0);
             canvas.toBlob((b) => {
                 if (b) {
-                    // console.log("📸 Foto genomen", b);
                     setPhotoBlob(b);
                 } else {
                     console.error("⚠️ Kon geen foto maken.");
@@ -127,10 +125,7 @@ export function CheckinModal({
                       });
             formData.set("photo", file);
         }
-        // console.log("➡️ FormData inhoud:");
-        for (let [key, val] of formData.entries()) {
-            // console.log(`${key}:`, val);
-        }
+
         try {
             const res = await fetch("/api/checkin", {
                 method: "POST",
@@ -191,7 +186,6 @@ export function CheckinModal({
                                     Opnieuw
                                 </button>
                             )}
-                            {/* Sluitknop */}
                             <button
                                 type="button"
                                 onClick={onClose}
@@ -202,7 +196,6 @@ export function CheckinModal({
                             </button>
 
                             <div className="relative w-full h-full">
-                                {/* Foto of video */}
                                 {photoBlob ? (
                                     <img
                                         src={URL.createObjectURL(photoBlob)}
@@ -218,8 +211,6 @@ export function CheckinModal({
                                         className="w-full h-full object-cover"
                                     />
                                 )}
-
-                                {/* Foto nemen */}
                                 {!photoBlob && (
                                     <button
                                         type="button"
@@ -229,8 +220,6 @@ export function CheckinModal({
                                         <MdBlurOn size={28} />
                                     </button>
                                 )}
-
-                                {/* Verder-knop verplaatst naar rechtsonder op de foto */}
                                 <button
                                     type="button"
                                     onClick={() => {
@@ -248,8 +237,6 @@ export function CheckinModal({
                                     Verder
                                 </button>
                             </div>
-
-                            {/* Verder-knop rechtsonder blijft */}
                         </div>
                     )}
 
@@ -363,12 +350,11 @@ export function CheckinModal({
                                     </p>
                                 </div>
 
-                                {/* Sluiten knop positioneert zich afhankelijk van oriëntatie */}
                                 <div
                                     className="
-      w-full flex justify-center
-       fixed bottom-4
-      landscape:absolute landscape:bottom-[-16px]
+                                    w-full flex justify-center
+                                    fixed bottom-4
+                                    landscape:absolute landscape:bottom-[-16px]
     "
                                 >
                                     <button

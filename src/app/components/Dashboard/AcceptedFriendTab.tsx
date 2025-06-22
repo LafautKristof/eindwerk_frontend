@@ -1,3 +1,4 @@
+//app/components/Dashboard/AcceptedFriendTab.tsx
 import Image from "next/image";
 import { handleRemoveFriend } from "@/app/actions/friendships";
 import { useUser } from "@/app/context/UserContext";
@@ -5,7 +6,6 @@ import { useState } from "react";
 
 const AcceptedFriendTab = () => {
     const { user } = useUser();
-    const [openConfirmId, setOpenConfirmId] = useState<number | null>(null);
 
     return (
         <div className="grid grid-cols-3 sm:grid-cols-5 md:grid-cols-6 gap-2 pt-4">

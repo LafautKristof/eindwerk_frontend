@@ -1,3 +1,4 @@
+// src/components/MyProfile/ChangePicture.tsx
 "use client";
 
 import React, { useState, useEffect, ChangeEvent } from "react";
@@ -76,12 +77,9 @@ export default function ChangePicture() {
     return (
         <form onSubmit={handleSubmit}>
             <Card className="w-full sm:max-w-md h-[500px] p-6 shadow-lg border border-pink-500 dark:border-blue-400 rounded-2xl">
-                {/* Titel bovenaan */}
                 <h2 className="text-2xl font-bold mb-4 text-center">
                     Profielfoto wijzigen
                 </h2>
-
-                {/* Inhoud verticaal gecentreerd */}
                 <div className="flex flex-col justify-center items-center h-[calc(100%-2.5rem)]">
                     <CardContent className="space-y-6 w-full">
                         <div className="flex items-center space-x-4">

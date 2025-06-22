@@ -1,9 +1,10 @@
+//app/components/FlippingPhotoCard.tsx
 "use client";
 
 import { useState } from "react";
 import { motion } from "framer-motion";
 import Image from "next/image";
-import { Star, MessageSquare, MapPin, Camera } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { hexToRGBA } from "@/app/lib/color";
 import { Photo } from "@/app/type";
 import StarRating from "./StarRating";
@@ -28,7 +29,6 @@ export default function FlippingPhotoCard({ photo }: Props) {
                 animate={{ rotateY: flipped ? 180 : 0 }}
                 style={{ transformStyle: "preserve-3d" }}
             >
-                {/* Front */}
                 <div className="absolute w-full h-full backface-hidden rounded-lg overflow-hidden">
                     <div className="relative h-full w-full">
                         <Image
@@ -39,13 +39,9 @@ export default function FlippingPhotoCard({ photo }: Props) {
                         />
                     </div>
                 </div>
-
-                {/* Back */}
                 <div className="absolute w-full h-full backface-hidden rotate-y-180 border rounded-lg shadow-md overflow-hidden">
-                    {/* Neutrale achtergrondlaag */}
                     <div className="absolute inset-0 bg-white/70 dark:bg-gray-900/80" />
 
-                    {/* Content met transparante kleurlaag */}
                     <div
                         className="absolute inset-0 z-10 flex flex-col p-4 text-sm text-gray-900 dark:text-white"
                         style={{
@@ -55,7 +51,6 @@ export default function FlippingPhotoCard({ photo }: Props) {
                             ),
                         }}
                     >
-                        {/* Bovenkant */}
                         <div className="flex items-center gap-2 mb-2">
                             <MapPin className="w-4 h-4" />
                             <span className="text-base font-semibold">
@@ -63,7 +58,6 @@ export default function FlippingPhotoCard({ photo }: Props) {
                             </span>
                         </div>
 
-                        {/* Midden: Review gecentreerd */}
                         {photo.review && (
                             <div className="flex-1 flex items-center justify-center">
                                 <div className="prose prose-sm dark:prose-invert text-center max-w-xs">
@@ -76,7 +70,6 @@ export default function FlippingPhotoCard({ photo }: Props) {
                             </div>
                         )}
 
-                        {/* Onderkant: Rating + Datum */}
                         <div className="flex items-center justify-between text-xs mt-2">
                             {photo.rating !== undefined && (
                                 <div className="flex items-center gap-1">
@@ -98,7 +91,6 @@ export default function FlippingPhotoCard({ photo }: Props) {
                     </div>
                 </div>
 
-                {/* Modal bij klik op icoontje */}
                 {openModal && (
                     <PhotoModal
                         photo={photo.url}

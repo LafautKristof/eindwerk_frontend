@@ -1,8 +1,9 @@
+//app/components/Ranking/PodiumSpot.tsx
 "use client";
 import type { User } from "@/app//type";
 import Image from "next/image";
 import { motion } from "framer-motion";
-
+import Link from "next/link";
 const PodiumSpot = ({
     user,
     position,
@@ -24,17 +25,22 @@ const PodiumSpot = ({
             <p className="absolute top-1 left-1 text-white font-bold text-sm">
                 {position}
             </p>
-            <Image
-                src={
-                    user.path_image_profile
-                        ? `${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${user.path_image_profile}`
-                        : "/guest_picture.png"
-                }
-                alt={user.name}
-                width={60}
-                height={60}
-                className="rounded-full border-2 border-white -mb-6"
-            />
+            <Link
+                href={`/profile/${user.id}`}
+                className="w-[60px] h-[60px] rounded-full border-2 border-white overflow-hidden -mb-6"
+            >
+                <Image
+                    src={
+                        user.path_image_profile
+                            ? `${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${user.path_image_profile}`
+                            : "/guest_picture.png"
+                    }
+                    alt={user.name}
+                    width={60}
+                    height={60}
+                    className="w-full h-full object-cover"
+                />
+            </Link>
         </div>
         <div className="text-center mt-8 font-medium">{user.name}</div>
         <div className="text-sm text-gray-500">⭐ {user.points}</div>

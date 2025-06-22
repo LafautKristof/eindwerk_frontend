@@ -1,3 +1,4 @@
+//app/components/Dashboard/PaginationButton.tsx
 type PaginationProps = {
     currentPage: number;
     lastPage: number;

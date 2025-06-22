@@ -57,7 +57,6 @@ export default function ProximityNotifier() {
                     locatie={{ id: locatie.id, name: locatie.name }}
                     onClose={() => setModalOpen(false)}
                     onCheckin={() => {
-                        toast.success("Check-in geregistreerd ✅");
                         refetch();
                         setModalOpen(false);
                     }}

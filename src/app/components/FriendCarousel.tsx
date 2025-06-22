@@ -1,7 +1,5 @@
+// app/components/FriendCarousel.tsx
 import * as React from "react";
-
-import UserItem from "./UserItem";
-
 import {
     Carousel,
     CarouselContent,
@@ -16,9 +14,7 @@ export function FriendCarousel({ friends }: { friends: Friend[] }) {
         <Carousel className="w-full">
             <CarouselContent className="grid grid-rows-2 grid-flow-col auto-cols-[200px] gap-4">
                 {friends.map((user) => (
-                    <CarouselItem key={user.id}>
-                        {/* <UserItem user={user} /> */}
-                    </CarouselItem>
+                    <CarouselItem key={user.id}></CarouselItem>
                 ))}
             </CarouselContent>
             <CarouselPrevious className="absolute left-2 top-1/2 -translate-y-1/2" />

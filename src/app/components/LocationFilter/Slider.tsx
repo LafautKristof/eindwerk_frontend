@@ -1,3 +1,4 @@
+// app/components/LocationFilter/Slider.tsx
 import * as Slider from "@radix-ui/react-slider";
 
 type SliderRangeProps = {

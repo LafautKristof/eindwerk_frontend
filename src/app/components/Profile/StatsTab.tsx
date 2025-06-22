@@ -1,4 +1,4 @@
-import { Stats } from "fs";
+//app/components/Profile/StatsTab.tsx
 import Badge from "@/app/components/Badge";
 import { Achievements } from "@/app/type";
 import Image from "next/image";
@@ -72,9 +72,9 @@ const StatsTab = async ({ profile }: Props) => {
             </div>
             <section className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 mb-6 relative max-w-xl mx-auto">
                 <h2 className="text-2xl font-semibold mb-4">Achievements</h2>
-                {profile?.achievements.map((achievement) => (
+                {profile?.achievements.map((achievement, index) => (
                     <div
-                        key={achievement.id}
+                        key={achievement.id + index}
                         className="flex items-center gap-4 mb-4"
                     >
                         <Image

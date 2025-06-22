@@ -1,26 +1,14 @@
 // app/locations/[id]/page.tsx
-
 import type { Metadata } from "next";
 import type { Location, Photo } from "../../type";
 import Link from "next/link";
 import Reviews from "../../components/Reviews";
-import Head from "next/head";
-import BackButton from "@/app/components/BackButton";
-import dynamic from "next/dynamic";
 import PhotoModalTrigger from "@/app/components/PhotoModalTrigger";
 import LocationMap from "@/app/components/Location/MiniLocationMapWrapper";
-import {
-    FaMapMarkerAlt,
-    FaRegComment,
-    FaThumbsUp,
-    FaCheck,
-} from "react-icons/fa";
-
 import PhotoCarousel from "@/app/components/PhotoCarousel";
 import LikeForm from "@/app/components/LikeForm";
 import { cookies } from "next/headers";
 import { MapPin, Heart, MessageSquare, ImageIcon } from "lucide-react";
-import PhotoModal from "@/app/components/PhotoModal";
 
 interface PageParams {
     id: string;
@@ -31,15 +19,11 @@ export async function generateMetadata({
 }: {
     params: Promise<PageParams>;
 }): Promise<Metadata> {
-    // 1) Wacht op params
     const { id } = await paramsPromise;
-
-    // 2) Fetch data
     const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/locations/${id}/full`,
         { cache: "no-store" }
     );
-
     if (!res.ok) {
         return {
             title: "Locatie niet gevonden",
@@ -190,8 +174,6 @@ export default async function LocationDetailPage({
             <section className="max-w-3xl mx-auto p-4 pb-20 space-y-6">
                 {location && <PhotoModalTrigger location={location} />}
             </section>
-
-            {/* map */}
 
             <section className="hide-when-modal">
                 <LocationMap

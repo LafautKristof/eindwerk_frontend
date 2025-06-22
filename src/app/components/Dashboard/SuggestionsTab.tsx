@@ -1,3 +1,4 @@
+//app/components/Dashboard/SuggestionsTab.tsx
 import type { Location } from "@/app/type";
 import { Fa1, Fa2, Fa3, Fa4, Fa5, Fa6 } from "react-icons/fa6";
 

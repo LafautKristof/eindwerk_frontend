@@ -1,3 +1,4 @@
+//app/components/Profile/FriendsTab.tsx
 "use client";
 import Image from "next/image";
 import { Friend, PaginationLink } from "@/app/type";

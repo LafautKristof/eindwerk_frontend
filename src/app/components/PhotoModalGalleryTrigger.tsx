@@ -1,3 +1,4 @@
+//app/components/PhotoModalGalleryTrigger.tsx
 "use client";
 
 import PhotoModalGallery from "./PhotoModalGallery";

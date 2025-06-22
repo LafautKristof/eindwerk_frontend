@@ -8,19 +8,12 @@ export const metadata = {
 };
 
 import "leaflet/dist/leaflet.css";
-
-import NavigationWrapper from "./components/Layout/NavigationWrapper";
 import React from "react";
-
 import "./globals.css";
 import UserProvider from "../app/context/UserContext";
 import { LocationProvider } from "./context/UserLocationContext";
 import { LocationListProvider } from "@/app/context/LocationListContext";
-import { ToastContainer } from "react-toastify";
-import { Navigation } from "lucide-react";
 import ProximityNotifier from "./components/ProximityNotifier";
-import dynamic from "next/dynamic";
-
 import ThemeToggler from "./components/Layout/ThemeToggler";
 import BackButton from "./components/BackButton";
 import CheckInButton from "./components/CheckinButton";
@@ -64,10 +57,9 @@ const RootLayout = async ({ children }: { children: React.ReactNode }) => {
                                             <ThemeToggler />
                                             <AvatarMenu />
                                         </div>
-                                        {/* <NavigationWrapper> */}
+
                                         <ProximityNotifier />
                                         {children}
-                                        {/* </NavigationWrapper> */}
                                     </LocationProvider>
                                 </LocationListProvider>
                             </NotificationsProvider>

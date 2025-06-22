@@ -1,3 +1,4 @@
+//app/components/MyProfile/ChangeFavorites.tsx
 "use client";
 import { Card, CardContent } from "@/app/components/ui/card";
 import { Label } from "@/app/components/ui/label";
@@ -47,13 +48,13 @@ export default function ChangeFavorites({
                                 onCheckedChange={() => toggle(cat.id)}
                                 required={false}
                                 className="
-    h-6 w-6 rounded border-2 border-pink-500
-    data-[state=checked]:bg-blue-500
-    data-[state=checked]:text-white
-    dark:data-[state=checked]:bg-blue-500
-    dark:data-[state=checked]:text-white
-    transition-all
-  "
+                                            h-6 w-6 rounded border-2 border-pink-500
+                                            data-[state=checked]:bg-blue-500
+                                            data-[state=checked]:text-white
+                                            dark:data-[state=checked]:bg-blue-500
+                                            dark:data-[state=checked]:text-white
+                                            transition-all
+                                        "
                             />
                             {cat.name}
                         </Label>

@@ -1,5 +1,5 @@
+//app/locationsgrid/page.tsx
 export const dynamic = "force-dynamic";
-import Link from "next/link";
 import type { Location } from "../type";
 import LocationDetailButton from "../components/Location/LocationDetailButton";
 import PaginationButtons from "../components/Dashboard/PaginationButton";
@@ -29,7 +29,6 @@ export default async function LocationsGridPage(props: PageProps) {
         throw new Error("Kon locaties niet pagineren");
     }
     const pagedResult: PagedResponse = await res.json();
-    console.log("Paged Result:", pagedResult);
     return (
         <div className="mx-auto px-4 py-8 max-w-screen-lg">
             <h1 className="text-4xl text-center font-extrabold bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-transparent bg-clip-text drop-shadow-md mb-4">
