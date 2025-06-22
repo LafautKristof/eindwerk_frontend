@@ -26,6 +26,9 @@ import BackButton from "./components/BackButton";
 import CheckInButton from "./components/CheckinButton";
 import AvatarMenu from "./components/Layout/AvatarMenu";
 import { ThemeProvider } from "./context/ThemeProvider";
+import { NotificationsProvider } from "./context/NotificationsProvider";
+import AchievementPopup from "./components/Layout/AchievementPopup";
+import FriendRequestPopup from "./components/Layout/FriendPopup";
 const RootLayout = async ({ children }: { children: React.ReactNode }) => {
     return (
         <html lang="nl" suppressHydrationWarning>
@@ -48,22 +51,26 @@ const RootLayout = async ({ children }: { children: React.ReactNode }) => {
                 >
                     <React.StrictMode>
                         <UserProvider>
-                            <LocationListProvider>
-                                <LocationProvider>
-                                    <CheckInButton />
-                                    <div className="fixed top-4 left-4 z-50 flex items-center gap-2">
-                                        <BackButton />
-                                    </div>
-                                    <div className="fixed top-4 right-4 z-50 flex items-center gap-2 ">
-                                        <ThemeToggler />
-                                        <AvatarMenu />
-                                    </div>
-                                    {/* <NavigationWrapper> */}
-                                    <ProximityNotifier />
-                                    {children}
-                                    {/* </NavigationWrapper> */}
-                                </LocationProvider>
-                            </LocationListProvider>
+                            <NotificationsProvider>
+                                <LocationListProvider>
+                                    <LocationProvider>
+                                        <CheckInButton />
+                                        <div className="fixed top-4 left-4 z-50 flex items-center gap-2">
+                                            <BackButton />
+                                        </div>
+                                        <div className="fixed top-4 right-4 z-50 flex items-center gap-2 ">
+                                            <AchievementPopup />
+                                            <FriendRequestPopup />
+                                            <ThemeToggler />
+                                            <AvatarMenu />
+                                        </div>
+                                        {/* <NavigationWrapper> */}
+                                        <ProximityNotifier />
+                                        {children}
+                                        {/* </NavigationWrapper> */}
+                                    </LocationProvider>
+                                </LocationListProvider>
+                            </NotificationsProvider>
                         </UserProvider>
                     </React.StrictMode>
                 </ThemeProvider>

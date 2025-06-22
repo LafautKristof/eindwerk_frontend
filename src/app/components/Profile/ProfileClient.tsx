@@ -121,9 +121,14 @@ const ProfileClient = async ({ activeTab, page, targetId }: Props) => {
          w-[clamp(200px,32vw,240px)]
       "
                     >
-                        <p className="text-gray-800 italic dark:text-gray-400">
-                            {profile?.bio || "Geen bio ingesteld."}
-                        </p>
+                        <div
+                            className="text-gray-800 dark:text-gray-400 prose dark:prose-invert max-w-none"
+                            dangerouslySetInnerHTML={{
+                                __html:
+                                    profile?.bio ||
+                                    "<p>Geen bio ingesteld.</p>",
+                            }}
+                        />
                     </div>
                 </div>
             </div>

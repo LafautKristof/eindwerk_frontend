@@ -1,9 +1,10 @@
+import React, { ReactNode } from "react";
 const Badge = ({
     icon,
     label,
     value,
 }: {
-    icon: string;
+    icon: ReactNode;
     label: string;
     value: number;
 }) => {

@@ -181,3 +181,12 @@ export type Message = {
     type: string;
     message: string;
 };
+
+export type Achievements = {
+    id: number;
+    title: string;
+    description: string;
+
+    icon_url: string;
+    seen: boolean;
+};

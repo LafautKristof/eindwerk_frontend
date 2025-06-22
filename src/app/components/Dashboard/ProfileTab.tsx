@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Pencil } from "lucide-react";
+import { Pencil, Trophy } from "lucide-react";
 import {
     MapPin,
     Heart,
@@ -8,6 +8,7 @@ import {
     ImageIcon,
     ThumbsUp,
 } from "lucide-react";
+import { Achievements } from "@/app/type";
 
 type Props = {
     user?: {
@@ -22,10 +23,12 @@ type Props = {
         likes_count: number;
         photos_count: number;
         checkins_count: number;
+        achievements: Achievements[];
     };
 };
 const ProfileTab = async ({ user }: Props) => {
     console.log("Rendering ProfileTab with user:", user);
+    const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
     return (
         <>
             <section className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 mb-6 relative max-w-xl mx-auto">
@@ -92,7 +95,7 @@ const ProfileTab = async ({ user }: Props) => {
                             className={`w-5 h-5 transition-colors duration-150 ${
                                 user?.likes_count
                                     ? "text-red-600"
-                                    : "text-gray-400 hover:text-gray-600"
+                                    : "text-gray-400"
                             }`}
                         />
                         <span>{user?.likes_count}</span>
@@ -132,7 +135,47 @@ const ProfileTab = async ({ user }: Props) => {
                             Foto's
                         </span>
                     </div>
+                    <div className="flex flex-col items-center">
+                        <Trophy
+                            className={`w-6 h-6 mb-1 ${
+                                user?.achievements.length
+                                    ? "text-green-600"
+                                    : "text-gray-400"
+                            }`}
+                        />
+                        <span className="font-semibold">
+                            {user?.photos_count}
+                        </span>
+                        <span className="text-xs text-gray-500 dark:text-gray-400">
+                            Foto's
+                        </span>
+                    </div>
                 </div>
+            </section>
+            <section className="bg-white dark:bg-gray-800 rounded-xl shadow-md p-6 mb-6 relative max-w-xl mx-auto">
+                <h2 className="text-2xl font-semibold mb-4">Achievements</h2>{" "}
+                {user?.achievements.map((achievement) => (
+                    <div
+                        key={achievement.id}
+                        className="flex items-center gap-4 mb-4"
+                    >
+                        <Image
+                            width={48}
+                            height={48}
+                            src={`${BASE_URL}/storage/${achievement.icon_url}`}
+                            alt={achievement.title}
+                            className="w-12 h-12 rounded-full"
+                        />
+                        <div>
+                            <h3 className="text-lg font-semibold">
+                                {achievement.title}
+                            </h3>
+                            <p className="text-gray-500 dark:text-gray-400 text-sm">
+                                {achievement.description}
+                            </p>
+                        </div>
+                    </div>
+                ))}
             </section>
         </>
     );

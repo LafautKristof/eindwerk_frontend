@@ -53,7 +53,7 @@ export default async function MobileDashboard({ activeTab, page, sub }: Props) {
         // console.log("res.ok", res.ok);
         if (!res.ok) throw new Error("Profiel ophalen mislukt");
         user = await res.json();
-        //  console.log("result profile", user);
+        console.log("result profile", user);
     }
     if (activeTab === "photos") {
         const res = await fetch(
