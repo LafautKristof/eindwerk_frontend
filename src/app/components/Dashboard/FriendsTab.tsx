@@ -1,4 +1,6 @@
 //app/components/Dashboard/FriendsTab.tsx
+"use client";
+
 import PaginationButtons from "@/app/components/Dashboard/PaginationButton";
 import {
     handleAcceptRequest,
@@ -12,6 +14,10 @@ import DeclineFriendButton from "../Friendship/DeclineFriendButton";
 import UndoRequestButton from "../Friendship/UndoRequestButton";
 import Link from "next/link";
 import Image from "next/image";
+import { useEffect, useState, useTransition } from "react";
+import { getFriends } from "@/app/actions/getFriends";
+
+import { useRouter, useSearchParams } from "next/navigation";
 
 type Friend = {
     friendship_id?: number;
@@ -28,27 +34,52 @@ type FriendListWithMeta = {
     data: Friend[];
     meta: Meta;
 };
-type Props = {
+
+type FriendsResponse = {
     accepted: FriendListWithMeta;
     incoming: FriendListWithMeta;
     outgoing: FriendListWithMeta;
+};
+
+type Props = {
     activeSubTab: "accepted" | "incoming" | "outgoing";
     page: string;
 };
 
-const FriendsTab = ({
-    accepted,
-    incoming,
-    outgoing,
-    activeSubTab,
-    page,
-}: Props) => {
-    const friends = { accepted, incoming, outgoing };
+const FriendsTab = ({ activeSubTab, page }: Props) => {
+    const [friends, setFriends] = useState<FriendsResponse | null>(null);
+    const [loading, startTransition] = useTransition();
+    const router = useRouter();
+    const searchParams = useSearchParams();
+    useEffect(() => {
+        startTransition(() => {
+            getFriends().then((data) => setFriends(data));
+        });
+    }, []);
+    const handleSubTabChange = (sub: string) => {
+        const params = new URLSearchParams(searchParams.toString());
+        params.set("tab", "friends");
+        params.set("sub", sub);
+        router.push("?" + params.toString());
+    };
     const tabs = [
-        { key: "accepted", label: "Vrienden", count: accepted.meta.total },
-        { key: "incoming", label: "In", count: incoming.meta.total },
-        { key: "outgoing", label: "Uit", count: outgoing.meta.total },
+        {
+            key: "accepted",
+            label: "Vrienden",
+            count: friends?.accepted.meta.total || 0,
+        },
+        {
+            key: "incoming",
+            label: "In",
+            count: friends?.incoming.meta.total || 0,
+        },
+        {
+            key: "outgoing",
+            label: "Uit",
+            count: friends?.outgoing.meta.total || 0,
+        },
     ];
+
     const emptyTextContent = {
         accepted: {
             title: "Nog geen vrienden gevonden",
@@ -65,27 +96,26 @@ const FriendsTab = ({
             description:
                 "Je hebt nog niemand uitgenodigd. Vind interessante gebruikers en stuur een vriendschapsverzoek om met hen in contact te komen.",
         },
-    } satisfies Record<
-        "accepted" | "incoming" | "outgoing",
-        { title: string; description: string }
-    >;
+    };
+
     const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
+
+    if (!friends) {
+        return <p className="text-center text-gray-500">Laden...</p>;
+    }
+
     const renderList = (
         list: Friend[],
         type: "accepted" | "incoming" | "outgoing"
     ) =>
         list.length === 0 ? (
             <div className="flex flex-col items-center justify-center text-center p-6 bg-white dark:bg-zinc-900 rounded-xl shadow-md border border-zinc-200 dark:border-zinc-700">
-                <div className="mb-4 text-5xl text-blue-500 dark:text-blue-400"></div>
-
                 <h3 className="text-lg font-semibold text-gray-800 dark:text-gray-100 mb-2">
                     {emptyTextContent[type].title}
                 </h3>
-
                 <p className="text-gray-500 dark:text-gray-300 mb-4 max-w-xs">
                     {emptyTextContent[type].description}
                 </p>
-
                 <Link
                     href="/users"
                     className="bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white font-semibold px-6 py-2 rounded-full shadow hover:brightness-110 transition"
@@ -105,7 +135,7 @@ const FriendsTab = ({
                                 <Image
                                     src={
                                         friend.path_image_profile
-                                            ? `${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${friend.path_image_profile}`
+                                            ? `${BASE_URL}/storage/${friend.path_image_profile}`
                                             : "/guest_picture.png"
                                     }
                                     width={40}
@@ -128,7 +158,6 @@ const FriendsTab = ({
                                 <RemoveFriendButton size="dashboard" />
                             </form>
                         )}
-
                         {type === "incoming" && (
                             <div className="flex gap-2">
                                 <form action={handleAcceptRequest}>
@@ -149,7 +178,6 @@ const FriendsTab = ({
                                 </form>
                             </div>
                         )}
-
                         {type === "outgoing" && (
                             <form action={handleCancelRequest}>
                                 <input
@@ -169,9 +197,9 @@ const FriendsTab = ({
         <div className="space-y-4 mb-32">
             <div className="flex justify-center gap-4">
                 {tabs.map((tab) => (
-                    <a
+                    <button
                         key={tab.key}
-                        href={`?tab=friends&sub=${tab.key}`}
+                        onClick={() => handleSubTabChange(tab.key)}
                         className={`px-4 py-2 rounded-full font-medium text-sm ${
                             activeSubTab === tab.key
                                 ? "bg-purple-600 text-white"
@@ -179,13 +207,12 @@ const FriendsTab = ({
                         }`}
                     >
                         {tab.label} ({tab.count})
-                    </a>
+                    </button>
                 ))}
             </div>
 
             <div>
                 {renderList(friends[activeSubTab].data, activeSubTab)}
-
                 <PaginationButtons
                     currentPage={friends[activeSubTab].meta.current_page}
                     lastPage={friends[activeSubTab].meta.last_page}

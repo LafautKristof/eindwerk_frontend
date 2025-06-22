@@ -3,11 +3,11 @@
 import type { Location } from "@/app/type";
 
 import PaginationButtons from "../Dashboard/PaginationButton";
-import React, { useState } from "react";
+import React, { useEffect, useState, useTransition } from "react";
 
 import LocationMap from "@/app/components/Location/MiniLocationMapWrapper";
+import { getCheckins } from "@/app/actions/getCheckins";
 type Props = {
-    checkins: PaginatedCheckinsResponse;
     currentPage: number;
 };
 
@@ -36,11 +36,24 @@ export type PaginatedCheckinsResponse = {
     to: number;
     total: number;
 };
-const CheckinTab = ({ checkins, currentPage }: Props) => {
+const CheckinTab = ({ currentPage }: Props) => {
+    const [checkins, setCheckins] = useState<PaginatedCheckinsResponse | null>(
+        null
+    );
     const [selectedLocation, setSelectedLocation] = useState<Location | null>(
         null
     );
-    console.log("🔢 Paginate:", currentPage, checkins.last_page);
+    const [hasNextPage, setHasNextPage] = useState(false);
+    const [loading, startTransition] = useTransition();
+    useEffect(() => {
+        startTransition(() => {
+            getCheckins(currentPage).then((data) => {
+                setCheckins(data);
+                setHasNextPage(data.next_page_url !== null);
+            });
+        });
+    }, [currentPage]);
+
     return (
         <>
             <div className="flex flex-col landscape:flex-row gap-4 mb-12">
@@ -49,7 +62,11 @@ const CheckinTab = ({ checkins, currentPage }: Props) => {
                         Locaties
                     </h2>
                     <ul className="space-y-2 px-2">
-                        {checkins.data.length === 0 ? (
+                        {!checkins ? (
+                            <div className="text-center text-gray-500 dark:text-gray-300 p-6">
+                                Laden...
+                            </div>
+                        ) : checkins?.data?.length === 0 ? (
                             <div className="text-center text-gray-500 dark:text-gray-300 p-6 bg-white dark:bg-zinc-900 rounded-lg shadow border border-zinc-200 dark:border-zinc-700">
                                 <h3 className="text-lg font-semibold mb-2 text-gray-800 dark:text-white">
                                     Nog geen check-ins gevonden
@@ -61,7 +78,7 @@ const CheckinTab = ({ checkins, currentPage }: Props) => {
                                 </p>
                             </div>
                         ) : (
-                            checkins.data.map((checkin) => (
+                            checkins?.data?.map((checkin) => (
                                 <li
                                     key={checkin.id}
                                     onClick={() =>
@@ -94,7 +111,9 @@ const CheckinTab = ({ checkins, currentPage }: Props) => {
                     </h2>
                     {selectedLocation ? (
                         <LocationMap
-                            locations={checkins.data.map((c) => c.location)}
+                            locations={
+                                checkins?.data.map((c) => c.location) ?? []
+                            }
                             selectedLocation={selectedLocation}
                         />
                     ) : (
@@ -108,7 +127,7 @@ const CheckinTab = ({ checkins, currentPage }: Props) => {
             <div>
                 <PaginationButtons
                     currentPage={currentPage}
-                    lastPage={checkins.last_page}
+                    lastPage={checkins?.last_page ?? 1}
                     tab="checkins"
                     sub="all"
                 />

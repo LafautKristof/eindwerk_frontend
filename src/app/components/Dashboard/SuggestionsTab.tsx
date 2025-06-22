@@ -1,10 +1,30 @@
 //app/components/Dashboard/SuggestionsTab.tsx
+"use client";
+
+import { useEffect, useState, useTransition } from "react";
 import type { Location } from "@/app/type";
 import { Fa1, Fa2, Fa3, Fa4, Fa5, Fa6 } from "react-icons/fa6";
+import { getSuggestions } from "@/app/actions/getSuggestions";
 
 const iconComponents = [Fa1, Fa2, Fa3, Fa4, Fa5, Fa6];
 
-const SuggestionsTab = ({ suggestions }: { suggestions: Location[] }) => {
+const SuggestionsTab = () => {
+    const [suggestions, setSuggestions] = useState<Location[]>([]);
+    const [loading, startTransition] = useTransition();
+
+    useEffect(() => {
+        startTransition(() => {
+            getSuggestions()
+                .then((data) => {
+                    console.log("📦 Suggesties ontvangen:", data); // <-- zie je in de browserconsole
+                    setSuggestions(data);
+                })
+                .catch((err) => {
+                    console.error("❌ Suggesties ophalen mislukt:", err);
+                });
+        });
+    }, []);
+
     const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
 
     return (

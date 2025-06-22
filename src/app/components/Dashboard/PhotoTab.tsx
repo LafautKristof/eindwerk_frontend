@@ -1,16 +1,26 @@
 //app/components/Dashboard/PhotoTab.tsx
-import { Photo } from "@/app/type";
+"use client";
+
 import FlippingPhotoCard from "../FlippingPhotoCard";
 import Link from "next/link";
-
+import { useEffect, useState, useTransition } from "react";
+import { getPhotos } from "@/app/actions/getPhoto";
 type Props = {
-    photos: Photo[];
     currentPage: number;
     hasNextPage: boolean;
 };
 
-export default function PhotoTab({ photos, currentPage, hasNextPage }: Props) {
-    console.log("Rendering PhotoTab with photos:", photos);
+export default function PhotoTab({ currentPage, hasNextPage }: Props) {
+    const [photos, setPhotos] = useState<any[]>([]);
+    const [loading, startTransition] = useTransition();
+
+    useEffect(() => {
+        startTransition(() => {
+            getPhotos(currentPage).then((data) => {
+                setPhotos(data.data); // pas aan als je structuur anders is
+            });
+        });
+    }, [currentPage]);
     return (
         <div className="space-y-4">
             {photos.length === 0 && (

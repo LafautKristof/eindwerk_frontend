@@ -4,6 +4,8 @@ import Link from "next/link";
 import { Pencil, Trophy } from "lucide-react";
 import { MapPin, MessageSquare, ImageIcon, ThumbsUp } from "lucide-react";
 import { Achievements } from "@/app/type";
+import { getProfile } from "@/app/actions/getProfile";
+import { useEffect, useState, useTransition } from "react";
 
 type Props = {
     user?: {
@@ -21,8 +23,21 @@ type Props = {
         achievements: Achievements[];
     };
 };
-const ProfileTab = async ({ user }: Props) => {
-    console.log("Rendering ProfileTab with user:", user);
+type UserType = Props["user"];
+const ProfileTab = () => {
+    const [user, setUser] = useState<UserType | null>(null);
+    const [loading, startTransition] = useTransition();
+
+    useEffect(() => {
+        startTransition(() => {
+            getProfile().then((data) => setUser(data));
+        });
+    }, []);
+
+    if (!user) {
+        return <p className="text-center text-gray-500">Laden...</p>;
+    }
+
     const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
     return (
         <>
