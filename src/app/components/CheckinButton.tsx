@@ -7,6 +7,7 @@ import { useLocationList } from "@/app/context/LocationListContext";
 import { useLocationProximityChecker } from "@/app/hooks/useLocationProximityChecker";
 import { CheckinModal } from "@/app/components/CheckinModal";
 import { useUserCheckins } from "../hooks/useUserCheckins";
+import { useUser } from "../context/UserContext";
 export default function CheckInButton() {
     const { location } = useLocation();
     const { locations } = useLocationList();
@@ -16,6 +17,7 @@ export default function CheckInButton() {
         locations,
         checkedLocations
     );
+    const { user } = useUser();
     const [showPreview, setShowPreview] = useState(false);
     const [previewManueelGesloten, setPreviewManueelGesloten] = useState(false);
     const [modalOpen, setModalOpen] = useState(false);
@@ -43,7 +45,13 @@ export default function CheckInButton() {
         locatie &&
         !checkedLocations.includes(locatie.id) &&
         !checkinJustDone;
-
+    if (!user) {
+        return (
+            <div className="fixed bottom-4 left-4 z-50 text-sm text-gray-600 dark:text-gray-300">
+                Log in om in te checken.
+            </div>
+        );
+    }
     return (
         <>
             <div className="fixed bottom-4 left-4 z-50 flex flex-col items-start gap-2">
