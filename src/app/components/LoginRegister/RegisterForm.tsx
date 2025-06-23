@@ -36,7 +36,7 @@ export default function RegisterForm({ categories }: Props) {
         path_image_profile: null,
         bio: "",
     });
-    const handleNext = () => {
+    const handleNext = async () => {
         const newErrors: Record<string, string> = {};
 
         if (step === 1) {
@@ -68,7 +68,7 @@ export default function RegisterForm({ categories }: Props) {
         if (step < 5) {
             setStep(step + 1);
         } else if (step === 5) {
-            handleSubmit();
+            await handleSubmit();
         }
     };
 

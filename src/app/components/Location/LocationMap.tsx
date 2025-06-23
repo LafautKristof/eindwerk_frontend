@@ -23,7 +23,7 @@ import { ZoomControl } from "react-leaflet";
 import Supercluster from "supercluster";
 import { useIsMobile } from "@/app/hooks/useIsMobile";
 import AvatarMenu from "../Layout/AvatarMenu";
-import FitBelgiumBounds from "../FitBelgium";
+import FitBelgiumBounds from "./FitBelgium";
 import MapFocus from "./MapFocus";
 
 export interface LocationMapProps {
