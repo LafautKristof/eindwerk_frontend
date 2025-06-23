@@ -34,8 +34,8 @@ const RankingListItem = ({ user, position }: Props) => {
                                 : "/guest_picture.png"
                         }
                         alt={user.name}
-                        width={40}
-                        height={40}
+                        fill
+                        style={{ objectFit: "cover" }}
                         className="rounded-full border border-gray-300 object-cover"
                     />
 
