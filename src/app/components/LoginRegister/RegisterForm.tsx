@@ -96,25 +96,32 @@ export default function RegisterForm({ categories }: Props) {
     };
 
     const handleSubmit = async () => {
-        const fd = new FormData();
-        Object.entries(formData).forEach(([key, value]) => {
-            if (key === "favorites" && Array.isArray(value)) {
-                value.forEach((id) => fd.append("favorites[]", String(id)));
-            } else if (key === "path_image_profile" && value instanceof File) {
-                fd.append(key, value);
-            } else if (typeof value === "string") {
-                fd.append(key, value);
-            }
-        });
-        const backendErrors = await registerUser(fd);
+        try {
+            const fd = new FormData();
+            Object.entries(formData).forEach(([key, value]) => {
+                if (key === "favorites" && Array.isArray(value)) {
+                    value.forEach((id) => fd.append("favorites[]", String(id)));
+                } else if (
+                    key === "path_image_profile" &&
+                    value instanceof File
+                ) {
+                    fd.append(key, value);
+                } else if (typeof value === "string") {
+                    fd.append(key, value);
+                }
+            });
+            const backendErrors = await registerUser(fd);
 
-        if (Object.keys(backendErrors).length > 0) {
-            setErrors(backendErrors);
-            return;
+            if (Object.keys(backendErrors).length > 0) {
+                setErrors(backendErrors);
+                return;
+            }
+            setErrors({});
+            setSubmitted(true);
+            setStep(6);
+        } catch (error) {
+            console.log(error);
         }
-        setErrors({});
-        setSubmitted(true);
-        setStep(6);
     };
 
     const handleBack = () => {
