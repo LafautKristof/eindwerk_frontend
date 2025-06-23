@@ -15,6 +15,7 @@ export async function registerUser(
         console.error("Register request failed:", body);
         if (res.status === 422) {
             const data = await res.json();
+            console.log(data);
             return data.errors || {};
         }
         throw new Error("Registratie mislukt");
