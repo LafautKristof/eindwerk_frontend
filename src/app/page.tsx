@@ -1,6 +1,30 @@
-"use client";
-
 import { Button } from "@/app/components/ui/button";
+
+export const metadata = {
+    title: "Belgian Checkin – Beleef Erfgoed Nu",
+    description:
+        "Check in op erfgoedsites, verdien punten, ontdek monumenten en deel je erfgoedverhaal met Belgian Checkin.",
+    openGraph: {
+        title: "Belgian Checkin – Beleef Erfgoed Nu",
+        description:
+            "Ontdek en documenteer het rijke onroerend erfgoed van België. Check in, verzamel punten en deel je ontdekkingsreis!",
+        url: "https://www.belgiancheckin.be",
+        images: [
+            {
+                url: "https://www.belgiancheckin.be/clipart2523368.png",
+                width: 1200,
+                height: 630,
+                alt: "Belgian Checkin",
+            },
+        ],
+    },
+    twitter: {
+        card: "summary_large_image",
+        title: "Belgian Checkin",
+        description: "Beleef erfgoed zoals nooit tevoren.",
+        images: ["https://www.belgiancheckin.be/clipart2523368.png"],
+    },
+};
 
 const Home = () => {
     return (

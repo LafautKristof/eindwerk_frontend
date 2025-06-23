@@ -15,11 +15,11 @@ interface PageParams {
 }
 
 export async function generateMetadata({
-    params: paramsPromise,
+    params,
 }: {
-    params: Promise<PageParams>;
+    params: PageParams;
 }): Promise<Metadata> {
-    const { id } = await paramsPromise;
+    const { id } = await params;
     const res = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/locations/${id}/full`,
         { cache: "no-store" }
@@ -30,9 +30,11 @@ export async function generateMetadata({
             description: "Er is iets misgegaan bij het laden van deze locatie.",
         };
     }
-
     const loc: Location = await res.json();
     const description = loc.description?.slice(0, 155) ?? "";
+    const imageUrl = loc.photo?.startsWith("http")
+        ? loc.photo
+        : `${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${loc.photo}`;
 
     return {
         title: loc.name,
@@ -40,17 +42,23 @@ export async function generateMetadata({
         openGraph: {
             title: loc.name,
             description,
-            images: loc.photo ? [{ url: loc.photo, alt: loc.name }] : [],
+            images: imageUrl ? [{ url: imageUrl, alt: loc.name }] : [],
+        },
+        twitter: {
+            card: "summary_large_image",
+            title: loc.name,
+            description,
+            images: imageUrl ? [imageUrl] : [],
         },
     };
 }
 
 export default async function LocationDetailPage({
-    params: paramsPromise,
+    params,
 }: {
-    params: Promise<PageParams>;
+    params: PageParams;
 }) {
-    const { id } = await paramsPromise;
+    const { id } = await params;
     const count = 6;
     const token = (await cookies()).get("auth_token")?.value;
     const res = await fetch(

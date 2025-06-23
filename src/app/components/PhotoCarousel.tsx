@@ -35,10 +35,12 @@ const PhotoCarousel = ({ photos }: PhotoCarouselProps) => {
                                 <button
                                     onClick={() => setSelectedPhoto(photo.url)}
                                 >
-                                    <img
+                                    <Image
                                         src={`${BASE_URL}/storage/${photo.url}`}
                                         alt={photo.url || `foto-${idx + 1}`}
                                         className="w-full aspect-square object-cover rounded-md"
+                                        width={500}
+                                        height={500}
                                     />
                                 </button>
                             </div>
@@ -50,6 +52,7 @@ const PhotoCarousel = ({ photos }: PhotoCarouselProps) => {
                     <Image
                         src="back-button.png"
                         alt="back"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         width={32}
                         height={32}
                     />
@@ -58,6 +61,7 @@ const PhotoCarousel = ({ photos }: PhotoCarouselProps) => {
                     <Image
                         src="next-button.png"
                         alt="next"
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                         width={32}
                         height={32}
                     />

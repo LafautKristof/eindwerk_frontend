@@ -3,9 +3,11 @@ import { cookies } from "next/headers";
 import RankingPodium from "./RankingPodium";
 import RankingListItem from "./RankingListItem";
 import { User } from "@/app/type";
+import { redirect } from "next/navigation";
 
 const RankingClient = async () => {
     const token = (await cookies()).get("auth_token")?.value;
+    if (!token) return redirect("/login");
     const resRanking = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND_URL}/api/ranking`,
         {
@@ -16,6 +18,7 @@ const RankingClient = async () => {
             },
         }
     );
+
     const ranking = await resRanking.json();
     const topThree = ranking.data.slice(0, 3);
     const rest: User[] = ranking.data.slice(3);

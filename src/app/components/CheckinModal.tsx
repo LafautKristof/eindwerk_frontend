@@ -7,6 +7,8 @@ import { IoStar, IoStarOutline } from "react-icons/io5";
 import { useUser } from "../context/UserContext";
 import { SocialShare } from "./SocialShare";
 import MobileEditor from "./MobileEditor";
+import StarRating from "./StarRating";
+import Image from "next/image";
 
 interface CheckinModalProps {
     locatie: { id: number; name: string };
@@ -375,6 +377,36 @@ export function CheckinModal({
                                 shareText={shareText}
                                 shareUrl={shareUrl}
                             />
+                            <div className="px-6 py-4 mt-6 space-y-4 text-sm text-gray-800 dark:text-gray-200 bg-white dark:bg-gray-800 rounded-xl shadow">
+                                <div className="flex justify-between">
+                                    {" "}
+                                    <div>{locatie.name}</div>
+                                    <div>
+                                        <StarRating rating={rating} />
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <div
+                                        className="mt-1 prose prose-sm dark:prose-invert max-w-none"
+                                        dangerouslySetInnerHTML={{
+                                            __html: comment,
+                                        }}
+                                    />
+                                </div>
+
+                                {photoBlob && (
+                                    <div>
+                                        <Image
+                                            src={URL.createObjectURL(photoBlob)}
+                                            alt="Check-in"
+                                            className="mt-2 rounded-lg max-w-xs mx-auto"
+                                            width={200}
+                                            height={200}
+                                        />
+                                    </div>
+                                )}
+                            </div>
                         </>
                     )}
                 </form>

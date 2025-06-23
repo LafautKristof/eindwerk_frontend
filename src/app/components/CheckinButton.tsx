@@ -46,11 +46,7 @@ export default function CheckInButton() {
         !checkedLocations.includes(locatie.id) &&
         !checkinJustDone;
     if (!user) {
-        return (
-            <div className="fixed bottom-4 left-4 z-50 text-sm text-gray-600 dark:text-gray-300">
-                Log in om in te checken.
-            </div>
-        );
+        return null;
     }
     return (
         <>

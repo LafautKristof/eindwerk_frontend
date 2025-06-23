@@ -7,6 +7,8 @@ import { cookies } from "next/headers";
 import SuggestionsTab from "./SuggestionsTab";
 import CheckinTab from "./CheckinTab";
 import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState, useTransition } from "react";
+import { getFriends } from "@/app/actions/getFriends";
 const tabs = [
     { key: "profile", label: "Profiel" },
     { key: "photos", label: "Photos" },
@@ -32,9 +34,15 @@ type Props = {
 export default function MobileDashboard({ activeTab, page, sub }: Props) {
     const router = useRouter();
     const searchParams = useSearchParams();
+    const [friends, setFriends] = useState(null);
+    const [isPending, startTransition] = useTransition();
 
     let hasNextPage = false;
-    let friends = null;
+    useEffect(() => {
+        startTransition(() => {
+            getFriends().then(setFriends);
+        });
+    }, []);
     let suggestions = null;
     let checkins = null;
 
@@ -83,14 +91,19 @@ export default function MobileDashboard({ activeTab, page, sub }: Props) {
                     />
                 )}
 
-                {activeTab === "friends" && (
+                {activeTab === "friends" && friends && (
                     <FriendsTab
+                        friends={friends}
                         activeSubTab={
                             ["accepted", "incoming", "outgoing"].includes(sub)
                                 ? (sub as "accepted" | "incoming" | "outgoing")
                                 : "accepted"
                         }
-                        page={page}
+                        onFriendChanged={() => {
+                            startTransition(() => {
+                                getFriends().then(setFriends);
+                            });
+                        }}
                     />
                 )}
                 {activeTab === "checkins" && (

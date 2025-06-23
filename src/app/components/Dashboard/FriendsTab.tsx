@@ -42,20 +42,16 @@ type FriendsResponse = {
 };
 
 type Props = {
+    friends: FriendsResponse;
     activeSubTab: "accepted" | "incoming" | "outgoing";
-    page: string;
+    onFriendChanged: () => void;
 };
 
-const FriendsTab = ({ activeSubTab, page }: Props) => {
-    const [friends, setFriends] = useState<FriendsResponse | null>(null);
-    const [loading, startTransition] = useTransition();
+const FriendsTab = ({ activeSubTab, friends, onFriendChanged }: Props) => {
+    const [isPending, startTransition] = useTransition();
     const router = useRouter();
     const searchParams = useSearchParams();
-    useEffect(() => {
-        startTransition(() => {
-            getFriends().then((data) => setFriends(data));
-        });
-    }, []);
+
     const handleSubTabChange = (sub: string) => {
         const params = new URLSearchParams(searchParams.toString());
         params.set("tab", "friends");
@@ -149,7 +145,12 @@ const FriendsTab = ({ activeSubTab, page }: Props) => {
                             </div>
                         </Link>
                         {type === "accepted" && (
-                            <form action={handleRemoveFriend}>
+                            <form
+                                action={async (fd) => {
+                                    await handleRemoveFriend(fd);
+                                    onFriendChanged(); // update lijst
+                                }}
+                            >
                                 <input
                                     type="hidden"
                                     name="friendIdRemove"
@@ -160,7 +161,12 @@ const FriendsTab = ({ activeSubTab, page }: Props) => {
                         )}
                         {type === "incoming" && (
                             <div className="flex gap-2">
-                                <form action={handleAcceptRequest}>
+                                <form
+                                    action={async (fd) => {
+                                        await handleAcceptRequest(fd);
+                                        onFriendChanged();
+                                    }}
+                                >
                                     <input
                                         type="hidden"
                                         name="friendshipIdAccept"
@@ -168,7 +174,12 @@ const FriendsTab = ({ activeSubTab, page }: Props) => {
                                     />
                                     <AcceptFriendButton size="dashboard" />
                                 </form>
-                                <form action={handleDeclineRequest}>
+                                <form
+                                    action={async (fd) => {
+                                        await handleDeclineRequest(fd);
+                                        onFriendChanged();
+                                    }}
+                                >
                                     <input
                                         type="hidden"
                                         name="friendshipIdDecline"
@@ -179,7 +190,12 @@ const FriendsTab = ({ activeSubTab, page }: Props) => {
                             </div>
                         )}
                         {type === "outgoing" && (
-                            <form action={handleCancelRequest}>
+                            <form
+                                action={async (fd) => {
+                                    await handleCancelRequest(fd);
+                                    onFriendChanged();
+                                }}
+                            >
                                 <input
                                     type="hidden"
                                     name="friendshipIdCancel"

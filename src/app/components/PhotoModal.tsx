@@ -21,6 +21,7 @@ export default function PhotoModal({ photo, onClose }: Props) {
                     src={`${BASE_URL}/storage/${photo}`}
                     alt="Vergrote foto"
                     fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                     priority
                     className="object-contain w-full h-auto max-h-[80vh] rounded pointer-events-none"
                 />

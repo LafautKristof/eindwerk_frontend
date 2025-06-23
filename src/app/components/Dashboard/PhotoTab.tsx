@@ -5,6 +5,7 @@ import FlippingPhotoCard from "../FlippingPhotoCard";
 import Link from "next/link";
 import { useEffect, useState, useTransition } from "react";
 import { getPhotos } from "@/app/actions/getPhoto";
+import LoaderComponent from "../LoaderComponent";
 type Props = {
     currentPage: number;
     hasNextPage: boolean;
@@ -13,17 +14,21 @@ type Props = {
 export default function PhotoTab({ currentPage, hasNextPage }: Props) {
     const [photos, setPhotos] = useState<any[]>([]);
     const [loading, startTransition] = useTransition();
+    const [isLoading, setIsLoading] = useState(true);
 
     useEffect(() => {
+        setIsLoading(true);
         startTransition(() => {
             getPhotos(currentPage).then((data) => {
-                setPhotos(data.data); // pas aan als je structuur anders is
+                setPhotos(data.data);
+                setIsLoading(false);
             });
         });
     }, [currentPage]);
     return (
         <div className="space-y-4">
-            {photos.length === 0 && (
+            {isLoading && <LoaderComponent />}
+            {!isLoading && photos.length === 0 && (
                 <div className="flex flex-col items-center justify-center text-center p-6 bg-white dark:bg-zinc-900 rounded-xl shadow-md border border-zinc-200 dark:border-zinc-700">
                     <div className="mb-4 text-5xl text-blue-500 dark:text-blue-400"></div>
 

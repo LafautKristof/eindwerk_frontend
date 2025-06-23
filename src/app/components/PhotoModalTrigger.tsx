@@ -34,8 +34,10 @@ export default function PhotoModalTrigger({ location }: Props) {
                 width={800}
                 height={800}
                 onClick={() => setOpen(true)}
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 className="cursor-pointer rounded shadow w-full"
                 alt="Locatie preview"
+                priority
             />
 
             {open && (

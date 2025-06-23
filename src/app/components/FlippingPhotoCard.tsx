@@ -18,7 +18,7 @@ export default function FlippingPhotoCard({ photo }: Props) {
     const [flipped, setFlipped] = useState(false);
     const [openModal, setOpenModal] = useState(false);
     const BASE_URL = process.env.NEXT_PUBLIC_BACKEND_URL;
-
+    const bgRGBA = hexToRGBA(photo.color, 0.2);
     return (
         <div
             className="w-full h-full flex items-center justify-center cursor-pointer pl-2 pr-2 perspective"
@@ -35,20 +35,19 @@ export default function FlippingPhotoCard({ photo }: Props) {
                             src={`${BASE_URL}/storage/${photo.url}`}
                             alt="Check-in foto"
                             fill
+                            sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                             className="object-cover"
+                            priority
                         />
                     </div>
                 </div>
                 <div className="absolute w-full h-full backface-hidden rotate-y-180 border rounded-lg shadow-md overflow-hidden">
-                    <div className="absolute inset-0 bg-white/70 dark:bg-gray-900/80" />
+                    <div className="absolute inset-0 bg-white/70" />
 
                     <div
-                        className="absolute inset-0 z-10 flex flex-col p-4 text-sm text-gray-900 dark:text-white"
+                        className="absolute inset-0 z-10 flex flex-col p-4 text-sm text-gray-900 dark:text-black"
                         style={{
-                            backgroundColor: hexToRGBA(
-                                photo.color || "#6b7280",
-                                0.25
-                            ),
+                            backgroundColor: bgRGBA,
                         }}
                     >
                         <div className="flex items-center gap-2 mb-2">

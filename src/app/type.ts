@@ -142,7 +142,7 @@ export type Photo = {
     review: string;
     rating: number;
     location_name?: string;
-    color?: string;
+    color: string;
 };
 
 export type Friend = {
