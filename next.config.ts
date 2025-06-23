@@ -16,6 +16,7 @@ const nextConfig = withPWA({
             "localhost",
             "i0.wp.com",
             "api.belgiancheckin.be",
+            "www.belgiancheckin.be",
         ],
         remotePatterns: [
             {

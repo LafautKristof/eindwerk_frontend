@@ -38,6 +38,11 @@ export default async function UsersClient({
         throw new Error("Kon gebruikers niet ophalen");
     }
     const users = await res.json();
+    const imgSrc = users.path_image_profile
+        ? `${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${users.path_image_profile}`
+        : "/guest_picture.png";
+    console.log("Avatar URL:", imgSrc);
+    console.log(users);
     return (
         <>
             <div className="flex flex-wrap justify-center gap-3 p2 pb-32">
@@ -55,8 +60,8 @@ export default async function UsersClient({
                                         : "/guest_picture.png"
                                 }
                                 alt="Profielfoto"
-                                width={90}
-                                height={90}
+                                fill
+                                style={{ objectFit: "cover" }}
                                 className="rounded-full border-4 border-purple-500 shadow object-cover"
                             />
 

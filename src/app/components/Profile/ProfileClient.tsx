@@ -93,8 +93,8 @@ const ProfileClient = async ({ activeTab, page, targetId }: Props) => {
                                     : "/guest_picture.png"
                             }
                             alt="Profielfoto"
-                            width={100}
-                            height={100}
+                            fill
+                            style={{ objectFit: "cover" }}
                             priority
                             className="rounded-full border-4 border-purple-500 shadow object-cover"
                         />
