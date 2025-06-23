@@ -30,21 +30,28 @@ export default function UserProvider({ children }: { children: ReactNode }) {
             try {
                 const res = await fetch("/api/authenticate", {
                     credentials: "include",
-                    headers: {
-                        Accept: "application/json",
-                    },
-                    next: { tags: ["current-user"] },
+                    headers: { Accept: "application/json" },
+                    next: { tags: ["current-user"], revalidate: 0 },
                 });
 
-                if (res.ok) {
-                    const data: User = await res.json();
-                    console.log("user", data);
-                    setUser(data);
-                } else {
+                if (res.status === 401) {
+                    // “niet ingelogd” is geen fout voor ons: we zetten user op null en zwijgen
                     setUser(null);
+                } else if (!res.ok) {
+                    // pas hier echte errors af
+                    console.error(
+                        "Authenticate gaf onverwachte status:",
+                        res.status
+                    );
+                    setUser(null);
+                } else {
+                    // succesvolle 200-response, parse JSON-body
+                    const payload = await res.json();
+                    // als backend { user: { … } } terugstuurt:
+                    setUser(payload.user ?? payload);
                 }
             } catch (err) {
-                console.error("Error fetching current user:", err);
+                console.error("Netwerkfout bij authenticate:", err);
                 setUser(null);
             } finally {
                 setLoading(false);
