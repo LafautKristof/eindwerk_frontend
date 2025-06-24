@@ -27,7 +27,7 @@ const PodiumSpot = ({
             </p>
             <Link
                 href={`/profile/${user.id}`}
-                className="w-[60px] h-[60px] rounded-full border-2 border-white overflow-hidden -mb-6"
+                className="w-[60px] h-[60px] rounded-full border-2 border-white overflow-hidden -mb-6 bg-white"
             >
                 <Image
                     src={
@@ -38,7 +38,7 @@ const PodiumSpot = ({
                     alt={user.name}
                     width={60}
                     height={60}
-                    className="w-full h-full object-cover"
+                    className="w-full h-full object-cover object-center"
                 />
             </Link>
         </div>

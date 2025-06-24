@@ -26,7 +26,7 @@ const RankingListItem = ({ user, position }: Props) => {
                     <span className="text-lg font-bold w-6 text-right">
                         {position}.
                     </span>
-                    <div className="relative w-10 h-10 rounded-full overflow-hidden border border-gray-300">
+                    <div className="relative w-10 h-10 rounded-full overflow-hidden border border-gray-300 bg-white">
                         <Image
                             src={
                                 user.path_image_profile
@@ -35,6 +35,7 @@ const RankingListItem = ({ user, position }: Props) => {
                             }
                             alt={user.name}
                             fill
+                            sizes="40px"
                             style={{ objectFit: "cover" }}
                             className="rounded-full border border-gray-300 object-cover"
                         />
