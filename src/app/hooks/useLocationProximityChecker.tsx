@@ -35,7 +35,7 @@ export function useLocationProximityChecker(
                 loc.latitude,
                 loc.longitude
             );
-            if (afstand < 50.05 && afstand < shortestDistance) {
+            if (afstand < 0.05 && afstand < shortestDistance) {
                 shortestDistance = afstand;
                 closestLocation = loc;
             }
@@ -43,7 +43,7 @@ export function useLocationProximityChecker(
 
         setMagInchecken(closestLocation !== null);
         setClosest(closestLocation);
-    }, [userPos, locaties]);
+    }, [userPos, locaties, checkedIds]);
 
     return { magInchecken, locatie: closest };
 }
