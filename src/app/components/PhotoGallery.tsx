@@ -111,8 +111,7 @@ export default function PhotoGallery({
                     {photos.map((photo) => (
                         <div
                             key={photo.id}
-                            className="relative group overflow-hidden rounded shadow w-full"
-                            style={{ aspectRatio: "1 / 1" }}
+                            className="relative w-full h-0 pb-[100%]"
                         >
                             <Image
                                 src={`${BASE_URL}/storage/${photo.url.replace(
