@@ -77,9 +77,8 @@ export default function PhotoGallery({
                                 )}`}
                                 alt="Vergrote foto"
                                 layout="responsive"
-                                width={600}
-                                height={600}
-                                priority
+                                width={400}
+                                height={800}
                                 className="object-contain w-full h-auto max-h-[80vh] rounded"
                             />
                             <button
@@ -107,11 +106,11 @@ export default function PhotoGallery({
                         </div>
                     </div>
                 )}
-                <div className="grid grid-cols-1 sm:grid-cols-3 md:grid-cols-4 gap-4">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                     {photos.map((photo) => (
                         <div
                             key={photo.id}
-                            className="relative w-full h-0 pb-[100%]"
+                            className="relative group overflow-hidden rounded shadow"
                         >
                             <Image
                                 src={`${BASE_URL}/storage/${photo.url.replace(
@@ -119,8 +118,9 @@ export default function PhotoGallery({
                                     "/"
                                 )}`}
                                 alt="Foto"
-                                fill
-                                className="object-cover"
+                                width={600}
+                                height={600}
+                                className="w-full h-auto object-cover rounded shadow"
                                 onClick={() => setSelectedPhoto(photo)}
                             />
 
