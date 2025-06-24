@@ -112,7 +112,7 @@ export default function PhotoGallery({
                         <div
                             key={photo.id}
                             className="relative group overflow-hidden rounded shadow w-full"
-                            style={{ aspectRatio: "1/1" }}
+                            style={{ aspectRatio: "1 / 1" }}
                         >
                             <Image
                                 src={`${BASE_URL}/storage/${photo.url.replace(
