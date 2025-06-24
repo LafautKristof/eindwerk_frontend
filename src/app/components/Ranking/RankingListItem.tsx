@@ -26,18 +26,19 @@ const RankingListItem = ({ user, position }: Props) => {
                     <span className="text-lg font-bold w-6 text-right">
                         {position}.
                     </span>
-
-                    <Image
-                        src={
-                            user.path_image_profile
-                                ? `${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${user.path_image_profile}`
-                                : "/guest_picture.png"
-                        }
-                        alt={user.name}
-                        fill
-                        style={{ objectFit: "cover" }}
-                        className="rounded-full border border-gray-300 object-cover"
-                    />
+                    <div className="relative w-10 h-10 rounded-full overflow-hidden border border-gray-300">
+                        <Image
+                            src={
+                                user.path_image_profile
+                                    ? `${process.env.NEXT_PUBLIC_BACKEND_URL}/storage/${user.path_image_profile}`
+                                    : "/guest_picture.png"
+                            }
+                            alt={user.name}
+                            fill
+                            style={{ objectFit: "cover" }}
+                            className="rounded-full border border-gray-300 object-cover"
+                        />
+                    </div>
 
                     <div className="flex gap-2">
                         <span className="font-medium">{user.name}</span>
