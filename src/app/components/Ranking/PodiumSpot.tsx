@@ -38,6 +38,7 @@ const PodiumSpot = ({
                     alt={user.name}
                     width={60}
                     height={60}
+                    priority
                     className="w-full h-full object-cover object-center"
                 />
             </Link>

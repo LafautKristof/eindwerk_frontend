@@ -104,6 +104,14 @@ export default function AvatarMenu() {
                                         Ranking
                                     </p>
                                 </Link>
+                                <Link
+                                    href="/users"
+                                    onClick={() => setMenuOpen(false)}
+                                >
+                                    <p className="text-black dark:text-white hover:bg-gray-100 dark:hover:bg-gray-700 rounded px-2 py-1 transition-colors duration-200">
+                                        Gebruikers
+                                    </p>
+                                </Link>
                                 <button
                                     onClick={() => {
                                         logout();

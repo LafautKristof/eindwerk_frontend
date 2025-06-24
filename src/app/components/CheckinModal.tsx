@@ -2,7 +2,12 @@
 import { useState, useRef, useEffect, FormEvent } from "react";
 import { toast } from "react-toastify";
 import { Modal } from "./Modal";
-import { MdCameraswitch, MdBlurOn } from "react-icons/md";
+import {
+    MdCameraswitch,
+    MdBlurOn,
+    MdAutorenew,
+    MdDriveFolderUpload,
+} from "react-icons/md";
 import { IoStar, IoStarOutline } from "react-icons/io5";
 import { useUser } from "../context/UserContext";
 import { SocialShare } from "./SocialShare";
@@ -157,6 +162,7 @@ export function CheckinModal({
                         name="photo"
                         accept="image/*"
                         hidden
+                        onChange={onFileChange}
                     />
 
                     {step === 1 && (
@@ -168,26 +174,41 @@ export function CheckinModal({
                                     </h1>
                                 </div>
                             </div>
-                            <button
-                                type="button"
-                                onClick={() =>
-                                    setCameraFacing((prev) =>
-                                        prev === "user" ? "environment" : "user"
-                                    )
-                                }
-                                className="absolute top-4 left-4 bg-white/80 dark:bg-gray-800/80 text-black dark:text-white p-2 rounded-full shadow-lg z-50"
-                                aria-label="Wissel camera"
-                            >
-                                <MdCameraswitch size={24} />
-                            </button>
-                            {photoBlob && (
+                            <div className="absolute top-4 left-4 flex flex-col gap-2 z-50">
                                 <button
-                                    onClick={() => setPhotoBlob(null)}
-                                    className="absolute top-4 left-20 bg-white/80 dark:bg-gray-800/80 text-black dark:text-white py-1 px-3 rounded-full text-sm shadow z-50"
+                                    type="button"
+                                    onClick={() =>
+                                        setCameraFacing((prev) =>
+                                            prev === "user"
+                                                ? "environment"
+                                                : "user"
+                                        )
+                                    }
+                                    className="bg-white/80 dark:bg-gray-800/80 text-black dark:text-white p-2 rounded-full shadow-lg"
+                                    aria-label="Wissel camera"
                                 >
-                                    Opnieuw
+                                    <MdCameraswitch size={24} />
                                 </button>
-                            )}
+
+                                {photoBlob && (
+                                    <button
+                                        onClick={() => setPhotoBlob(null)}
+                                        className="bg-white/80 dark:bg-gray-800/80 text-black dark:text-white py-1 px-3 rounded-full text-sm shadow-lg"
+                                    >
+                                        <MdAutorenew size={24} />
+                                    </button>
+                                )}
+
+                                <button
+                                    type="button"
+                                    onClick={() =>
+                                        fileInputRef.current?.click()
+                                    }
+                                    className="bg-white/80 dark:bg-gray-800/80 text-black dark:text-white py-1 px-3 rounded-full text-sm shadow-lg"
+                                >
+                                    <MdDriveFolderUpload size={24} />
+                                </button>
+                            </div>
                             <button
                                 type="button"
                                 onClick={onClose}
@@ -401,8 +422,8 @@ export function CheckinModal({
                                             src={URL.createObjectURL(photoBlob)}
                                             alt="Check-in"
                                             className="mt-2 rounded-lg max-w-xs mx-auto"
-                                            width={200}
-                                            height={200}
+                                            width={150}
+                                            height={150}
                                         />
                                     </div>
                                 )}

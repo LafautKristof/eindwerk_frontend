@@ -65,8 +65,8 @@ export function SocialShare({
                         <Image
                             src="/500px-Facebook_f_logo_(2019).svg.png"
                             alt="Facebook logo"
-                            width={60}
-                            height={60}
+                            width={40}
+                            height={40}
                             className="rounded"
                         />
                     </div>
@@ -87,8 +87,8 @@ export function SocialShare({
                         <Image
                             src="/WhatsApp_Logo_green.svg"
                             alt="Whatsapp logo"
-                            width={60}
-                            height={60}
+                            width={40}
+                            height={40}
                             className="rounded"
                         />
                     </div>
@@ -110,8 +110,8 @@ export function SocialShare({
                         <Image
                             src="/X_logo_2023.svg"
                             alt="X logo"
-                            width={60}
-                            height={60}
+                            width={40}
+                            height={40}
                             className="rounded"
                         />
                     </div>
@@ -134,8 +134,8 @@ export function SocialShare({
                         <Image
                             src="/500px-Instagram_logo_2022.svg.png"
                             alt="Instagram logo"
-                            width={60}
-                            height={60}
+                            width={40}
+                            height={0}
                             className="rounded bg-white"
                         />
                     </div>

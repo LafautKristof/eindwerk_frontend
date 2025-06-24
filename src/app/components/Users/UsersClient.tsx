@@ -62,7 +62,7 @@ export default async function UsersClient({
                                 alt="Profielfoto"
                                 fill
                                 style={{ objectFit: "cover" }}
-                                className="rounded-full border-4 border-purple-500 shadow object-cover"
+                                className="rounded-full border-4 border-purple-500 shadow object-cover bg-white"
                             />
 
                             <div className="absolute -top-1 -right-2 bg-gradient-to-r from-pink-500 via-purple-500 to-blue-500 text-white text-xs font-semibold px-1 py-1 rounded-full shadow-lg">

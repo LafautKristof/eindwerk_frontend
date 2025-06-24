@@ -1,5 +1,5 @@
 import { Button } from "@/app/components/ui/button";
-
+import Link from "next/link";
 export const metadata = {
     title: "Belgian Checkin – Beleef Erfgoed Nu",
     description:
@@ -43,7 +43,7 @@ const Home = () => {
                     </h4>
                 </div>
                 <div className="flex flex-col items-center justify-center space-y-4 sm:flex-row sm:space-y-0 sm:space-x-4">
-                    <form>
+                    <Link href="/locations" scroll={false}>
                         <Button
                             className="w-52 h-12 sm:w-44 bg-gradient-to-r from-pink-600 via-purple-600 to-blue-600 
                    text-white font-semibold rounded-full shadow-lg 
@@ -51,9 +51,9 @@ const Home = () => {
                         >
                             Check-in
                         </Button>
-                    </form>
+                    </Link>
 
-                    <form>
+                    <Link href="/locationsgrid" scroll={false}>
                         <Button
                             className="w-52 h-12 sm:w-44 bg-gradient-to-r from-rose-500 via-pink-500 to-red-500 
                    text-white font-semibold rounded-full shadow-lg 
@@ -61,7 +61,7 @@ const Home = () => {
                         >
                             Ontdek erfgoed
                         </Button>
-                    </form>
+                    </Link>
                 </div>
             </section>
 
