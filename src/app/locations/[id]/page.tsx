@@ -183,7 +183,7 @@ export default async function LocationDetailPage({
                 {location && <PhotoModalTrigger location={location} />}
             </section>
 
-            <section className="hide-when-modal">
+            <section className="hide-when-modal mb-8">
                 <LocationMap
                     locations={[location]}
                     selectedLocation={location}
