@@ -43,6 +43,7 @@ export function CheckinModal({
     const [cameraFacing, setCameraFacing] = useState<"environment" | "user">(
         "environment"
     );
+    const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
     const [step, setStep] = useState(1);
 
@@ -99,17 +100,15 @@ export function CheckinModal({
     };
 
     useEffect(() => {
-        if (photoBlob && fileInputRef.current) {
-            const file =
-                photoBlob instanceof File
-                    ? photoBlob
-                    : new File([photoBlob], "photo.jpg", {
-                          type: "image/jpeg",
-                      });
-            const dt = new DataTransfer();
-            dt.items.add(file);
-            fileInputRef.current.files = dt.files;
+        if (!photoBlob) {
+            setPreviewUrl(null);
+            return;
         }
+        const url = URL.createObjectURL(photoBlob);
+        setPreviewUrl(url);
+        return () => {
+            URL.revokeObjectURL(url);
+        };
     }, [photoBlob]);
 
     const canNextPhoto = !!photoBlob && photoBlob.size > 1000;
@@ -219,9 +218,9 @@ export function CheckinModal({
                             </button>
 
                             <div className="relative w-full h-full">
-                                {photoBlob ? (
+                                {previewUrl ? (
                                     <img
-                                        src={URL.createObjectURL(photoBlob)}
+                                        src={previewUrl}
                                         alt="Preview"
                                         className="w-full h-full object-cover"
                                     />
@@ -416,10 +415,10 @@ export function CheckinModal({
                                     />
                                 </div>
 
-                                {photoBlob && (
+                                {previewUrl && (
                                     <div>
                                         <img
-                                            src={URL.createObjectURL(photoBlob)}
+                                            src={previewUrl}
                                             alt="Check-in"
                                             className="mt-2 rounded-lg max-w-xs mx-auto"
                                         />
