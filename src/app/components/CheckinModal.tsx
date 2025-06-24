@@ -418,12 +418,10 @@ export function CheckinModal({
 
                                 {photoBlob && (
                                     <div>
-                                        <Image
+                                        <img
                                             src={URL.createObjectURL(photoBlob)}
                                             alt="Check-in"
                                             className="mt-2 rounded-lg max-w-xs mx-auto"
-                                            width={150}
-                                            height={150}
                                         />
                                     </div>
                                 )}
