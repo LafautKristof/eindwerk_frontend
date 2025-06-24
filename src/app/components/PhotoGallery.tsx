@@ -120,8 +120,7 @@ export default function PhotoGallery({
                                     "/"
                                 )}`}
                                 alt="Foto"
-                                width={300}
-                                height={300}
+                                fill
                                 className="object-cover"
                                 onClick={() => setSelectedPhoto(photo)}
                             />
