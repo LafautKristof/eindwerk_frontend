@@ -4,12 +4,12 @@
 @import url("https://fonts.googleapis.com/css2?family=Edu+NSW+ACT+Hand+Pre:wght@400..700&display=swap");
 @custom-variant dark (&:is(.dark *));
 
-html,
+/* html,
 body {
     overflow-x: hidden;
     width: 100%;
     max-width: 100vw;
-}
+} */
 input:-webkit-autofill {
     background-clip: content-box !important;
     -webkit-text-fill-color: #fff !important;
