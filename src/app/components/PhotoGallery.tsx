@@ -108,46 +108,45 @@ export default function PhotoGallery({
                 )}
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                     {photos.map((photo) => (
-                        <div
-                            key={photo.id}
-                            className="relative group overflow-hidden rounded shadow"
-                        >
-                            <Image
-                                src={`${BASE_URL}/storage/${photo.url.replace(
-                                    /\\/g,
-                                    "/"
-                                )}`}
-                                alt="Foto"
-                                width={600}
-                                height={600}
-                                className="w-full h-auto object-cover rounded shadow"
-                                onClick={() => setSelectedPhoto(photo)}
-                            />
-
+                        <>
                             <div
-                                className="absolute bottom-0 left-0 w-full text-white text-xs p-2
-                                    bg-black/50 backdrop-blur-sm
-                                    opacity-100 md:opacity-0 md:group-hover:opacity-100
-                                    transition-opacity duration-300"
+                                key={photo.id}
+                                className="group w-40 h-64 relative overflow-hidden rounded shadow"
                             >
-                                <div className="flex justify-between">
-                                    <p className="font-semibold">
-                                        {photo.user?.name ?? "Onbekend"}
-                                    </p>
-                                    <p>
-                                        {photo.created_at &&
-                                            new Date(
-                                                photo.created_at
-                                            ).toLocaleDateString("nl-BE")}
-                                    </p>
-                                </div>
-                                <div className="flex justify-between">
-                                    <p className="text-xs flex text-center justify-center">
-                                        {photo.location?.name ?? "Onbekend"}
-                                    </p>
+                                <Image
+                                    src={`${BASE_URL}/storage/${photo.url}`}
+                                    alt="Test foto"
+                                    fill
+                                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                                    className="object-cover"
+                                    priority
+                                    onClick={() => setSelectedPhoto(photo)}
+                                />
+                                <div
+                                    className="absolute bottom-0 left-0 w-full text-white text-xs p-2
+            bg-black/50 backdrop-blur-sm
+            opacity-100 md:opacity-0 md:group-hover:opacity-100
+            transition-opacity duration-300"
+                                >
+                                    <div className="flex justify-between">
+                                        <p className="font-semibold">
+                                            {photo.user?.name ?? "Onbekend"}
+                                        </p>
+                                        <p>
+                                            {photo.created_at &&
+                                                new Date(
+                                                    photo.created_at
+                                                ).toLocaleDateString("nl-BE")}
+                                        </p>
+                                    </div>
+                                    <div className="flex justify-between">
+                                        <p className="text-xs flex text-center justify-center">
+                                            {photo.location?.name ?? "Onbekend"}
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
+                        </>
                     ))}
                 </div>
 
@@ -171,4 +170,47 @@ export default function PhotoGallery({
             </div>
         </>
     );
+}
+
+{
+    /* <div
+        key={photo.id}
+        className="relative group overflow-hidden rounded shadow"
+    >
+        <Image
+            src={`${BASE_URL}/storage/${photo.url.replace(
+                /\\/g,
+                "/"
+            )}`}
+            alt="Foto"
+            width={600}
+            height={600}
+            className="w-full h-auto object-cover rounded shadow"
+            
+        />
+
+        <div
+            className="absolute bottom-0 left-0 w-full text-white text-xs p-2
+            bg-black/50 backdrop-blur-sm
+            opacity-100 md:opacity-0 md:group-hover:opacity-100
+            transition-opacity duration-300"
+        >
+            <div className="flex justify-between">
+                <p className="font-semibold">
+                    {photo.user?.name ?? "Onbekend"}
+                </p>
+                <p>
+                    {photo.created_at &&
+                        new Date(
+                            photo.created_at
+                        ).toLocaleDateString("nl-BE")}
+                </p>
+            </div>
+            <div className="flex justify-between">
+                <p className="text-xs flex text-center justify-center">
+                    {photo.location?.name ?? "Onbekend"}
+                </p>
+            </div>
+        </div>
+    </div> */
 }
