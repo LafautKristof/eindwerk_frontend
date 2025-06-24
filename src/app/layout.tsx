@@ -30,7 +30,7 @@ const RootLayout = async ({ children }: { children: React.ReactNode }) => {
                 <meta name="theme-color" content="#008000" />
                 <meta
                     name="viewport"
-                    content="width=device-width, initial-scale=1, , maximum-scale=1, user-scalable=yes"
+                    content="width=device-width, initial-scale=1,maximum-scale=1, user-scalable=yes"
                 />
                 <link rel="apple-touch-icon" href="/icons/icon-192x192.png" />
             </head>
