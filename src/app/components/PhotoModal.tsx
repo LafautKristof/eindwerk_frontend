@@ -13,6 +13,16 @@ export default function PhotoModal({ photo, onClose }: Props) {
 
     return (
         <div className="fixed inset-0 bg-black bg-opacity-80 flex items-center justify-center z-50">
+            {" "}
+            <button
+                className="absolute top-4 right-4 z-50 text-white text-3xl font-bold animate-bounce"
+                onClick={(e) => {
+                    e.stopPropagation();
+                    onClose();
+                }}
+            >
+                &times;
+            </button>
             <div
                 className="relative w-full max-w-4xl aspect-[4/3] max-h-[80vh]"
                 onClick={onClose}
@@ -25,15 +35,6 @@ export default function PhotoModal({ photo, onClose }: Props) {
                     priority
                     className="object-contain w-full h-auto max-h-[80vh] rounded pointer-events-none"
                 />
-                <button
-                    className="absolute top-4 right-4 z-50 text-white text-3xl font-bold animate-bounce"
-                    onClick={(e) => {
-                        e.stopPropagation();
-                        onClose();
-                    }}
-                >
-                    &times;
-                </button>
             </div>
         </div>
     );
