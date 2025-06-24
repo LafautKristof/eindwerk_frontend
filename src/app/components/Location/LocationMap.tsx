@@ -307,7 +307,7 @@ const LocationMapComponent: React.FC<LocationMapProps> = ({
             className={
                 fullscreen
                     ? "fixed inset-0 overflow-hidden z-30"
-                    : "rounded-full overflow-hidden w-[300px] h-[300px] mx-auto shadow-lg border-4 border-blue-500"
+                    : "rounded-full relative z-0 overflow-hidden w-[300px] h-[300px] mx-auto shadow-lg border-4 border-blue-500"
             }
         >
             <div className="h-full w-full">
