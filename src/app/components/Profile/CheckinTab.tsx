@@ -69,11 +69,11 @@ const CheckinTab = ({ checkins, currentPage }: Props) => {
                                 }`}
                             >
                                 {" "}
-                                <div className="flex justify-between gap-3">
-                                    <div className="font-medium">
+                                <div className="flex justify-between gap-3 items-start">
+                                    <div className="flex-1 font-medium break-words">
                                         {checkin.location.name}
                                     </div>
-                                    <div className="text-xs w-8 text-center bg-blue-500 text-white px-2 py-1 rounded-full shadow">
+                                    <div className="flex-shrink-0 w-8 h-8 flex items-center justify-center text-xs bg-blue-500 text-white rounded-full shadow">
                                         {checkin.location.points}
                                     </div>
                                 </div>
