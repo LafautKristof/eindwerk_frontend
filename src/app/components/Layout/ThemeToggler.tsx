@@ -14,6 +14,7 @@ export default function ThemeToggler() {
 
     return (
         <button
+            id="theme-toggler"
             onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
             className="p-2 rounded-full bg-white dark:bg-gray-800 text-black dark:text-white shadow"
         >

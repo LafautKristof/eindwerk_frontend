@@ -45,6 +45,7 @@ const ProfileTab = () => {
                 <div className="relative flex flex-col items-center justify-center bg-white dark:bg-gray-900 rounded-2xl shadow-lg p-6 mt-4 mb-6 w-full max-w-md mx-auto border border-zinc-200 dark:border-zinc-700">
                     <div className="absolute top-4 right-4">
                         <Link
+                            id="edit-button"
                             href="/dashboard/edit"
                             className="text-sm text-blue-600 dark:text-blue-400 hover:underline"
                         >
