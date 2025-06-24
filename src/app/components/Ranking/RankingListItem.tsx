@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
 import type { User } from "@/app/type";
+import { useEffect } from "react";
 
 interface Props {
     user: User;
@@ -11,6 +12,14 @@ interface Props {
 }
 
 const RankingListItem = ({ user, position }: Props) => {
+    useEffect(() => {
+        const onResize = () => {
+            console.log("viewport:", window.innerWidth, window.innerHeight);
+        };
+        window.addEventListener("resize", onResize);
+        onResize();
+        return () => window.removeEventListener("resize", onResize);
+    }, []);
     return (
         <motion.div
             initial={{ opacity: 0, x: -20 }}
