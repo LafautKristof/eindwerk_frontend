@@ -35,7 +35,7 @@ export function useLocationProximityChecker(
                 loc.latitude,
                 loc.longitude
             );
-            if (afstand < 0.05 && afstand < shortestDistance) {
+            if (afstand < 50.05 && afstand < shortestDistance) {
                 shortestDistance = afstand;
                 closestLocation = loc;
             }
