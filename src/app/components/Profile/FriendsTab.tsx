@@ -35,7 +35,7 @@ const FriendsTab = ({ friends, currentPage }: Props) => {
                         key={friend.id}
                         className="flex flex-col items-center w-[80px] text-center"
                     >
-                        <div className="relative w-16 h-16">
+                        <div className="relative w-16 h-16 rounded-full overflow-hidden border-2 border-purple-500 shadow">
                             <Image
                                 src={
                                     friend.path_image_profile

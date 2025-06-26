@@ -39,8 +39,8 @@ const PhotoCarousel = ({ photos }: PhotoCarouselProps) => {
                                         src={`${BASE_URL}/storage/${photo.url}`}
                                         alt={photo.url || `foto-${idx + 1}`}
                                         className="w-full aspect-square object-cover rounded-md"
-                                        width={500}
-                                        height={500}
+                                        width={400}
+                                        height={400}
                                     />
                                 </button>
                             </div>
