@@ -29,7 +29,7 @@ const PhotoCarousel = ({ photos }: PhotoCarouselProps) => {
                     {photos.map((photo, idx) => (
                         <CarouselItem
                             key={idx}
-                            className="pl-1 basis-1/2 sm:basis-1/2 md:basis-1/3 lg:basis-1/4 flex-shrink-0"
+                            className="flex-none w-40 h-40 sm:w-48 sm:h-48 md:w-56 md:h-56 lg:w-64 lg:h-64"
                         >
                             <div className="p-1">
                                 <button
