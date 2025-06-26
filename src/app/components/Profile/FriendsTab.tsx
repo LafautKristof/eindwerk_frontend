@@ -43,9 +43,10 @@ const FriendsTab = ({ friends, currentPage }: Props) => {
                                         : "/guest_picture.png"
                                 }
                                 alt={friend.name}
+                                fill
                                 width={64}
                                 height={64}
-                                className="object-cover "
+                                className="object-cover"
                             />
                         </div>
                         <div className="mt-1 text-sm font-medium truncate max-w-[80px]">
