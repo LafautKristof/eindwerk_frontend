@@ -45,7 +45,7 @@ const FriendsTab = ({ friends, currentPage }: Props) => {
                                 alt={friend.name}
                                 width={64}
                                 height={64}
-                                className="rounded-full border-2 border-purple-500 object-cover shadow"
+                                className="object-cover "
                             />
                         </div>
                         <div className="mt-1 text-sm font-medium truncate max-w-[80px]">
